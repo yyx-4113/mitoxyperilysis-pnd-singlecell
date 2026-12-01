@@ -1,0 +1,306 @@
+{
+  "stage": "20 / GSE222430 depth and specificity controls",
+  "microglia_analysed": {
+    "Air1": 243,
+    "Air2": 302,
+    "Air3": 213,
+    "Sevo1": 353,
+    "Sevo2": 284,
+    "Sevo3": 273
+  },
+  "depth": {
+    "per_sample": [
+      {
+        "sample": "Air1",
+        "group": "Air",
+        "n": 243,
+        "median_genes": 1429.0,
+        "median_umi": 1956.0
+      },
+      {
+        "sample": "Air2",
+        "group": "Air",
+        "n": 302,
+        "median_genes": 1474.0,
+        "median_umi": 2106.5
+      },
+      {
+        "sample": "Air3",
+        "group": "Air",
+        "n": 213,
+        "median_genes": 1380.0,
+        "median_umi": 1892.0
+      },
+      {
+        "sample": "Sevo1",
+        "group": "Sevo",
+        "n": 353,
+        "median_genes": 1374.0,
+        "median_umi": 1844.0
+      },
+      {
+        "sample": "Sevo2",
+        "group": "Sevo",
+        "n": 284,
+        "median_genes": 1415.5,
+        "median_umi": 1900.0
+      },
+      {
+        "sample": "Sevo3",
+        "group": "Sevo",
+        "n": 273,
+        "median_genes": 1580.0,
+        "median_umi": 2239.0
+      }
+    ],
+    "median_genes_diff_sevo_minus_air": 28.833333333333258,
+    "median_genes_perm_p": 0.9,
+    "median_umi_diff": 9.5,
+    "median_umi_perm_p": 0.9,
+    "note": "positive = more transcripts sampled per cell in Sevo, which loosens any multi-gene AND rule"
+  },
+  "observed": {
+    "per_sample": [
+      {
+        "sample": "Air1",
+        "group": "Air",
+        "n_microglia": 243,
+        "n": 1,
+        "frac": 0.004115
+      },
+      {
+        "sample": "Air2",
+        "group": "Air",
+        "n_microglia": 302,
+        "n": 1,
+        "frac": 0.003311
+      },
+      {
+        "sample": "Air3",
+        "group": "Air",
+        "n_microglia": 213,
+        "n": 0,
+        "frac": 0.0
+      },
+      {
+        "sample": "Sevo1",
+        "group": "Sevo",
+        "n_microglia": 353,
+        "n": 0,
+        "frac": 0.0
+      },
+      {
+        "sample": "Sevo2",
+        "group": "Sevo",
+        "n_microglia": 284,
+        "n": 0,
+        "frac": 0.0
+      },
+      {
+        "sample": "Sevo3",
+        "group": "Sevo",
+        "n_microglia": 273,
+        "n": 0,
+        "frac": 0.0
+      }
+    ],
+    "control_mean": 0.002475494871864752,
+    "sevo_mean": 0.0,
+    "ratio": 0.0,
+    "diff": -0.002475494871864752,
+    "perm_p": 0.4,
+    "min_attainable_p": 0.1
+  },
+  "depth_matched": [
+    {
+      "target_umi": 3000,
+      "control_mean": 0.002475494871864752,
+      "sevo_mean": 0.0,
+      "ratio": 0.0,
+      "diff": -0.002475494871864752,
+      "perm_p": 0.4,
+      "per_sample": [
+        {
+          "sample": "Air1",
+          "group": "Air",
+          "target_umi": 3000,
+          "n_microglia": 243,
+          "frac": 0.004115,
+          "n": 1
+        },
+        {
+          "sample": "Air2",
+          "group": "Air",
+          "target_umi": 3000,
+          "n_microglia": 302,
+          "frac": 0.003311,
+          "n": 1
+        },
+        {
+          "sample": "Air3",
+          "group": "Air",
+          "target_umi": 3000,
+          "n_microglia": 213,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo1",
+          "group": "Sevo",
+          "target_umi": 3000,
+          "n_microglia": 353,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo2",
+          "group": "Sevo",
+          "target_umi": 3000,
+          "n_microglia": 284,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo3",
+          "group": "Sevo",
+          "target_umi": 3000,
+          "n_microglia": 273,
+          "frac": 0.0,
+          "n": 0
+        }
+      ]
+    },
+    {
+      "target_umi": 5000,
+      "control_mean": 0.0011037527593818985,
+      "sevo_mean": 0.0,
+      "ratio": 0.0,
+      "diff": -0.0011037527593818985,
+      "perm_p": 1.0,
+      "per_sample": [
+        {
+          "sample": "Air1",
+          "group": "Air",
+          "target_umi": 5000,
+          "n_microglia": 243,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Air2",
+          "group": "Air",
+          "target_umi": 5000,
+          "n_microglia": 302,
+          "frac": 0.003311,
+          "n": 1
+        },
+        {
+          "sample": "Air3",
+          "group": "Air",
+          "target_umi": 5000,
+          "n_microglia": 213,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo1",
+          "group": "Sevo",
+          "target_umi": 5000,
+          "n_microglia": 353,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo2",
+          "group": "Sevo",
+          "target_umi": 5000,
+          "n_microglia": 284,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo3",
+          "group": "Sevo",
+          "target_umi": 5000,
+          "n_microglia": 273,
+          "frac": 0.0,
+          "n": 0
+        }
+      ]
+    },
+    {
+      "target_umi": 7000,
+      "control_mean": 0.002475494871864752,
+      "sevo_mean": 0.0,
+      "ratio": 0.0,
+      "diff": -0.002475494871864752,
+      "perm_p": 0.4,
+      "per_sample": [
+        {
+          "sample": "Air1",
+          "group": "Air",
+          "target_umi": 7000,
+          "n_microglia": 243,
+          "frac": 0.004115,
+          "n": 1
+        },
+        {
+          "sample": "Air2",
+          "group": "Air",
+          "target_umi": 7000,
+          "n_microglia": 302,
+          "frac": 0.003311,
+          "n": 1
+        },
+        {
+          "sample": "Air3",
+          "group": "Air",
+          "target_umi": 7000,
+          "n_microglia": 213,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo1",
+          "group": "Sevo",
+          "target_umi": 7000,
+          "n_microglia": 353,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo2",
+          "group": "Sevo",
+          "target_umi": 7000,
+          "n_microglia": 284,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "Sevo3",
+          "group": "Sevo",
+          "target_umi": 7000,
+          "n_microglia": 273,
+          "frac": 0.0,
+          "n": 0
+        }
+      ]
+    }
+  ],
+  "detection_matched_null": {
+    "n_draws": 200,
+    "pool_size": 11444,
+    "top_k": 20,
+    "null_ratio_median": 0.0,
+    "null_ratio_q95": 1.4518257946019975,
+    "observed_ratio": 0.0,
+    "percentile_of_observed": 1.0,
+    "degenerate": true,
+    "interpretation": "DEGENERATE: the four-arm rule fires in essentially no cell in either group and in most detectability-matched null draws (null median 0). At ~278 microglia per library and ~0.08 expected positives, this metric carries no information in either direction; the required cell count is quantified in 19_gse222430_sc.py (four_arm_power)."
+  },
+  "caveats": [
+    "n=3 vs 3; minimum attainable two-sided p is 0.10.",
+    "Downsampling discards real signal along with the bias.",
+    "The null matches detectability, not co-expression structure."
+  ]
+}

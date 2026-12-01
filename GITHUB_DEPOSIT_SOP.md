@@ -1,0 +1,105 @@
+# GitHub 存档操作手册（中文）
+
+本仓库：`https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell`（公开，MIT，单作者）。
+
+本文件是操作流程，不是稿件内容。稿件的数据可用性声明只引用**标签与校验和文件**，不引用本文件。
+
+---
+
+## 0. 铁律（每次操作前看一遍）
+
+1. **绝不把 token / 密码写进命令行、文件或提交信息。** 用 `gh auth login` 的 keyring 凭据，或交互式输入。
+2. **`data/` 永不入库。** 2.8 GB 原始 GEO 下载，且 `PMC12875127.xml` 是出版社全文，不可再分发。`.gitignore` 已排除，不要用 `git add -f` 绕过。
+3. **不用 `--force` 推送到已发布标签。** 已发布标签对应的内容一旦被替换，稿件里引用的 `v0.2.0` 就指向了不同的字节。
+4. **提交前跑完三道门**（稿件 43/43、图 34/34、假阳性探针）与 `make_manifest --check`。
+5. **校验和文件必须由脚本生成**，不手抄、不编辑。
+
+---
+
+## 1. 一次性准备
+
+```bash
+gh auth status                 # 必须显示 yyx-4113，scope 含 repo
+git config user.name  "Yongxin Yang"
+git config user.email "960856791@qq.com"
+```
+
+## 2. 首次入库
+
+```bash
+cd <仓库根目录>                 # 本机为 D:/2026.11/线粒体裂解死亡
+python tools/make_manifest.py  # 生成 MANIFEST.sha256（224 文件 / 约 18.5 MB）
+git init -b main
+git add -A
+git status --short | head      # 确认没有 data/、没有 .workbuddy/、没有凭据文件
+git commit -m "v0.2.0: reproducible package for the detection-rate-matched null-set methods note"
+```
+
+## 3. 打标签并推送
+
+```bash
+git tag -a v0.2.0 -m "Methods note v0.2.0: numbers gated against artifacts; manuscript 43/43"
+git remote add origin https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell.git
+git push -u origin main
+git push origin v0.2.0        # 触发 .github/workflows/release.yml
+```
+
+## 4. 发布后核验（三项都要做，缺一不可）
+
+```bash
+# ① 远端提交与本地一致
+git ls-remote --tags origin v0.2.0
+git rev-parse v0.2.0
+
+# ② 标签内容里确有稿件，且与本地字节一致
+gh api repos/yyx-4113/mitoxyperilysis-pnd-singlecell/contents/direction-02-methods/docs?ref=v0.2.0 \
+  --jq '.[].name'
+sha256sum direction-02-methods/docs/detection-rate-matched-null-sets_v0.2.md
+
+# ③ CI 结果
+gh run list --limit 3
+gh release view v0.2.0
+```
+
+核验通过后，稿件 §5 的声明才是真的。**在核验通过之前，不要在任何投稿系统里勾选"数据已公开可用"。**
+
+## 5. 稿件改动后的重新存档
+
+数字级改动（重跑分析、修订数值）：
+
+```bash
+cd direction-02-methods
+python pipeline/01_build_manuscript.py
+python pipeline/02_gate_manuscript.py
+python pipeline/04_gate_figures.py
+python pipeline/06_false_positive_probe.py
+cd ..
+python tools/make_manifest.py          # 重新生成，绝不手改
+git add -A && git commit -m "v0.2.x: <what changed>"
+git tag -a v0.2.1 -m "..." && git push origin main && git push origin v0.2.1
+```
+
+**同时改稿件的 tag 引用**：§5 里写的是 `v0.2.0`，换标签必须同步改 `01_build_manuscript.py` 的 §5 文本与 `manuscript_checks.py` 的 `data-availability-tag` needle，否则 gate 会拦下（这是设计意图）。
+
+仅措辞改动（数字不变）：同样重跑 gate；假阳性探针会验证"措辞变了但数字对"仍能通过。
+
+## 6. 回滚
+
+- 未推送：`git reset --soft HEAD~1`（保留改动）。
+- 已推送但未发版：新建一个修正提交，**不要** `push --force`。
+- 已发版：发新标签（如 `v0.2.1`），在 release note 里写明废弃 `v0.2.0` 的原因。已发布标签永久保留，作为历史记录。
+
+## 7. 本次存档的实际结果
+
+| 项 | 值 |
+|---|---|
+| 仓库 | `yyx-4113/mitoxyperilysis-pnd-singlecell`（public） |
+| 标签 | `v0.2.0` |
+| 入库文件数 | 224（18.5 MB，不含 `data/`） |
+| 校验和 | `MANIFEST.sha256`，由 `tools/make_manifest.py` 生成，`--check` 自检 OK |
+| CI | tag 触发：manifest 校验 → 重建稿件 → 稿件门 → 图门 → 格式检查 → 打包发布 |
+
+## 8. 遗留事项
+
+1. 中国作者 APC 分层价、目标刊正文字数上限等未核实项见 `direction-02-methods/docs/journal-selection_v0.3.md` §6，**不要凭记忆填**。
+2. 若日后需要长期归档，可在接收后把 release 打包上传 Zenodo 取 DOI；当前 README 与 §5 均未声称有 Zenodo DOI。

@@ -1,0 +1,85 @@
+{
+  "stage": "19b / independence of the sevo-alone arm",
+  "comparison": "GSE222430 vs GSE267933",
+  "cross_dataset_max_jaccard": 0.001255380200860832,
+  "barcode_overlap": [
+    {
+      "sevo_sample": "Air1",
+      "n_barcodes": 7068,
+      "closest_gse267933": "S1",
+      "closest_jaccard": 0.0006
+    },
+    {
+      "sevo_sample": "Air2",
+      "n_barcodes": 8720,
+      "closest_gse267933": "S1",
+      "closest_jaccard": 0.0008
+    },
+    {
+      "sevo_sample": "Air3",
+      "n_barcodes": 7474,
+      "closest_gse267933": "C3",
+      "closest_jaccard": 0.0013
+    },
+    {
+      "sevo_sample": "Sevo1",
+      "n_barcodes": 9795,
+      "closest_gse267933": "S2",
+      "closest_jaccard": 0.0008
+    },
+    {
+      "sevo_sample": "Sevo2",
+      "n_barcodes": 8651,
+      "closest_gse267933": "C1",
+      "closest_jaccard": 0.0011
+    },
+    {
+      "sevo_sample": "Sevo3",
+      "n_barcodes": 8758,
+      "closest_gse267933": "C1",
+      "closest_jaccard": 0.0011
+    }
+  ],
+  "pipeline_fingerprint": {
+    "GSE222430": {
+      "cell_ranger": [
+        "cellranger-6.1.1"
+      ],
+      "n_features": [
+        31253
+      ],
+      "cells": {
+        "Air1": 7068,
+        "Air2": 8720,
+        "Air3": 7474,
+        "Sevo1": 9795,
+        "Sevo2": 8651,
+        "Sevo3": 8758
+      }
+    },
+    "GSE267933": {
+      "cell_ranger": [
+        "3.0.2"
+      ],
+      "n_features": [
+        27998
+      ],
+      "cells": {
+        "C1": 3171,
+        "C2": 3276,
+        "C3": 3692,
+        "S1": 3776,
+        "S2": 4083,
+        "S3": 2686
+      }
+    }
+  },
+  "pipeline_identical": false,
+  "verdict": "INDEPENDENT COHORTS (no shared barcode sets)",
+  "evidence": [
+    "max barcode Jaccard across all 36 A x B sample pairs = 0.0013",
+    "Cell Ranger: ['cellranger-6.1.1'] vs ['3.0.2']",
+    "features: [31253] vs [27998]",
+    "different sequencing runs also differ in barcode well assignment even for the same 10x chemistry, so identical sets are the only reliable 'same libraries' signal"
+  ]
+}

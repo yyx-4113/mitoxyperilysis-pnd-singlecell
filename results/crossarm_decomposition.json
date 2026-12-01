@@ -1,0 +1,195 @@
+{
+  "stage": "21 / cross-arm decomposition",
+  "arms": {
+    "GSE222430": "sevoflurane 2% x 6 h vs air, 24 h, old mice (no surgery)",
+    "GSE267933": "sevoflurane 2.5% 30 min + laparotomy vs 50% O2, 24 h, 18 mo mice"
+  },
+  "n_core_genes_compared": 10,
+  "decision_rule": "moved requires BOTH the bootstrap ratio CI to exclude 1 AND the exact animal-level permutation p <= 0.10 (the floor at n=3 vs 3); CI-only exclusions are reported as 'ci_only' and are not counted as effects",
+  "core_genes_moved_by_anaesthesia": 0,
+  "core_genes_moved_by_surgery": 0,
+  "core_genes_flat_in_both": 8,
+  "core_genes_ci_only_either_arm": 3,
+  "core_genes_detail": [
+    {
+      "label": "Tlr2",
+      "anaesthesia_ratio": 0.9708,
+      "anaesthesia_lo": 0.5276,
+      "anaesthesia_hi": 1.7818,
+      "anaesthesia_p": 0.8,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 1.0683,
+      "surgery_lo": 0.8511,
+      "surgery_hi": 1.2223,
+      "surgery_p": 0.6,
+      "surgery_call": "flat",
+      "did_log_ratio": 0.0956
+    },
+    {
+      "label": "Tlr4",
+      "anaesthesia_ratio": 0.7585,
+      "anaesthesia_lo": 0.6209,
+      "anaesthesia_hi": 0.9321,
+      "anaesthesia_p": 0.2,
+      "anaesthesia_call": "ci_only",
+      "surgery_ratio": 1.1302,
+      "surgery_lo": 0.9625,
+      "surgery_hi": 1.3092,
+      "surgery_p": 0.3,
+      "surgery_call": "flat",
+      "did_log_ratio": 0.3988
+    },
+    {
+      "label": "Tlr7",
+      "anaesthesia_ratio": 1.056,
+      "anaesthesia_lo": 0.8679,
+      "anaesthesia_hi": 1.2902,
+      "anaesthesia_p": 0.7,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 0.8093,
+      "surgery_lo": 0.6233,
+      "surgery_hi": 1.0053,
+      "surgery_p": 0.3,
+      "surgery_call": "flat",
+      "did_log_ratio": -0.266
+    },
+    {
+      "label": "Tlr8",
+      "anaesthesia_ratio": 0.4416,
+      "anaesthesia_lo": 0.0,
+      "anaesthesia_hi": 1.9006,
+      "anaesthesia_p": 0.5,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 0.75,
+      "surgery_lo": 0.4404,
+      "surgery_hi": 3.7925,
+      "surgery_p": 0.7,
+      "surgery_call": "flat",
+      "did_log_ratio": 0.5298
+    },
+    {
+      "label": "Myd88",
+      "anaesthesia_ratio": 1.0647,
+      "anaesthesia_lo": 0.2607,
+      "anaesthesia_hi": 1.6479,
+      "anaesthesia_p": 1.0,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 1.1609,
+      "surgery_lo": 0.9252,
+      "surgery_hi": 1.3657,
+      "surgery_p": 0.4,
+      "surgery_call": "flat",
+      "did_log_ratio": 0.0865
+    },
+    {
+      "label": "Bax",
+      "anaesthesia_ratio": 1.1299,
+      "anaesthesia_lo": 0.7358,
+      "anaesthesia_hi": 1.7234,
+      "anaesthesia_p": 0.8,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 0.9476,
+      "surgery_lo": 0.893,
+      "surgery_hi": 1.0026,
+      "surgery_p": 0.3,
+      "surgery_call": "flat",
+      "did_log_ratio": -0.1759
+    },
+    {
+      "label": "Bak1",
+      "anaesthesia_ratio": 1.2621,
+      "anaesthesia_lo": 0.3928,
+      "anaesthesia_hi": 2.4858,
+      "anaesthesia_p": 0.9,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 1.2266,
+      "surgery_lo": 0.979,
+      "surgery_hi": 1.5726,
+      "surgery_p": 0.4,
+      "surgery_call": "flat",
+      "did_log_ratio": -0.0286
+    },
+    {
+      "label": "Bid",
+      "anaesthesia_ratio": 0.7492,
+      "anaesthesia_lo": 0.4903,
+      "anaesthesia_hi": 0.9918,
+      "anaesthesia_p": 0.2,
+      "anaesthesia_call": "ci_only",
+      "surgery_ratio": 1.3084,
+      "surgery_lo": 1.0212,
+      "surgery_hi": 1.6585,
+      "surgery_p": 0.3,
+      "surgery_call": "ci_only",
+      "did_log_ratio": 0.5576
+    },
+    {
+      "label": "Rictor",
+      "anaesthesia_ratio": 0.9924,
+      "anaesthesia_lo": 0.8977,
+      "anaesthesia_hi": 1.0967,
+      "anaesthesia_p": 0.8,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 1.0896,
+      "surgery_lo": 0.7239,
+      "surgery_hi": 1.4588,
+      "surgery_p": 0.7,
+      "surgery_call": "flat",
+      "did_log_ratio": 0.0934
+    },
+    {
+      "label": "Ninj1",
+      "anaesthesia_ratio": 0.8473,
+      "anaesthesia_lo": 0.3911,
+      "anaesthesia_hi": 1.2359,
+      "anaesthesia_p": 0.7,
+      "anaesthesia_call": "flat",
+      "surgery_ratio": 0.9042,
+      "surgery_lo": 0.8025,
+      "surgery_hi": 1.0213,
+      "surgery_p": 0.3,
+      "surgery_call": "flat",
+      "did_log_ratio": 0.0651
+    }
+  ],
+  "attribution_counts": {
+    "neither": 14
+  },
+  "four_arm_specificity": {
+    "GSE222430": {
+      "null_percentile": 1.0,
+      "depth_matched_ratios": {
+        "3000": 0.0,
+        "5000": 0.0,
+        "7000": 0.0
+      },
+      "explained_by_controls": true
+    },
+    "GSE267933": {
+      "null_percentile": 0.46,
+      "depth_matched_ratios": {
+        "3000": 0.668526,
+        "5000": 0.968736,
+        "7000": 1.269804
+      },
+      "explained_by_controls": true
+    }
+  },
+  "four_arm_note": "The four-arm rule is the only metric whose depth/detectability controls exist. Where the observed ratio sits inside the detectability-matched null, the call is downgraded to '*_but_nonspecific' and is NOT counted as an effect.",
+  "interpretation": "The core module is flat in the anaesthesia-only arm AND in the anaesthesia-plus-surgery arm. Because the anaesthetic factor alone does not move it, the surgery arm's flat result cannot be attributed to anaesthesia either; conversely, adding laparotomy to anaesthesia does not move it. At 24 h and at transcript-density level, neither factor is supported.",
+  "sensitivity_files_found": [
+    "GSE222430",
+    "GSE267933"
+  ],
+  "forbidden_claims": [
+    "no p-value is computed between studies",
+    "no pooling of the two arms into one sample set",
+    "no inference about a factor not manipulated in either dataset (fasting)"
+  ],
+  "caveats": [
+    "control gas differs: air in GSE222430 vs 50% O2 in GSE267933",
+    "Cell Ranger 6.1.1 (31,253 features) vs 3.0.2 (27,998 features)",
+    "neurons are 66% of cells in the anaesthesia arm vs 1.2% in the surgery arm, so only within-microglia density is comparable; composition is not",
+    "both arms are n=3 vs 3; each arm's minimum attainable two-sided p is 0.10"
+  ]
+}

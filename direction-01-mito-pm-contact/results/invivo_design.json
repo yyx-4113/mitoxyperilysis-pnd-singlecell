@@ -1,0 +1,63 @@
+{
+  "script": "pipeline/05_icc_backfill.py",
+  "strain": "C57BL/6J, male, 18 mo",
+  "cage_size": 4,
+  "seed": 20261201,
+  "primary_endpoint": "animal-level mean PLA puncta per Iba1+ cell (CA1+DG), log scale",
+  "power_model": "noncentral t, 2x2 interaction contrast, df=4(n-1)",
+  "assumed_effect_delta_sigma": 1.8,
+  "n_base_for_delta_1p8": 11,
+  "n_main": 11,
+  "mde_at_n_main": 1.731,
+  "mde_at_n8": 2.052,
+  "mde_at_n12": 1.654,
+  "n_by_delta": {
+    "1.2": 23,
+    "1.5": 15,
+    "1.8": 11,
+    "2.0": 9,
+    "2.5": 6,
+    "3.0": 5
+  },
+  "deff_formula": "1 + (1-ICC)/(k*ICC)",
+  "k_for_deff_1p15": {
+    "0.05": 127,
+    "0.1": 60,
+    "0.15": 38,
+    "0.2": 27,
+    "0.3": 16,
+    "0.4": 10,
+    "0.5": 7
+  },
+  "stages": {
+    "V1_pilot": {
+      "design_cells": 4,
+      "n_per_cell": 3,
+      "purpose": "估 sigma_bio、sigma_cell、ICC；不用于假设检验"
+    },
+    "V2_main": {
+      "design_cells": 4,
+      "n_per_cell": 11,
+      "purpose": "主终点：禁食 x 手术 交互（PLA puncta / Iba1+ cell）"
+    },
+    "V3_extension": {
+      "design_cells": 8,
+      "n_per_cell": 10,
+      "conditional": "仅当 V2 交互 95% CI 排除 0 才启动"
+    },
+    "V4_behaviour": {
+      "design_cells": 4,
+      "n_per_cell": 10,
+      "conditional": "仅当 V2 组织学阳性才启动；独立动物，24 h 组不能复用"
+    }
+  },
+  "animals": {
+    "V1_pilot": 12,
+    "V2_main": 44,
+    "V3_extension": 80,
+    "V4_behaviour": 40,
+    "total_base": 56,
+    "total_max": 176
+  },
+  "note": "n_base assumes the effect is expressed in between-animal SD units. If the pilot yields a different sigma_bio, replace delta by effect/sigma_bio and re-run. All numbers are design assumptions, not observed data."
+}

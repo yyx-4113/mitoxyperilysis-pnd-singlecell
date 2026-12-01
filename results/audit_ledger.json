@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-11-30T14:48:11.628246+00:00",
+  "config": "config\\central_config.yaml",
+  "config_sha256": "b2c7ff652c19831e55fa8f6be703e19ecb485fd7d248b31a09cb3902dddb8c08",
+  "software": {
+    "python": "3.13.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scanpy": "1.13.0",
+    "scipy": "1.18.1",
+    "yaml": "6.0.4"
+  },
+  "inputs": [
+    {
+      "path": "data\\raw\\GSE235046_Count_table.txt.gz",
+      "bytes": 1110939,
+      "sha256": "683ec07b3d81ea8cb6b834b08e071ba9ec2b89f49c61ac303029864b1a110906"
+    },
+    {
+      "path": "data\\raw\\GSE235046_series_matrix.txt.gz",
+      "bytes": 3007,
+      "sha256": "e3c13484c4e4062d86f348072ea6560e628e8bf31f541425088a82f33173c0a5"
+    },
+    {
+      "path": "data\\processed\\GSE235046_counts_symbol.tsv",
+      "bytes": 4335479,
+      "sha256": "e07a59c39bda4ff8eee4c5e82640d1753ae32203ae84cad9a39c22373d923464"
+    },
+    {
+      "path": "results\\mps_v0_up.tsv",
+      "bytes": 47103,
+      "sha256": "1f499b1d72dbdd53d8ee2c281a166c0115eaa871949231711c038b6a3302b597"
+    },
+    {
+      "path": "results\\mps_v0_down.tsv",
+      "bytes": 48297,
+      "sha256": "33ed8de7637967b07e0c5fce9e04595ed469c9cb49347cfc4cfd48f3321e4057"
+    },
+    {
+      "path": "results\\GSE215410_scores.tsv",
+      "bytes": 591,
+      "sha256": "d4d02a63e6a6e93e73a0f97fa72d6dfbbf5637895f98db35d8438cb98152e8c5"
+    },
+    {
+      "path": "results\\GSE215410_diff.tsv",
+      "bytes": 270,
+      "sha256": "37b35844190852460eeec0730323746953f15b6aa03923709b46935fa7ca9307"
+    },
+    {
+      "path": "results\\GSE163943_scores.tsv",
+      "bytes": 614,
+      "sha256": "44eccfb82635d2e991d9167227c66c7a71ba10175f779818362ddfd83e83fe58"
+    },
+    {
+      "path": "results\\GSE163943_diff.tsv",
+      "bytes": 261,
+      "sha256": "ee459d7d52e830994ada31cc0733506e9f538e617e7a2176096fd0ff125b26e6"
+    },
+    {
+      "path": "data\\raw\\GSE163943_series_matrix.txt.gz",
+      "bytes": 2054390,
+      "sha256": "e1e311e07a09239647bbe7dac963b024378d014f7aa332836a027d2e4efdfce1"
+    },
+    {
+      "path": "data\\raw\\GPL26963_family.soft.gz",
+      "bytes": 241977169,
+      "sha256": "0d7601ff83b6c0ca273497ca4504b556ec306b3673003c10567709d5101dae10"
+    },
+    {
+      "path": "data\\processed\\GSE163943_probe_symbol.tsv",
+      "bytes": 1747060,
+      "sha256": "6d5de09b9dcc0ac48cd41d8724e1fb5069e6fd55841c4e4e86265a9f97d67b78"
+    },
+    {
+      "path": "data\\processed\\GSE163943_expr.tsv",
+      "bytes": 3579257,
+      "sha256": "704a877058ed768f461de54cd4caf2277ea7acd5e6bb54bbfca7563a50613e30"
+    }
+  ],
+  "missing_inputs": [],
+  "declared_software_versions": {
+    "R": "4.4.3",
+    "R_binary": "C:/Program Files/R/R-4.4.3/bin/Rscript.exe",
+    "Bioconductor": "3.20",
+    "org.Hs.eg.db": "3.20.0",
+    "AnnotationDbi": "1.68.0",
+    "DESeq2": null,
+    "edgeR": "4.4.2",
+    "limma": "3.62.2",
+    "GSVA": "2.0.7",
+    "data.table": "1.18.2.1",
+    "yaml_R": "2.3.12",
+    "jsonlite": "2.0.0",
+    "biomaRt": null,
+    "python": "3.13.14",
+    "scanpy": "1.13.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "PyYAML": "6.0.4",
+    "openpyxl": "3.1.5",
+    "requests": "2.34.2",
+    "python_versions_source": "results/audit_ledger.json generated 2026-11-30",
+    "audit_note": "All versions measured locally; R-4.6.0 lacks GSVA/limma/edgeR and was not used."
+  },
+  "result_claim_guard": "This ledger records checksums and software versions only. Computed scores are predictive proxies, not evidence of membrane lysis or mTORC2 activation; interpretation and decision-rule outcomes are in docs/execution-report_v0.2.md."
+}

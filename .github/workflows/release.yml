@@ -1,0 +1,67 @@
+name: release
+
+# On a version tag: verify that the checkout matches MANIFEST.sha256, re-run the
+# manuscript gates from the stored artifacts, and attach a bundle to the release.
+# Figure regeneration (03_figures.py) is deliberately NOT run here: rasterising
+# depends on the matplotlib build, so figures are verified by checksum instead.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify MANIFEST.sha256 against the checkout
+        run: python tools/make_manifest.py --check
+
+      - name: Rebuild the methods note from stored artifacts
+        working-directory: direction-02-methods
+        run: python pipeline/01_build_manuscript.py
+
+      - name: Manuscript gate (numbers vs artifacts, with negative controls)
+        working-directory: direction-02-methods
+        run: python pipeline/02_gate_manuscript.py
+
+      - name: Figure gate (audit ledger vs artifacts)
+        working-directory: direction-02-methods
+        run: python pipeline/04_gate_figures.py
+
+      - name: Format compliance (word counts, structured abstract, keywords)
+        working-directory: direction-02-methods
+        run: python pipeline/07_format_check.py
+
+      - name: Bundle manuscript, figures, pipeline and audits
+        run: |
+          mkdir -p bundle
+          cp -r direction-02-methods/docs direction-02-methods/figures \
+                direction-02-methods/pipeline direction-02-methods/results bundle/
+          cp README.md CITATION.cff LICENSE MANIFEST.sha256 bundle/
+          zip -qr "mitoxyperilysis-pnd-singlecell-${GITHUB_REF_NAME}.zip" bundle
+
+      - name: Publish release with checksums
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            mitoxyperilysis-pnd-singlecell-${{ github.ref_name }}.zip
+            MANIFEST.sha256
+          generate_release_notes: true
+          body: |
+            Deposited artifacts for tag ${{ github.ref_name }}.
+
+            `MANIFEST.sha256` lists SHA-256 checksums for every tracked file and was
+            verified in CI before this release was created. The methods note in
+            `direction-02-methods/docs/` was rebuilt from the stored artifacts and
+            passed its number gate and format check in the same run.
+
+            Raw GEO matrices are not redistributed; see README.md for accessions.

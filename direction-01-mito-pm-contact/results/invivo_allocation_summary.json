@@ -1,0 +1,77 @@
+{
+  "cage_size": 4,
+  "seed": 20261201,
+  "stages": {
+    "V1_pilot": {
+      "n_animals": 12,
+      "n_animals_expected": 12,
+      "n_cells": 4,
+      "n_per_cell": 3,
+      "n_cages": 3,
+      "min_per_cell": 3,
+      "max_per_cell": 3,
+      "days": 2,
+      "cage_size_used": [
+        4
+      ],
+      "balanced": true
+    },
+    "V2_main": {
+      "n_animals": 44,
+      "n_animals_expected": 44,
+      "n_cells": 4,
+      "n_per_cell": 11,
+      "n_cages": 11,
+      "min_per_cell": 11,
+      "max_per_cell": 11,
+      "days": 6,
+      "cage_size_used": [
+        4
+      ],
+      "balanced": true
+    },
+    "V3_extension": {
+      "n_animals": 80,
+      "n_animals_expected": 80,
+      "n_cells": 8,
+      "n_per_cell": 10,
+      "n_cages": 20,
+      "min_per_cell": 10,
+      "max_per_cell": 10,
+      "days": 10,
+      "cage_size_used": [
+        4
+      ],
+      "balanced": true
+    },
+    "V4_behaviour": {
+      "n_animals": 40,
+      "n_animals_expected": 40,
+      "n_cells": 4,
+      "n_per_cell": 10,
+      "n_cages": 10,
+      "min_per_cell": 10,
+      "max_per_cell": 10,
+      "days": 5,
+      "cage_size_used": [
+        4
+      ],
+      "balanced": true
+    }
+  },
+  "totals": {
+    "stage_totals": {
+      "V1_pilot": 12,
+      "V2_main": 44,
+      "V3_extension": 80,
+      "V4_behaviour": 40
+    },
+    "base": 56,
+    "maximum": 176,
+    "conditional_stages": [
+      "V3_extension",
+      "V4_behaviour"
+    ]
+  },
+  "note": "Animal IDs and blinding codes are deterministic given the seed. Weights and ear tags are left blank on purpose: they must be entered after arrival, before the first surgery day."
+}

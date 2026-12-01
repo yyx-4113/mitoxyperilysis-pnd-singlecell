@@ -1,0 +1,268 @@
+{
+  "dataset": "GSE267933",
+  "pmid": 39540334,
+  "organism": "Mus musculus",
+  "age": "18 months, male C57BL/6",
+  "tissue": "hippocampus",
+  "assay": "10x 3' v2 single-CELL RNA-seq, mm10, Cell Ranger 3.0.2",
+  "model": "2.5% sevoflurane in 50% O2 x 30 min + modified exploratory laparotomy; controls 50% O2 only; harvest 24 h",
+  "libraries": {
+    "C1": "GSM8281758",
+    "C2": "GSM8281759",
+    "C3": "GSM8281760",
+    "S1": "GSM8281761",
+    "S2": "GSM8281762",
+    "S3": "GSM8281763"
+  },
+  "raw_qc": {
+    "C1": {
+      "cells": 3171,
+      "genes": 27998,
+      "nnz": 6732635
+    },
+    "C2": {
+      "cells": 3276,
+      "genes": 27998,
+      "nnz": 6603714
+    },
+    "C3": {
+      "cells": 3692,
+      "genes": 27998,
+      "nnz": 7922608
+    },
+    "S1": {
+      "cells": 3776,
+      "genes": 27998,
+      "nnz": 8743965
+    },
+    "S2": {
+      "cells": 4083,
+      "genes": 27998,
+      "nnz": 8971070
+    },
+    "S3": {
+      "cells": 2686,
+      "genes": 27998,
+      "nnz": 6381342
+    }
+  },
+  "qc_before": {
+    "C1": {
+      "median_genes": 2277.0,
+      "median_umi": 6385.0,
+      "median_pct_mt": 7.7849345207214355
+    },
+    "C2": {
+      "median_genes": 2040.0,
+      "median_umi": 5740.5,
+      "median_pct_mt": 9.515629768371582
+    },
+    "C3": {
+      "median_genes": 2318.0,
+      "median_umi": 6616.0,
+      "median_pct_mt": 7.710497856140137
+    },
+    "S1": {
+      "median_genes": 2395.5,
+      "median_umi": 6551.5,
+      "median_pct_mt": 8.746559143066406
+    },
+    "S2": {
+      "median_genes": 2403.0,
+      "median_umi": 6456.0,
+      "median_pct_mt": 7.409012317657471
+    },
+    "S3": {
+      "median_genes": 2591.0,
+      "median_umi": 7826.5,
+      "median_pct_mt": 6.772890567779541
+    }
+  },
+  "qc_filters": {
+    "min_genes": 300,
+    "max_pct_mt": 15.0
+  },
+  "retained_fraction_by_sample": {
+    "C1": 0.8293913591926837,
+    "C2": 0.7918192918192918,
+    "C3": 0.8047128927410617,
+    "S1": 0.831832627118644,
+    "S2": 0.8439872642664707,
+    "S3": 0.8391660461653015
+  },
+  "n_cells_retained": 17036,
+  "integration": {
+    "harmony": true,
+    "rep": "X_pca_harmony",
+    "n_pcs": 30
+  },
+  "neuronal_depletion_audit": {
+    "detection_rate_by_sample": {
+      "C1": {
+        "Slc17a7": 0.005703422053231939,
+        "Camk2a": 0.01749049429657795,
+        "Gad1": 0.012547528517110267
+      },
+      "C2": {
+        "Slc17a7": 0.01040863531225906,
+        "Camk2a": 0.015034695451040863,
+        "Gad1": 0.016962220508866616
+      },
+      "C3": {
+        "Slc17a7": 0.0043756311006395154,
+        "Camk2a": 0.013126893301918546,
+        "Gad1": 0.013463480309660047
+      },
+      "S1": {
+        "Slc17a7": 0.007640878701050621,
+        "Camk2a": 0.019102196752626553,
+        "Gad1": 0.012734797835084369
+      },
+      "S2": {
+        "Slc17a7": 0.01044689495066744,
+        "Camk2a": 0.021474172954149738,
+        "Gad1": 0.017701683110853163
+      },
+      "S3": {
+        "Slc17a7": 0.003992901508429458,
+        "Camk2a": 0.016415261756876662,
+        "Gad1": 0.012422360248447204
+      }
+    },
+    "neuron_fraction_of_cells": 0.011974641934726462,
+    "glial_fraction_of_cells": 0.9123033575956797,
+    "verdict": "GLIAL-ENRICHED LIBRARY",
+    "consequence": "Cell-type proportions here describe survival under dissociation, not in vivo abundance. A microglial fraction difference therefore cannot on its own be read as in vivo microglial expansion; only the within-microglia transcript density limb is interpretable."
+  },
+  "executable_cells": {
+    "definition": "TLR2/4/7 + Myd88 + Bax/Bak1/Bid + Rictor in the SAME cell",
+    "per_animal": [
+      {
+        "sample": "C1",
+        "group": "Control",
+        "n_microglia": 1231,
+        "n_permissive": 22,
+        "frac_of_microglia": 0.01787,
+        "n_permissive_per_1000_cells": 8.36502,
+        "independent_expected_frac": 0.04102,
+        "observed_over_independent": 0.43565
+      },
+      {
+        "sample": "C2",
+        "group": "Control",
+        "n_microglia": 1046,
+        "n_permissive": 22,
+        "frac_of_microglia": 0.02103,
+        "n_permissive_per_1000_cells": 8.48111,
+        "independent_expected_frac": 0.04102,
+        "observed_over_independent": 0.5127
+      },
+      {
+        "sample": "C3",
+        "group": "Control",
+        "n_microglia": 1409,
+        "n_permissive": 23,
+        "frac_of_microglia": 0.01632,
+        "n_permissive_per_1000_cells": 7.7415,
+        "independent_expected_frac": 0.04102,
+        "observed_over_independent": 0.39791
+      },
+      {
+        "sample": "S1",
+        "group": "Surgery",
+        "n_microglia": 1440,
+        "n_permissive": 48,
+        "frac_of_microglia": 0.03333,
+        "n_permissive_per_1000_cells": 15.28176,
+        "independent_expected_frac": 0.04102,
+        "observed_over_independent": 0.81255
+      },
+      {
+        "sample": "S2",
+        "group": "Surgery",
+        "n_microglia": 1858,
+        "n_permissive": 41,
+        "frac_of_microglia": 0.02207,
+        "n_permissive_per_1000_cells": 11.89785,
+        "independent_expected_frac": 0.04102,
+        "observed_over_independent": 0.53791
+      },
+      {
+        "sample": "S3",
+        "group": "Surgery",
+        "n_microglia": 1284,
+        "n_permissive": 42,
+        "frac_of_microglia": 0.03271,
+        "n_permissive_per_1000_cells": 18.63354,
+        "independent_expected_frac": 0.04102,
+        "observed_over_independent": 0.79737
+      }
+    ],
+    "independent_expected_frac": 0.04102295185407387,
+    "note": "independent expectation multiplies marginal detection rates; a large shortfall means the arms are anti-correlated across cells (i.e. no cell can actually run the pathway at detectable level)"
+  },
+  "clustering": {
+    "resolution": 1.0,
+    "n_clusters": 27,
+    "cluster_purity": {
+      "0": 1.0,
+      "1": 0.9994526546250684,
+      "2": 0.9994478188845941,
+      "3": 1.0,
+      "4": 0.9992289899768697,
+      "5": 0.9863891112890312,
+      "6": 1.0,
+      "7": 0.9989247311827957,
+      "8": 0.9638694638694638,
+      "9": 0.9313893653516295,
+      "10": 0.9835766423357665,
+      "11": 0.9736346516007532,
+      "12": 0.8177215189873418,
+      "13": 0.7962466487935657,
+      "14": 0.8733624454148472,
+      "15": 0.6491228070175439,
+      "16": 1.0,
+      "17": 0.35294117647058826,
+      "18": 0.32124352331606215,
+      "19": 0.8936170212765957,
+      "20": 0.5084745762711864,
+      "21": 0.6153846153846154,
+      "22": 0.3218390804597701,
+      "23": 0.6865671641791045,
+      "24": 0.6944444444444444,
+      "25": 1.0,
+      "26": 0.3125
+    },
+    "panel_agreement_rate": 0.9629629629629629,
+    "de_corroborated_rate": 0.5555555555555556,
+    "batch_dominated_cluster_rate": 0.0,
+    "median_panel_margin": 2.7878823280334473,
+    "verdict": "annotation accepted"
+  },
+  "related_deposit_warning": {
+    "accession": "GSE289098",
+    "pmid": 41176600,
+    "finding": "same six libraries as GSE267933; barcode sets identical 6/6 (Jaccard 1.000); published mapping Control_rep1->barcode-6, rep2->5, rep3->2, Surgery_rep1->1, rep2->3, rep3->4",
+    "consequence": "NOT an independent replication. Effective n stays 3 vs 3 from one experiment; pooling the two deposits would be pseudoreplication."
+  },
+  "power_statement": "n=3 vs 3 animals. Two-sided exact permutation over C(6,3)=20 splits has a minimum attainable p of 0.10. No contrast here can reach 0.05 regardless of effect size; p-values are reported as positions among splits, and effect sizes with bootstrap CIs carry the information.",
+  "core_genes": [
+    "Tlr2",
+    "Tlr4",
+    "Tlr7",
+    "Tlr8",
+    "Myd88",
+    "Bax",
+    "Bak1",
+    "Bid",
+    "Rictor",
+    "Ninj1"
+  ],
+  "usage": "python 15_gse267933_sc.py config/central_config.yaml --resolution 1.0",
+  "caveat": [
+    "One experiment, one lab, one strain, one sex, one timepoint (24 h).",
+    "Single-CELL dissociation can change cell-type proportions; a microglial fraction difference is not by itself proof of in vivo expansion.",
+    "Transcript abundance is not pathway activity; no contact or lysis readout.",
+    "GSE289098 is the same data and must not be counted as validation."
+  ]
+}

@@ -1,0 +1,5 @@
+sample	group	MPS_v0	MPS_z	p_empirical	geo_accession	series_title	xlsx_column
+C1_hippocampus, naïve, rep1	naive	0.994396917970074	166.916236127812	0.391608391608392	GSM6635112	hippocampus, naïve, rep1	C1
+C2_hippocampus, naïve, rep2	naive	0.945208084011239	142.158999446513	1	GSM6635113	hippocampus, naïve, rep2	C2
+P1_hippocampus, surgery, day 3, rep1	surgery_day3	0.933724649772577	138.080168391234	1	GSM6635114	hippocampus, surgery, day 3, rep1	P1
+P2_hippocampus, surgery, day 3, rep2	surgery_day3	0.90245889315343	141.491021350552	1	GSM6635115	hippocampus, surgery, day 3, rep2	P2

@@ -1,0 +1,76 @@
+{
+  "accession": "GSE163943",
+  "inputs": [
+    {
+      "path": "data\\raw\\GSE163943_series_matrix.txt.gz",
+      "bytes": 2054390,
+      "sha256": "e1e311e07a09239647bbe7dac963b024378d014f7aa332836a027d2e4efdfce1"
+    },
+    {
+      "path": "data\\raw\\GPL26963_family.soft.gz",
+      "bytes": 241977169,
+      "sha256": "0d7601ff83b6c0ca273497ca4504b556ec306b3673003c10567709d5101dae10"
+    }
+  ],
+  "groups": {
+    "control": 4,
+    "POD": 4
+  },
+  "samples": [
+    {
+      "sample": "GSM4990940",
+      "series_title": "Blood-Ctrl-rep1",
+      "group": "control"
+    },
+    {
+      "sample": "GSM4990941",
+      "series_title": "Blood-Ctrl-rep2",
+      "group": "control"
+    },
+    {
+      "sample": "GSM4990942",
+      "series_title": "Blood-Ctrl-rep3",
+      "group": "control"
+    },
+    {
+      "sample": "GSM4990943",
+      "series_title": "Blood-Ctrl-rep4",
+      "group": "control"
+    },
+    {
+      "sample": "GSM4990944",
+      "series_title": "Blood-POD-rep1",
+      "group": "POD"
+    },
+    {
+      "sample": "GSM4990945",
+      "series_title": "Blood-POD-rep2",
+      "group": "POD"
+    },
+    {
+      "sample": "GSM4990946",
+      "series_title": "Blood-POD-rep3",
+      "group": "POD"
+    },
+    {
+      "sample": "GSM4990947",
+      "series_title": "Blood-POD-rep4",
+      "group": "POD"
+    }
+  ],
+  "n_genes": 41400,
+  "expr_min": 2.3219826,
+  "expr_max": 17.992619,
+  "outputs": {
+    "expr": "data\\processed\\GSE163943_expr.tsv",
+    "meta": "data\\processed\\GSE163943_meta.tsv"
+  },
+  "n_probes_raw": 60495,
+  "n_probes_mapped": 56779,
+  "mapping_rate_pct": 93.86,
+  "mapping_route": "GPL26963 ACC/ORF -> org.Hs.eg.db REFSEQ -> SYMBOL (R)",
+  "n_genes_symbol": 41400,
+  "platform": "GPL26963",
+  "group_assignment": "from series matrix !Sample_title (Blood-POD-rep* vs Blood-Ctrl-rep*)",
+  "expression_scale": "GEO series matrix values; already log2-like (range checked in scoring)"
+}

@@ -1,0 +1,305 @@
+{
+  "stage": "16 / GSE267933 depth and specificity controls",
+  "microglia_analysed": {
+    "C1": 1231,
+    "C2": 1046,
+    "C3": 1409,
+    "S1": 1440,
+    "S2": 1858,
+    "S3": 1284
+  },
+  "depth": {
+    "per_sample": [
+      {
+        "sample": "C1",
+        "group": "Control",
+        "n": 1231,
+        "median_genes": 2375.0,
+        "median_umi": 6822.0
+      },
+      {
+        "sample": "C2",
+        "group": "Control",
+        "n": 1046,
+        "median_genes": 2183.0,
+        "median_umi": 6518.5
+      },
+      {
+        "sample": "C3",
+        "group": "Control",
+        "n": 1409,
+        "median_genes": 2430.0,
+        "median_umi": 7303.0
+      },
+      {
+        "sample": "S1",
+        "group": "Surgery",
+        "n": 1440,
+        "median_genes": 2533.0,
+        "median_umi": 7508.5
+      },
+      {
+        "sample": "S2",
+        "group": "Surgery",
+        "n": 1858,
+        "median_genes": 2533.0,
+        "median_umi": 7060.0
+      },
+      {
+        "sample": "S3",
+        "group": "Surgery",
+        "n": 1284,
+        "median_genes": 2897.0,
+        "median_umi": 9551.5
+      }
+    ],
+    "median_genes_diff_surgery_minus_control": 325.0,
+    "median_genes_perm_p": 0.1,
+    "median_umi_diff": 1158.833333333333,
+    "median_umi_perm_p": 0.2,
+    "note": "positive difference = more transcripts sampled per cell in surgery, which loosens any multi-gene AND rule"
+  },
+  "observed": {
+    "per_sample": [
+      {
+        "sample": "C1",
+        "group": "Control",
+        "n_microglia": 1231,
+        "n": 22,
+        "frac": 0.017872
+      },
+      {
+        "sample": "C2",
+        "group": "Control",
+        "n_microglia": 1046,
+        "n": 22,
+        "frac": 0.021033
+      },
+      {
+        "sample": "C3",
+        "group": "Control",
+        "n_microglia": 1409,
+        "n": 23,
+        "frac": 0.016324
+      },
+      {
+        "sample": "S1",
+        "group": "Surgery",
+        "n_microglia": 1440,
+        "n": 48,
+        "frac": 0.033333
+      },
+      {
+        "sample": "S2",
+        "group": "Surgery",
+        "n_microglia": 1858,
+        "n": 41,
+        "frac": 0.022067
+      },
+      {
+        "sample": "S3",
+        "group": "Surgery",
+        "n_microglia": 1284,
+        "n": 42,
+        "frac": 0.03271
+      }
+    ],
+    "control_mean": 0.018409262542913196,
+    "surgery_mean": 0.02937011737852759,
+    "ratio": 1.595398909112406,
+    "diff": 0.010960854835614393,
+    "perm_p": 0.1,
+    "min_attainable_p": 0.1
+  },
+  "depth_matched": [
+    {
+      "target_umi": 3000,
+      "control_mean": 0.001498,
+      "surgery_mean": 0.001001,
+      "ratio": 0.668526,
+      "diff": -0.000496,
+      "perm_p": 0.6,
+      "per_sample": [
+        {
+          "sample": "C1",
+          "group": "Control",
+          "target_umi": 3000,
+          "n_microglia": 1231,
+          "frac": 0.001625,
+          "n": 2
+        },
+        {
+          "sample": "C2",
+          "group": "Control",
+          "target_umi": 3000,
+          "n_microglia": 1046,
+          "frac": 0.002868,
+          "n": 3
+        },
+        {
+          "sample": "C3",
+          "group": "Control",
+          "target_umi": 3000,
+          "n_microglia": 1409,
+          "frac": 0.0,
+          "n": 0
+        },
+        {
+          "sample": "S1",
+          "group": "Surgery",
+          "target_umi": 3000,
+          "n_microglia": 1440,
+          "frac": 0.001389,
+          "n": 2
+        },
+        {
+          "sample": "S2",
+          "group": "Surgery",
+          "target_umi": 3000,
+          "n_microglia": 1858,
+          "frac": 0.001615,
+          "n": 3
+        },
+        {
+          "sample": "S3",
+          "group": "Surgery",
+          "target_umi": 3000,
+          "n_microglia": 1284,
+          "frac": 0.0,
+          "n": 0
+        }
+      ]
+    },
+    {
+      "target_umi": 5000,
+      "control_mean": 0.007366,
+      "surgery_mean": 0.007136,
+      "ratio": 0.968736,
+      "diff": -0.00023,
+      "perm_p": 0.9,
+      "per_sample": [
+        {
+          "sample": "C1",
+          "group": "Control",
+          "target_umi": 5000,
+          "n_microglia": 1231,
+          "frac": 0.005686,
+          "n": 7
+        },
+        {
+          "sample": "C2",
+          "group": "Control",
+          "target_umi": 5000,
+          "n_microglia": 1046,
+          "frac": 0.008604,
+          "n": 9
+        },
+        {
+          "sample": "C3",
+          "group": "Control",
+          "target_umi": 5000,
+          "n_microglia": 1409,
+          "frac": 0.007807,
+          "n": 11
+        },
+        {
+          "sample": "S1",
+          "group": "Surgery",
+          "target_umi": 5000,
+          "n_microglia": 1440,
+          "frac": 0.011111,
+          "n": 16
+        },
+        {
+          "sample": "S2",
+          "group": "Surgery",
+          "target_umi": 5000,
+          "n_microglia": 1858,
+          "frac": 0.004844,
+          "n": 9
+        },
+        {
+          "sample": "S3",
+          "group": "Surgery",
+          "target_umi": 5000,
+          "n_microglia": 1284,
+          "frac": 0.005452,
+          "n": 7
+        }
+      ]
+    },
+    {
+      "target_umi": 7000,
+      "control_mean": 0.013699,
+      "surgery_mean": 0.017396,
+      "ratio": 1.269804,
+      "diff": 0.003696,
+      "perm_p": 0.3,
+      "per_sample": [
+        {
+          "sample": "C1",
+          "group": "Control",
+          "target_umi": 7000,
+          "n_microglia": 1231,
+          "frac": 0.012998,
+          "n": 16
+        },
+        {
+          "sample": "C2",
+          "group": "Control",
+          "target_umi": 7000,
+          "n_microglia": 1046,
+          "frac": 0.018164,
+          "n": 19
+        },
+        {
+          "sample": "C3",
+          "group": "Control",
+          "target_umi": 7000,
+          "n_microglia": 1409,
+          "frac": 0.009936,
+          "n": 14
+        },
+        {
+          "sample": "S1",
+          "group": "Surgery",
+          "target_umi": 7000,
+          "n_microglia": 1440,
+          "frac": 0.019444,
+          "n": 28
+        },
+        {
+          "sample": "S2",
+          "group": "Surgery",
+          "target_umi": 7000,
+          "n_microglia": 1858,
+          "frac": 0.015608,
+          "n": 29
+        },
+        {
+          "sample": "S3",
+          "group": "Surgery",
+          "target_umi": 7000,
+          "n_microglia": 1284,
+          "frac": 0.017134,
+          "n": 22
+        }
+      ]
+    }
+  ],
+  "detection_matched_null": {
+    "n_draws": 200,
+    "pool_size": 10837,
+    "top_k": 20,
+    "null_ratio_median": 1.5691687901554678,
+    "null_ratio_q95": 1.9582183092365892,
+    "observed_ratio": 1.595398909112406,
+    "percentile_of_observed": 0.46,
+    "interpretation": "observed ratio sits inside the null of equally detectable gene sets - no module specificity"
+  },
+  "caveat": [
+    "n=3 vs 3; minimum attainable two-sided p is 0.10.",
+    "Downsampling discards real signal along with the bias.",
+    "The null matches detectability, not co-expression structure."
+  ]
+}

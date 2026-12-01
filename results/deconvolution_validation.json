@@ -1,0 +1,257 @@
+{
+  "design": "leave-one-donor-out; synthetic mixtures from held-out donor profiles",
+  "seed": 20261130,
+  "folds": {
+    "N1": {
+      "n_signature_genes": 1200,
+      "celltypes": [
+        "OPC",
+        "astrocyte",
+        "neuron",
+        "oligodendrocyte"
+      ],
+      "markers_per_celltype": {
+        "OPC": 300,
+        "astrocyte": 300,
+        "neuron": 300,
+        "oligodendrocyte": 300
+      },
+      "by_sigma": {
+        "0.0": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.1678637758400057,
+          "tvd_p95": 0.23864500783805323,
+          "corr_per_celltype": {
+            "OPC": 0.9965547248655292,
+            "astrocyte": 0.9914862277104688,
+            "neuron": 0.9863693439926251,
+            "oligodendrocyte": 0.9936985798869087
+          },
+          "corr_mean": 0.9920272191138828,
+          "max_prop_median": 0.4662377640455489,
+          "collapse_flag": false
+        },
+        "0.25": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.20372689292501034,
+          "tvd_p95": 0.3382108327722388,
+          "corr_per_celltype": {
+            "OPC": 0.9753997754039548,
+            "astrocyte": 0.9607369271467425,
+            "neuron": 0.9513921920703772,
+            "oligodendrocyte": 0.9768567959472267
+          },
+          "corr_mean": 0.9660964226420754,
+          "max_prop_median": 0.46382392676560147,
+          "collapse_flag": false
+        },
+        "0.5": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.27137853545440166,
+          "tvd_p95": 0.5303926794912556,
+          "corr_per_celltype": {
+            "OPC": 0.92573905012085,
+            "astrocyte": 0.8988712656235609,
+            "neuron": 0.8585391272629561,
+            "oligodendrocyte": 0.9374871883089858
+          },
+          "corr_mean": 0.9051591578290882,
+          "max_prop_median": 0.4794815891012817,
+          "collapse_flag": false
+        },
+        "1.0": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.43871206697899146,
+          "tvd_p95": 0.8881286679417151,
+          "corr_per_celltype": {
+            "OPC": 0.739453112760246,
+            "astrocyte": 0.7908617066173751,
+            "neuron": 0.685626208707658,
+            "oligodendrocyte": 0.7636099373706521
+          },
+          "corr_mean": 0.7448877413639827,
+          "max_prop_median": 0.5127932289760314,
+          "collapse_flag": false
+        }
+      }
+    },
+    "N2": {
+      "n_signature_genes": 1500,
+      "celltypes": [
+        "OPC",
+        "astrocyte",
+        "microglia",
+        "neuron",
+        "oligodendrocyte"
+      ],
+      "markers_per_celltype": {
+        "OPC": 300,
+        "astrocyte": 300,
+        "microglia": 300,
+        "neuron": 300,
+        "oligodendrocyte": 300
+      },
+      "by_sigma": {
+        "0.0": {
+          "n_celltypes": 4,
+          "n_genes": 1500,
+          "n_sim": 200,
+          "tvd_median": 0.2484371631196935,
+          "tvd_p95": 0.47931093377301337,
+          "corr_per_celltype": {
+            "OPC": 0.9826019591401853,
+            "astrocyte": 0.9084876800439556,
+            "neuron": 0.7946073297168051,
+            "oligodendrocyte": 0.9958259357746044
+          },
+          "corr_mean": 0.9203807261688877,
+          "max_prop_median": 0.38591477554525266,
+          "collapse_flag": false
+        },
+        "0.25": {
+          "n_celltypes": 4,
+          "n_genes": 1500,
+          "n_sim": 200,
+          "tvd_median": 0.25509570772446044,
+          "tvd_p95": 0.545264492741936,
+          "corr_per_celltype": {
+            "OPC": 0.9498648383215833,
+            "astrocyte": 0.8442398685917595,
+            "neuron": 0.7243760122631588,
+            "oligodendrocyte": 0.9823867123360847
+          },
+          "corr_mean": 0.8752168578781466,
+          "max_prop_median": 0.3894113368429529,
+          "collapse_flag": false
+        },
+        "0.5": {
+          "n_celltypes": 4,
+          "n_genes": 1500,
+          "n_sim": 200,
+          "tvd_median": 0.31603194045374794,
+          "tvd_p95": 0.6122335198132851,
+          "corr_per_celltype": {
+            "OPC": 0.9004311398365313,
+            "astrocyte": 0.536254075668699,
+            "neuron": 0.570334585165279,
+            "oligodendrocyte": 0.9576559760812348
+          },
+          "corr_mean": 0.741168944187936,
+          "max_prop_median": 0.40098954770363615,
+          "collapse_flag": false
+        },
+        "1.0": {
+          "n_celltypes": 4,
+          "n_genes": 1500,
+          "n_sim": 200,
+          "tvd_median": 0.43929062261158547,
+          "tvd_p95": 0.8545409089845817,
+          "corr_per_celltype": {
+            "OPC": 0.6850721426201606,
+            "astrocyte": 0.39218232410053294,
+            "neuron": 0.3666950356325237,
+            "oligodendrocyte": 0.842649888472419
+          },
+          "corr_mean": 0.571649847706409,
+          "max_prop_median": 0.45436239687420465,
+          "collapse_flag": false
+        }
+      }
+    },
+    "N3": {
+      "n_signature_genes": 1200,
+      "celltypes": [
+        "OPC",
+        "astrocyte",
+        "neuron",
+        "oligodendrocyte"
+      ],
+      "markers_per_celltype": {
+        "OPC": 300,
+        "astrocyte": 300,
+        "neuron": 300,
+        "oligodendrocyte": 300
+      },
+      "by_sigma": {
+        "0.0": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.28951891656495277,
+          "tvd_p95": 0.46751396763290487,
+          "corr_per_celltype": {
+            "OPC": 0.9922739485916339,
+            "astrocyte": 0.9784870633338595,
+            "neuron": 0.9543545160789589,
+            "oligodendrocyte": 0.9957438292258165
+          },
+          "corr_mean": 0.9802148393075673,
+          "max_prop_median": 0.5094513197962051,
+          "collapse_flag": false
+        },
+        "0.25": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.3040459892896152,
+          "tvd_p95": 0.5510422926993217,
+          "corr_per_celltype": {
+            "OPC": 0.9770565056231616,
+            "astrocyte": 0.9630243936586544,
+            "neuron": 0.9309524019131671,
+            "oligodendrocyte": 0.9823606713065435
+          },
+          "corr_mean": 0.9633484931253817,
+          "max_prop_median": 0.5024599537928782,
+          "collapse_flag": false
+        },
+        "0.5": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.3423516259008586,
+          "tvd_p95": 0.6692269344162868,
+          "corr_per_celltype": {
+            "OPC": 0.9324322325324983,
+            "astrocyte": 0.9064294268084314,
+            "neuron": 0.8339389031867818,
+            "oligodendrocyte": 0.9535100122399387
+          },
+          "corr_mean": 0.9065776436919126,
+          "max_prop_median": 0.5149284716940329,
+          "collapse_flag": false
+        },
+        "1.0": {
+          "n_celltypes": 4,
+          "n_genes": 1200,
+          "n_sim": 200,
+          "tvd_median": 0.4352019201191456,
+          "tvd_p95": 0.9218000022185883,
+          "corr_per_celltype": {
+            "OPC": 0.8152557632082124,
+            "astrocyte": 0.7583945953615933,
+            "neuron": 0.6831842803838499,
+            "oligodendrocyte": 0.8201945847094836
+          },
+          "corr_mean": 0.7692573059157848,
+          "max_prop_median": 0.553433643871923,
+          "collapse_flag": false
+        }
+      }
+    }
+  },
+  "verdict": {
+    "rule": "usable if mean cross-donor r >= 0.80 at sigma=0 AND >= 0.60 at sigma=1.0",
+    "mean_r_sigma0": 0.964207594863446,
+    "mean_r_sigma1": 0.6952649649953923,
+    "usable": true
+  }
+}

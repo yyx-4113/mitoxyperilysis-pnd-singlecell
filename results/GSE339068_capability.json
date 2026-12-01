@@ -1,0 +1,222 @@
+{
+  "dataset": "GSE339068 mouse hippocampus, aged, tibial fracture + isoflurane",
+  "design": "Control n=5 vs PND n=5 (PCN treatment arm excluded)",
+  "unit_of_analysis": "animal",
+  "method": "MCP-counter style marker scoring (mean log2 CPM over top-80 cell-type markers), z-scored across samples",
+  "why_not_deconvolution": "see docs/deconvolution-status_v0.5.md; NNLS failed (r2 0.30-0.40, threshold-dependent, implausible composition)",
+  "detectability_floor": "with n=5 vs 5 the smallest two-sided Mann-Whitney p is 0.008",
+  "pathway_genes": [
+    {
+      "gene": "Tlr2",
+      "status": "detected",
+      "con_mean": 1.1990341347941418,
+      "pnd_mean": 1.9961821551111743,
+      "log2fc": 0.7971480203170325,
+      "p_mannwhitney": 0.007936507936507936,
+      "rho_with_microglia_score": 0.9393939393939393,
+      "fdr_BH": 0.06349206349206349
+    },
+    {
+      "gene": "Tlr4",
+      "status": "detected",
+      "con_mean": 1.2948243316775043,
+      "pnd_mean": 1.7718107114253674,
+      "log2fc": 0.47698637974786307,
+      "p_mannwhitney": 0.015873015873015872,
+      "rho_with_microglia_score": 0.9030303030303028,
+      "fdr_BH": 0.06349206349206349
+    },
+    {
+      "gene": "Tlr7",
+      "status": "detected",
+      "con_mean": 2.5195895036414075,
+      "pnd_mean": 2.4952522741197862,
+      "log2fc": -0.024337229521621317,
+      "p_mannwhitney": 0.6904761904761905,
+      "rho_with_microglia_score": 0.07878787878787878,
+      "fdr_BH": 0.7365079365079364
+    },
+    {
+      "gene": "Tlr8",
+      "status": "not detected",
+      "con_mean": null,
+      "pnd_mean": null,
+      "log2fc": null,
+      "p_mannwhitney": null,
+      "rho_with_microglia_score": null,
+      "fdr_BH": null
+    },
+    {
+      "gene": "Myd88",
+      "status": "detected",
+      "con_mean": 3.01257045319594,
+      "pnd_mean": 3.2251231557909046,
+      "log2fc": 0.2125527025949645,
+      "p_mannwhitney": 0.05555555555555555,
+      "rho_with_microglia_score": 0.6969696969696969,
+      "fdr_BH": 0.12698412698412698
+    },
+    {
+      "gene": "Bax",
+      "status": "detected",
+      "con_mean": 5.156811659240107,
+      "pnd_mean": 5.146911037029332,
+      "log2fc": -0.009900622210775367,
+      "p_mannwhitney": 0.6904761904761905,
+      "rho_with_microglia_score": 0.19999999999999998,
+      "fdr_BH": 0.7365079365079364
+    },
+    {
+      "gene": "Bak1",
+      "status": "detected",
+      "con_mean": 3.549010080136622,
+      "pnd_mean": 3.638848341637739,
+      "log2fc": 0.08983826150111707,
+      "p_mannwhitney": 0.30952380952380953,
+      "rho_with_microglia_score": 0.43030303030303024,
+      "fdr_BH": 0.45021645021645024
+    },
+    {
+      "gene": "Bid",
+      "status": "detected",
+      "con_mean": 3.7531463876593634,
+      "pnd_mean": 3.882665119901066,
+      "log2fc": 0.12951873224170285,
+      "p_mannwhitney": 0.5476190476190477,
+      "rho_with_microglia_score": 0.1515151515151515,
+      "fdr_BH": 0.673992673992674
+    },
+    {
+      "gene": "Rictor",
+      "status": "detected",
+      "con_mean": 6.132727909504704,
+      "pnd_mean": 6.170655436354492,
+      "log2fc": 0.037927526849788507,
+      "p_mannwhitney": 0.5476190476190477,
+      "rho_with_microglia_score": 0.2606060606060606,
+      "fdr_BH": 0.673992673992674
+    },
+    {
+      "gene": "Ninj1",
+      "status": "detected",
+      "con_mean": 3.4831943610920275,
+      "pnd_mean": 3.8272462337768154,
+      "log2fc": 0.3440518726847879,
+      "p_mannwhitney": 0.05555555555555555,
+      "rho_with_microglia_score": 0.8787878787878788,
+      "fdr_BH": 0.12698412698412698
+    },
+    {
+      "gene": "Nlrp3",
+      "status": "detected",
+      "con_mean": 1.0938710621077263,
+      "pnd_mean": 1.1198244066475165,
+      "log2fc": 0.025953344539790146,
+      "p_mannwhitney": 1.0,
+      "rho_with_microglia_score": 0.0303030303030303,
+      "fdr_BH": 1.0
+    },
+    {
+      "gene": "Casp1",
+      "status": "detected",
+      "con_mean": 1.4216136792108842,
+      "pnd_mean": 1.8808269860165328,
+      "log2fc": 0.45921330680564854,
+      "p_mannwhitney": 0.015873015873015872,
+      "rho_with_microglia_score": 0.6484848484848483,
+      "fdr_BH": 0.06349206349206349
+    },
+    {
+      "gene": "Gsdmd",
+      "status": "detected",
+      "con_mean": 1.949259337862464,
+      "pnd_mean": 2.4399306494815463,
+      "log2fc": 0.4906713116190822,
+      "p_mannwhitney": 0.015873015873015872,
+      "rho_with_microglia_score": 0.6969696969696969,
+      "fdr_BH": 0.06349206349206349
+    },
+    {
+      "gene": "Aifm1",
+      "status": "detected",
+      "con_mean": 4.6184152523616,
+      "pnd_mean": 4.716114863657811,
+      "log2fc": 0.09769961129621141,
+      "p_mannwhitney": 0.2222222222222222,
+      "rho_with_microglia_score": 0.4424242424242424,
+      "fdr_BH": 0.35555555555555557
+    },
+    {
+      "gene": "Cybb",
+      "status": "detected",
+      "con_mean": 1.1775453875513155,
+      "pnd_mean": 1.628128524543833,
+      "log2fc": 0.4505831369925175,
+      "p_mannwhitney": 0.031746031746031744,
+      "rho_with_microglia_score": 0.8060606060606059,
+      "fdr_BH": 0.10158730158730159
+    },
+    {
+      "gene": "Ncf1",
+      "status": "detected",
+      "con_mean": 3.7105418085116497,
+      "pnd_mean": 3.938719454915893,
+      "log2fc": 0.2281776464042431,
+      "p_mannwhitney": 0.09523809523809523,
+      "rho_with_microglia_score": 0.8787878787878788,
+      "fdr_BH": 0.1693121693121693
+    },
+    {
+      "gene": "Txnip",
+      "status": "detected",
+      "con_mean": 5.110251955825885,
+      "pnd_mean": 4.668389450074844,
+      "log2fc": -0.4418625057510406,
+      "p_mannwhitney": 0.09523809523809523,
+      "rho_with_microglia_score": -0.28484848484848485,
+      "fdr_BH": 0.1693121693121693
+    }
+  ],
+  "celltype_scores": [
+    {
+      "celltype": "astrocyte",
+      "con_mean_z": 0.10605475444360653,
+      "pnd_mean_z": -0.1060547544435722,
+      "delta_z": -0.21210950888717872,
+      "p_mannwhitney": 0.8412698412698413
+    },
+    {
+      "celltype": "endothelial",
+      "con_mean_z": -0.8836387093023422,
+      "pnd_mean_z": 0.88363870930235,
+      "delta_z": 1.7672774186046922,
+      "p_mannwhitney": 0.007936507936507936
+    },
+    {
+      "celltype": "microglia",
+      "con_mean_z": -0.824319317529094,
+      "pnd_mean_z": 0.8243193175290949,
+      "delta_z": 1.648638635058189,
+      "p_mannwhitney": 0.007936507936507936
+    },
+    {
+      "celltype": "neuron",
+      "con_mean_z": 0.6321741266665303,
+      "pnd_mean_z": -0.6321741266665175,
+      "delta_z": -1.264348253333048,
+      "p_mannwhitney": 0.05555555555555555
+    },
+    {
+      "celltype": "oligodendrocyte",
+      "con_mean_z": 0.45235139809020525,
+      "pnd_mean_z": -0.45235139809021385,
+      "delta_z": -0.904702796180419,
+      "p_mannwhitney": 0.30952380952380953
+    }
+  ],
+  "caveat": [
+    "Marker scores are RELATIVE abundance proxies, not cell fractions.",
+    "Cross-species/cross-platform reference transfer affects marker choice, not the fold change between samples of the same dataset.",
+    "Transcript abundance is not pathway activity; no membrane-contact or lysis measurement exists here."
+  ]
+}

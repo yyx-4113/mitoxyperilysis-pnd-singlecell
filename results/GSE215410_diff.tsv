@@ -1,0 +1,2 @@
+logFC	AveExpr	t	P.Value	adj.P.Val	B	tested_level	reference_level	direction_note
+-0.0517107295276528	0.94394713622683	-1.77442318253417	0.217987725001796	0.217987725001796	-4.62481474293347	surgery_day3	naive	logFC > 0 means higher in tested_level than reference_level

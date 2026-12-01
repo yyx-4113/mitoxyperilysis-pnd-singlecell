@@ -1,0 +1,93 @@
+{
+  "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE291nnn/GSE291019/suppl/GSE291019_RAW.tar",
+  "tar_bytes": 2341355520,
+  "requested_donors": [
+    "N2",
+    "N3",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "members": [
+    {
+      "name": "GSM8827638_N2_barcodes.tsv.gz",
+      "size": 46704,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827638_N2_features.tsv.gz",
+      "size": 1631524,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827638_N2_matrix.mtx.gz",
+      "size": 119283503,
+      "resumed_from": 12582912,
+      "status": "resumed"
+    },
+    {
+      "name": "GSM8827639_N3_barcodes.tsv.gz",
+      "size": 50475,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827639_N3_features.tsv.gz",
+      "size": 2919197,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827639_N3_matrix.mtx.gz",
+      "size": 166738971,
+      "resumed_from": 15728640,
+      "status": "resumed"
+    },
+    {
+      "name": "GSM8827646_D1_barcodes.tsv.gz",
+      "size": 37695,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827646_D1_features.tsv.gz",
+      "size": 2546555,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827646_D1_matrix.mtx.gz",
+      "size": 127024762,
+      "resumed_from": 13631488,
+      "status": "resumed"
+    },
+    {
+      "name": "GSM8827647_D2_barcodes.tsv.gz",
+      "size": 58407,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827647_D2_features.tsv.gz",
+      "size": 3289338,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827647_D2_matrix.mtx.gz",
+      "size": 240552421,
+      "resumed_from": 14680064,
+      "status": "resumed"
+    },
+    {
+      "name": "GSM8827648_D3_barcodes.tsv.gz",
+      "size": 54533,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827648_D3_features.tsv.gz",
+      "size": 2734330,
+      "status": "cached"
+    },
+    {
+      "name": "GSM8827648_D3_matrix.mtx.gz",
+      "size": 224498595,
+      "resumed_from": 6291456,
+      "status": "resumed"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-11-30T17:00:12.870255+00:00",
+  "stage": "5 / GSE279516 single-nucleus attribution",
+  "note": "SHA256 of every input, script and headline output for stage 5, so any later edit to a number is detectable.",
+  "files": {
+    "data/raw/GSE279516/GSE279516_RAW.tar": {
+      "role": "input_tar",
+      "bytes": 41451520,
+      "sha256": "066463fb1f8043db13d508c6e674a815a2110720fe67ec9ddacd45593722c6ac"
+    },
+    "data/raw/GSE279516/GSM8574623_filtered_feature_matrix.h5": {
+      "role": "input_h5",
+      "bytes": 41448176,
+      "sha256": "862c24821bb5e0913ed8ee17aca7394ff077785d75f79485fb60ba05e9455746"
+    },
+    "pipeline/11_gse279516_sc.py": {
+      "role": "script",
+      "bytes": 20130,
+      "sha256": "25a772af5528874a6f89ae51d592f2ac6f53190fec79ec117070948dc0e22540"
+    },
+    "pipeline/12_gse279516_robustness.py": {
+      "role": "script",
+      "bytes": 19700,
+      "sha256": "feaa40ceeab52e32c9f23f05760053624b2e0e04b090e95090ef617ddc434889"
+    },
+    "pipeline/13_figure_gse279516.py": {
+      "role": "script",
+      "bytes": 7619,
+      "sha256": "ae98cb7cb73db61004874aa338d1f8dc553a453dabee101293f6dcdb28b24fdf"
+    },
+    "results/GSE279516_singlecell.json": {
+      "role": "output",
+      "bytes": 3864,
+      "sha256": "83ba9a0c5bdea4d74c40b5a926e0a93373157195ad19dc2f07a5618781e647b1"
+    },
+    "results/GSE279516_robustness.json": {
+      "role": "output",
+      "bytes": 32716,
+      "sha256": "6f33fa0fc6f677dbb4cfffa1733611c8d64a518fcdc9a3e209c5589dc603c106"
+    },
+    "results/GSE279516_ratio_bootstrap.tsv": {
+      "role": "output",
+      "bytes": 2815,
+      "sha256": "a5f125a26823a996ae24ac9631e53d99cac20d660684bd93b23f68a18d4a5d76"
+    },
+    "figures/fig_gse279516_attribution.png": {
+      "role": "figure",
+      "bytes": 613093,
+      "sha256": "e8e095c6faeb484770af526bd9b45eeb745a54ad5b41fd53a51c2e0e9801d0dc"
+    }
+  }
+}

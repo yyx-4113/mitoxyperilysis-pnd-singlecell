@@ -1,0 +1,21 @@
+{
+  "signature": "results/reference_signature_cpm.tsv",
+  "bulk": "results/_selftest_bulk.tsv",
+  "case_fold_bridging": false,
+  "match_rate_of_signature": 1.0,
+  "n_genes_fitted": 1491,
+  "signature_condition_number": 2.6433165344554506,
+  "per_sample_diagnostics": {
+    "test_sample": {
+      "r2": 0.9599560557589187,
+      "median_rel_residual": 0.11429795808830281,
+      "n_genes_used": 1491,
+      "low_fit_flag": false
+    }
+  },
+  "caveat": [
+    "NNLS returns proportions even when the reference cannot describe the target; read r2 before any proportion.",
+    "Proportions are relative composition, not absolute cell numbers.",
+    "The snRNA reference has a ~148x cytoplasmic depletion; transfer to whole-cell bulk carries a per-gene bias bounded by the sigma sweep in deconvolution_validation.json."
+  ]
+}

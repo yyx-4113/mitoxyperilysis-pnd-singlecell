@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DIR01-VIVO-v0.1 体内层动物分组与样本量分配方案</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 13mm 12mm; }
+  * { box-sizing: border-box; }
+  html { background: #eceef0; }
+  body {
+    margin: 0; padding: 12mm 12mm;
+    max-width: 210mm; margin: 0 auto; background: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", "Source Han Sans SC", sans-serif;
+    font-size: 10.1pt; line-height: 1.47; color: #1a1a1a;
+  }
+  h1 { font-size: 17pt; margin: 0 0 2mm; letter-spacing: .2px; }
+  h2 { font-size: 11.6pt; margin: 4.6mm 0 1.6mm; padding-bottom: 1.2mm;
+       border-bottom: 1.2px solid #1f6f66; color: #14524c; }
+  h3 { font-size: 10.6pt; margin: 4mm 0 1.5mm; color: #333; }
+  p { margin: 0 0 2mm; }
+  .meta { border: 1px solid #c9cfd2; padding: 3mm 4mm; margin-bottom: 5mm;
+          background: #f7f9f9; font-size: 9.2pt; }
+  .meta table { border: none; }
+  .meta td { border: none; padding: 0.6mm 3mm 0.6mm 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1.6mm 0 2.4mm; font-size: 8.6pt; }
+  th, td { border: 1px solid #b9c2c5; padding: 1.05mm 1.8mm; vertical-align: top; }
+  th { background: #eaf1f0; font-weight: 600; text-align: left; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  caption { caption-side: top; text-align: left; font-size: 8.6pt; color: #555;
+            padding-bottom: 1mm; }
+  .k { color: #8a2b2b; font-weight: 600; }
+  .box { border-left: 3px solid #1f6f66; background: #f4f8f7; padding: 2.5mm 3.5mm;
+         margin: 2mm 0 3mm; font-size: 9.4pt; }
+  .warn { border-left: 3px solid #a83a2a; background: #fbf4f2; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt;
+         background: #f2f4f4; padding: 0 1mm; }
+  ul, ol { margin: 0 0 2.5mm; padding-left: 5.5mm; }
+  li { margin-bottom: 0.8mm; }
+  .sig td { height: 12mm; }
+  .foot { margin-top: 5mm; font-size: 8.2pt; color: #666; border-top: 1px solid #ccd;
+          padding-top: 2mm; }
+  table, .box { page-break-inside: avoid; }
+  h2, h3 { page-break-after: avoid; }
+  .pagebreak { page-break-before: always; }
+  @media screen { body { box-shadow: 0 0 12px rgba(0,0,0,.12); } }
+  @media print { html { background: #fff; } body { box-shadow: none; padding: 0; } }
+</style>
+</head>
+<body>
+
+<h1>体内层动物分组与样本量分配方案</h1>
+<div class="meta">
+<table>
+<tr><td><b>文档编号</b> DIR01-VIVO-v0.1</td><td><b>版本</b> v0.1</td><td><b>日期</b> 2026-12-01</td></tr>
+<tr><td><b>所属方向</b> 方向① 直接测接触/氧化 + 双打击强度</td><td><b>状态</b> 设计定稿，待批件与回填</td><td><b>密级</b> 内部</td></tr>
+<tr><td colspan="3"><b>关联</b> exp-design_v0.1.md ／ results/invivo_design.json ／ results/invivo_allocation_*.tsv</td></tr>
+</table>
+</div>
+
+<div class="box">
+<b>打印设置</b>：A4、纵向、缩放 100%、边距"默认"，勾选"背景图形"。页脚页码由打印对话框勾选"页眉和页脚"生成。<br>
+<b>本页数字全部由脚本生成</b>（<code>05_icc_backfill.py</code>、<code>06_allocate_animals.py</code>），与 <code>results/</code> 产物逐项一致；手改任何数字都会使一致性检查失败。
+</div>
+
+<h2>0　摘要（可单独打印张贴）</h2>
+<table>
+<caption>表 0　方案要点</caption>
+<thead><tr><th style="width:22%">项</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>主终点</td><td>动物层面均值：每 Iba1⁺ 细胞 PLA 点数（海马 CA1+DG），log 尺度</td></tr>
+<tr><td>设计</td><td>禁食（0/6/12/16 h）× 手术（sham／30 min／90 min）；先做核心 2×2</td></tr>
+<tr><td>随机化单位</td><td><b>笼</b>（非动物）；每笼 4 只、四臂各 1 只（完整区组）</td></tr>
+<tr><td>主分析</td><td>2×2 交互项（log 尺度），动物为独立单位；报 β 与 95% CI</td></tr>
+<tr><td>V1 预实验</td><td>4 格 × 3 = <b>12 只</b>；只估 σ_bio／σ_cell／ICC，<b>不做</b>假设检验</td></tr>
+<tr><td>V2 主实验</td><td>4 格 × 11 = <b>44 只</b>；MDE = 1.731 σ_bio（80% 功效，α=0.05）</td></tr>
+<tr><td>V3 剂量扩展</td><td>8 格 × 10 = <b>80 只</b>，<b>条件启动</b>（仅 V2 交互阳性）</td></tr>
+<tr><td>V4 行为</td><td>4 格 × 10 = <b>40 只</b>，<b>条件启动</b>（仅 V2 组织学阳性）</td></tr>
+<tr><td>动物总数</td><td>基线 <b>56</b> 只；全开 <b>176</b> 只</td></tr>
+<tr><td>盲法</td><td>切片／图像编号由第二人编码；统计输出生成后才解码</td></tr>
+</tbody>
+</table>
+
+<h2>1　目的与假设</h2>
+<p><b>H1</b>：术前禁食（代谢打击）与手术（免疫打击）对海马小胶质-线粒体/质膜邻近事件存在<b>超加性</b>交互，即双打击效应大于两单打击之和（log 尺度）。<b>H0</b>：交互项 = 0。</p>
+<p><b>本层不能回答</b>：接触<b>驻留时长</b>（PLA 是静态量）、因果关系（需遗传模型）。二者只能由体外逐事件成像回答。</p>
+<div class="box">为什么只做 2×2 而不铺全 12 格：交互对比的标准误为 2σ/√n，只取决于每格 n，与格数无关；格数增加只增加自由度。全 12 格 × 同 n 要多花 3 倍动物却几乎不提功效。剂量形状交给体外 5×5 剂量面，体内只验证<b>最强对比</b>是否成立。</div>
+
+<h2>2　分组表</h2>
+<table>
+<caption>表 2-1　核心 2×2（V1／V2／V4）</caption>
+<thead><tr><th style="width:18%">禁食 ＼ 手术</th><th>sham（仅麻醉 2 h）</th><th>开腹 90 min + 肠管操作</th></tr></thead>
+<tbody>
+<tr><td><b>0 h</b></td><td>V1 n=3；V2 n=11；V4 n=10</td><td>V1 n=3；V2 n=11；V4 n=10</td></tr>
+<tr><td><b>16 h</b></td><td>V1 n=3；V2 n=11；V4 n=10</td><td>V1 n=3；V2 n=11；V4 n=10</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>表 2-2　全 12 格（加粗为 V3 补齐格）</caption>
+<thead><tr><th style="width:18%">禁食 ＼ 手术</th><th>sham</th><th>开腹 30 min</th><th>开腹 90 min</th></tr></thead>
+<tbody>
+<tr><td><b>0 h</b></td><td>核心</td><td><b>V3 n=10</b></td><td>核心</td></tr>
+<tr><td><b>6 h</b></td><td><b>V3 n=10</b></td><td><b>V3 n=10</b></td><td><b>V3 n=10</b></td></tr>
+<tr><td><b>12 h</b></td><td><b>V3 n=10</b></td><td><b>V3 n=10</b></td><td><b>V3 n=10</b></td></tr>
+<tr><td><b>16 h</b></td><td>核心</td><td><b>V3 n=10</b></td><td>核心</td></tr>
+</tbody>
+</table>
+<p>麻醉统一 2% 七氟烷 2 h，与 Stage 7（GSE222430）暴露一致。禁食上限 <b>16 h</b>，不设 18 h：>16 h 已伴随明显体重下降与应激激素升高，会把"代谢打击"与"应激打击"混在一起。</p>
+
+<h2>3　样本量：n 由实测 ICC 回填，不预先写死</h2>
+<h3>3.1　主终点是动物均值，不是细胞</h3>
+<p>每只动物取 CA1+DG 的 Iba1⁺ 细胞计数 PLA 点数并取动物均值。设 σ_bio² 为动物间方差、σ_cell² 为动物内细胞间方差、k 为每只动物计数的细胞数：</p>
+<p><code>ICC = σ_bio² / (σ_bio² + σ_cell²)</code>　　<code>DEFF = 1 + (1 − ICC) / (k · ICC)</code>　　<code>n = n_base(δ) × DEFF</code></p>
+<div class="box warn">
+<b>两个反直觉但正确的结论</b><br>
+1. <b>ICC 低不是好消息。</b>ICC=0.05 意味着 95% 的变异是细胞级噪声，必须靠多测细胞平均掉；k=10 时 DEFF 达 2.900，等于多养近 3 倍动物。要让 DEFF≤1.15 需 127 个细胞/动物——做不到就只能加动物。<br>
+2. <b>ICC 高时多测细胞几乎无用。</b>ICC=0.50 时 k=7 即够（DEFF 1.133），再增加细胞不改变动物均值的不确定性，只能加动物。
+</div>
+
+<h3>3.2　回填表（δ 固定 1.8 σ_bio，n_base = 11）</h3>
+<table>
+<caption>表 3　ICC × k → 所需 n、动物数与动物均值信度</caption>
+<thead><tr><th class="num">ICC</th><th class="num">DEFF k=10</th><th class="num">DEFF k=30</th><th class="num">DEFF k=50</th><th class="num">n（k=30）</th><th class="num">2×2 动物数</th><th class="num">信度（k=30）</th><th class="num">DEFF≤1.15 所需 k</th></tr></thead>
+<tbody>
+<tr><td class="num">0.05</td><td class="num">2.900</td><td class="num">1.633</td><td class="num">1.380</td><td class="num">18</td><td class="num">72</td><td class="num">0.612</td><td class="num">127</td></tr>
+<tr><td class="num">0.10</td><td class="num">1.900</td><td class="num">1.300</td><td class="num">1.180</td><td class="num">15</td><td class="num">60</td><td class="num">0.769</td><td class="num">60</td></tr>
+<tr><td class="num">0.20</td><td class="num">1.400</td><td class="num">1.133</td><td class="num">1.080</td><td class="num">13</td><td class="num">52</td><td class="num">0.882</td><td class="num">27</td></tr>
+<tr><td class="num">0.30</td><td class="num">1.233</td><td class="num">1.078</td><td class="num">1.047</td><td class="num">12</td><td class="num">48</td><td class="num">0.928</td><td class="num">16</td></tr>
+<tr><td class="num">0.50</td><td class="num">1.100</td><td class="num">1.033</td><td class="num">1.020</td><td class="num">12</td><td class="num">48</td><td class="num">0.968</td><td class="num">7</td></tr>
+</tbody>
+</table>
+<p style="font-size:8.8pt;color:#555">信度 = k·ICC/(1+(k−1)·ICC)，&lt;0.7 说明该动物均值不足以给动物排序。完整 7×5 表见 <code>results/in_vivo_n_by_icc.tsv</code>。</p>
+
+<h3>3.3　V1 → V2 三步回填</h3>
+<ol>
+<li><b>取材</b>：12 只（4 格 × 3），每只计数 ≥30 个 Iba1⁺ 细胞，每格 3 个解剖切面。</li>
+<li><b>估方差</b>：单因素 ANOVA 拆 MSB 与 MSW，<code>ICC = (MSB−MSW)/(MSB+(k−1)MSW)</code>，同时得 σ_bio、σ_cell。<b>用 ICC 的 90% 上限</b>去查表定 n，不用点估计（3 只动物估出的下限极不稳定，用点估计会系统性低估 n）。</li>
+<li><b>定 n 并冻结</b>：n = ceil(n_base(δ_obs) × DEFF)，δ_obs = 预期绝对差／σ_bio；n 写进预注册，之后不得减半。</li>
+</ol>
+<div class="box warn"><b>预算上限规则（事先写死）</b>：若回填后 2×2 动物数 &gt;80（n&gt;20）：① 先把 k 提到 50；② 若 ICC&lt;0.1（细胞噪声主导），改"每只 50 细胞 + 混合模型（动物随机截距）"，主终点降级为双水平；③ 仍超预算则本层只保留 n=12 作一致性检验，主结论交给体外。<b>不得</b>降到 n&lt;8 还宣称检验交互。</div>
+
+<h3>3.4　检出下限</h3>
+<table>
+<caption>表 4　δ（动物间 SD 的倍数）→ 所需 n／格</caption>
+<thead><tr><th class="num">δ</th><th class="num">1.2</th><th class="num">1.5</th><th class="num">1.8</th><th class="num">2.0</th><th class="num">2.5</th><th class="num">3.0</th></tr></thead>
+<tbody><tr><td>n／格</td><td class="num">23</td><td class="num">15</td><td class="num">11</td><td class="num">9</td><td class="num">6</td><td class="num">5</td></tr></tbody>
+</table>
+<p>n=11 → MDE <b>1.731</b>；n=12 → 1.654；n=8 → 2.052。<b>含义</b>：体内层只能检出 ≥1.7 σ_bio 的交互。真实交互若只有 1.2 σ（23/格 = 92 只，超预算），本层<b>必然阴性</b>；届时不得解释为"通路不成立"，只能写"体内层对 &lt;1.7 σ 无功效"。</p>
+
+<h2>4　随机化与分配隐藏</h2>
+<table>
+<thead><tr><th style="width:16%">环节</th><th>规则</th><th style="width:30%">防的是什么</th></tr></thead>
+<tbody>
+<tr><td>随机化单位</td><td>笼；每笼 4 只、四臂各 1 只（完整区组）</td><td>笼效应系统性偏向某臂</td></tr>
+<tr><td>入组</td><td>到货先称重、打耳标，按体重排序后<b>在笼内</b>随机分配四臂</td><td>体重差异混淆手术耐受</td></tr>
+<tr><td>手术日</td><td>每臂在 6 个手术日均分（每日每臂 2 只）</td><td>日间批次效应</td></tr>
+<tr><td>当日顺序</td><td>每日 1–8 号随机排列</td><td>麻醉/器械疲劳、时段效应</td></tr>
+<tr><td>编码</td><td>每只 3 字母 + 2 数字盲码；笼卡只印盲码与手术信息，<b>不印禁食时长</b></td><td>分析者与取材者对禁食知情</td></tr>
+<tr><td>分配隐藏</td><td>禁食由动物房按盲码执行；术者按盲码排台</td><td>术者选择性操作</td></tr>
+<tr><td>解码时点</td><td>统计输出（交互项估计与 CI）生成后由第二人解码</td><td>按结果调模型</td></tr>
+</tbody>
+</table>
+<p>分配已由 <code>06_allocate_animals.py</code>（seed 20261201）生成：V1 12 只／3 笼；V2 44 只／11 笼；V3 80 只／20 笼；V4 40 只／10 笼。每笼四臂齐全，各臂计数完全相等。</p>
+
+<h2>5　动物分配与笼卡</h2>
+<p>示例（V2 第 1 笼）：盲码 WKX63／WYA03／ZLK25／OIU33；禁食 0／0／16／16；手术 lap90／sham／lap90／sham；手术日 5／4／1／3。</p>
+<ul>
+<li>完整表：<code>results/invivo_allocation_V2_main.tsv</code>（animal_id, cage, fasting_h, surgery, surgery_min, weight_g, ear_tag, blinding_code, surgery_day, surgery_order, sacrifice_h）。</li>
+<li>打印笼卡：<code>results/invivo_cage_cards.tsv</code>（已剔除禁食列）。</li>
+<li><code>weight_g</code> 与 <code>ear_tag</code> 故意留空：到货后、首个手术日前填写。</li>
+</ul>
+<div class="box warn"><b>最容易出错的一步</b>：禁食起始时刻 = 手术时刻 − 禁食时长。排台必须保证起始时刻落在 08:00–10:00；若 16 h 组的禁食从下午开始，其昼夜相位与 0 h 组不同，会直接造出假交互。实际时刻逐只记录。</div>
+
+<h2>6　手术与取材要点</h2>
+<table>
+<thead><tr><th style="width:14%">步骤</th><th>操作</th><th style="width:34%">关键参数</th></tr></thead>
+<tbody>
+<tr><td>麻醉</td><td>2% 七氟烷 + 100% O₂，诱导箱 → 面罩</td><td>统一 2 h；术中保温 37 ℃</td></tr>
+<tr><td>镇痛</td><td>术前 30 min 丁丙诺啡 0.05 mg/kg SC</td><td>三组一致，含 sham</td></tr>
+<tr><td>sham</td><td>仅麻醉 2 h，不切皮</td><td>与手术组同笼、同日</td></tr>
+<tr><td>开腹</td><td>正中切口 1.5 cm，牵开 30 或 90 min，肠管轻操作</td><td>时间即强度梯度</td></tr>
+<tr><td>关腹</td><td>3-0 丝线两层缝合；苏醒前保温</td><td>记录切皮至关腹时间</td></tr>
+<tr><td>取材</td><td>24 h：深麻 → 冰 PBS 灌注 → 4% PFA 24 h → 30% 蔗糖</td><td>灌注不足整只排除</td></tr>
+<tr><td>切片</td><td>冠状 40 µm，Bregma −1.5 至 −3.0</td><td>每只 12 张，等距取 4 张</td></tr>
+<tr><td>计数</td><td>每只 ≥30 个 Iba1⁺ 细胞，CA1 与 DG 分开记</td><td>共聚焦 z-stack，阈值固定</td></tr>
+</tbody>
+</table>
+
+<h2>7　终点与统计</h2>
+<table>
+<thead><tr><th style="width:12%">层级</th><th>指标</th><th style="width:44%">模型</th></tr></thead>
+<tbody>
+<tr><td>主要</td><td>每 Iba1⁺ 细胞 PLA 点数（动物均值，log）</td><td>2×2 双因素 ANOVA，<b>交互项</b>为主；报 β、95% CI、η²</td></tr>
+<tr><td>次要</td><td>4-HNE/TOM20 共定位指数；p-NDRG1(T346)⁺ 比例；Iba1⁺ 密度</td><td>同模型，BH-FDR</td></tr>
+<tr><td>探索</td><td>NOR 辨别指数（V4）</td><td>2×2 ANOVA；仅方向性</td></tr>
+</tbody>
+</table>
+<p>统计单位 = 动物；细胞数只作均值精度，<b>不得</b>当 n。若 V1 显示高 ICC，补"动物随机截距 + 细胞水平"混合模型作敏感性分析。主终点不校正，次要终点报 q。阴性时必须同时报 MDE（1.731 σ_bio），不得只写 p&gt;0.05。</p>
+
+<h2>8　质控与排除（前置）</h2>
+<table>
+<thead><tr><th style="width:26%">项</th><th>门槛</th><th style="width:30%">处理</th></tr></thead>
+<tbody>
+<tr><td>到货体重</td><td>24–40 g；组间 CV &lt;15%</td><td>超范围不入组</td></tr>
+<tr><td>术后 24 h 体重</td><td>下降 &gt;20%</td><td>排除并记录</td></tr>
+<tr><td>灌注质量</td><td>肝/脑色泽均匀，无残留血</td><td>不达标整只排除</td></tr>
+<tr><td>切片抗原</td><td>每批含 1 张已知阳性对照片</td><td>失败整批重染</td></tr>
+<tr><td>PLA 对照</td><td>无初级抗体孔信号 &lt;实验组 10%</td><td>超标整批作废</td></tr>
+<tr><td>细胞计数</td><td>每只 ≥30 个 Iba1⁺ 细胞</td><td>不足记"不可评估"，不补动物凑数</td></tr>
+<tr><td>手术时间偏差</td><td>超目标 ±10 min</td><td>记录，敏感性分析排除</td></tr>
+</tbody>
+</table>
+<p>排除必须先于揭盲执行，并报告排除数与原因。</p>
+
+<h2>9　时间线与预算</h2>
+<table>
+<thead><tr><th style="width:16%">阶段</th><th>事项</th></tr></thead>
+<tbody>
+<tr><td>0–8 周</td><td>伦理批件；18 月龄雄性订购（需提前 4–8 周）；试剂到位</td></tr>
+<tr><td>8–9 周</td><td>V1：12 只，手术 3 天；取材与染色 2 周</td></tr>
+<tr><td>9–11 周</td><td>估 ICC／σ_bio → 回填 n → 冻结预注册</td></tr>
+<tr><td>11–15 周</td><td>V2：44 只，6 个手术日；切片与成像 4 周</td></tr>
+<tr><td>15–17 周</td><td>主分析 + 揭盲；判定 V3／V4 是否启动（各需 8–10 周）</td></tr>
+</tbody>
+</table>
+<table>
+<caption>表 9　预算粗估（需向动物房与平台核实）</caption>
+<thead><tr><th>项</th><th>单价</th><th class="num">基线 56 只</th><th class="num">全开 176 只</th></tr></thead>
+<tbody>
+<tr><td>18 月龄雄性 C57BL/6J</td><td>800–1200 元/只</td><td class="num">4.5–6.7 万</td><td class="num">14–21 万</td></tr>
+<tr><td>饲养（8–12 元/只/周 × 4 周）</td><td>—</td><td class="num">0.2–0.3 万</td><td class="num">0.6–0.8 万</td></tr>
+<tr><td>抗体／PLA 试剂</td><td>按 4 格批量</td><td class="num">1.5–2.5 万</td><td class="num">4–6 万</td></tr>
+<tr><td>切片与成像机时</td><td>—</td><td class="num">1–2 万</td><td class="num">3–5 万</td></tr>
+<tr><td><b>合计</b></td><td>—</td><td class="num"><b>7–11 万</b></td><td class="num"><b>22–33 万</b></td></tr>
+</tbody>
+</table>
+
+<h2>10　判定与降级</h2>
+<table>
+<thead><tr><th style="width:14%">判定</th><th>条件</th><th style="width:36%">动作</th></tr></thead>
+<tbody>
+<tr><td><b>Go</b></td><td>V2 交互项 95% CI 排除 0 且方向为超加性；效应 ≥1.7 σ_bio；4-HNE 或 p-NDRG1 至少一项同向</td><td>启动 V3／V4</td></tr>
+<tr><td><b>No-go</b></td><td>交互 CI 含 0 且效应 &lt;1.7 σ_bio</td><td>停止扩数据；只写"无功效"，不写"通路不成立"</td></tr>
+<tr><td><b>改判</b></td><td>单打击单独给出与双打击相同效应</td><td>判为相加而非交互，主结论改写</td></tr>
+<tr><td><b>降级</b></td><td>交互阳性但 4-HNE／p-NDRG1 均不同向</td><td>只写"邻近事件增加"，不写"氧化损伤"</td></tr>
+<tr><td><b>降级</b></td><td>仅 Iba1⁺ 密度升高而 PLA 点数不变</td><td>写"小胶质增多"，不写"接触增多"</td></tr>
+</tbody>
+</table>
+
+<h2>11　签署</h2>
+<table class="sig">
+<thead><tr><th style="width:34%">角色</th><th style="width:22%">姓名</th><th style="width:24%">签字</th><th style="width:20%">日期</th></tr></thead>
+<tbody>
+<tr><td>项目负责人（PI）</td><td>杨永新</td><td></td><td></td></tr>
+<tr><td>动物实验负责人</td><td></td><td></td><td></td></tr>
+<tr><td>动物伦理批件号</td><td></td><td></td><td></td></tr>
+<tr><td>实验动物中心（笼位确认）</td><td></td><td></td><td></td></tr>
+<tr><td>统计（预注册审核）</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<div class="foot">
+本方案为设计文件，不构成伦理批件；实施前须取得 IACUC 批准。人源桥接层另需 IRB 批准（目前未取得）。<br>
+DIR01-VIVO-v0.1｜2026-12-01｜数字来源：results/invivo_design.json、results/invivo_n_by_icc.tsv、results/invivo_allocation_summary.json
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-11-30T13:35:11.532951+00:00",
+  "accession": "GSE235046",
+  "inputs": [
+    {
+      "path": "data\\raw\\GSE235046_Count_table.txt.gz",
+      "bytes": 1110939,
+      "sha256": "683ec07b3d81ea8cb6b834b08e071ba9ec2b89f49c61ac303029864b1a110906"
+    },
+    {
+      "path": "data\\raw\\GSE235046_series_matrix.txt.gz",
+      "bytes": 3007,
+      "sha256": "e3c13484c4e4062d86f348072ea6560e628e8bf31f541425088a82f33173c0a5"
+    }
+  ],
+  "design_observed": {
+    "Media": 3,
+    "LPS": 3,
+    "CS": 3,
+    "LPS+CS": 3,
+    "LPS+CS+Torin": 3
+  },
+  "design_expected": {
+    "Media": 3,
+    "CS": 3,
+    "LPS": 3,
+    "LPS+CS": 3,
+    "LPS+CS+Torin": 3
+  },
+  "design_pass": true,
+  "n_genes_raw": 55665,
+  "n_genes_after_symbol_dedup": 55543,
+  "n_duplicate_symbols_removed": 122,
+  "biotype_top": {
+    "protein_coding": 21900,
+    "lncRNA": 10209,
+    "processed_pseudogene": 9964,
+    "TEC": 3241,
+    "unprocessed_pseudogene": 2665,
+    "miRNA": 2207,
+    "snoRNA": 1507,
+    "snRNA": 1385
+  },
+  "libsize_min": 32572172,
+  "libsize_max": 65285546,
+  "mapping_source": "series_matrix !Sample_characteristics_ch1 (treatment:)",
+  "outputs": {
+    "counts": "data\\processed\\GSE235046_counts_symbol.tsv",
+    "sample_map": "data\\processed\\GSE235046_sample_map.tsv"
+  },
+  "note": "Column names in the GEO count table are numeric accessions, not treatment labels; group assignment is derived solely from the series matrix in sample-column order."
+}

@@ -1,0 +1,12 @@
+MPS-v0 signature report (AUTOMATED; no biological interpretation added)
+Input: ./data/processed/GSE235046_counts_symbol.tsv
+Groups: CS=3 LPS=3 LPSCS=3 LPSCSTorin=3 Media=3
+Genes input / after edgeR+voom filter: 55543 / 15477
+Thresholds: |log2FC|>0.5849625007, FDR_syn<0.05, FDR_rescue<0.1, opposite rescue direction
+Up genes: 500; Down genes: 500
+Top 15 up: 
+Gm25745, Tmem114, Card14, Gm38575, Klrc1, Arfgef3, Recql4, Acot2, Drd1, Rps6ka2, Nrip3, Depp1, Dio2, Bhlhe40, Gm21887
+Top 15 down: 
+Sectm1a, Slc12a5, 5033406O09Rik, St6galnac5, Fcrla, Jaml, Gm4841, Ifit1bl1, Nynrin, Baiap2l1, Zdhhc23, Il1b, Lca5l, 2010001K21Rik, Tead3
+CAVEAT: 9 h transcriptome precedes visible membrane lysis; permissiveness proxy only.
+CAVEAT: human_symbol=toupper(mouse symbol) is a heuristic, not verified 1:1 orthology.

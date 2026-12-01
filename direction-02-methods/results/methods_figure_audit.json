@@ -1,0 +1,31 @@
+{
+  "figure1": {
+    "observed_control_pct": 1.8409262542913196,
+    "observed_surgery_pct": 2.937011737852759,
+    "observed_ratio": 1.595398909112406,
+    "permutation_floor": 0.1,
+    "thin5000_ratio": 0.968736,
+    "thin5000_p": 0.9,
+    "null_median": 1.5691687901554678,
+    "null_q95": 1.9582183092365892,
+    "null_percentile": 0.46,
+    "null_draws": 200,
+    "gse222430_expected": 0.07524363576785174,
+    "gse222430_needed": 18473.323169663807,
+    "gse222430_fold": 66.45080276857485
+  },
+  "figure2": {
+    "gse267933_draws": 200,
+    "gse267933_median": 1.5691687901554678,
+    "gse267933_q95": 1.9582183092365892,
+    "gse267933_observed": 1.595398909112406,
+    "gse267933_percentile": 0.46,
+    "gse222430_total_draws": 200,
+    "gse222430_undefined": 146,
+    "gse222430_zero": 32,
+    "gse222430_valid": 54,
+    "gse222430_null_median": 0.0,
+    "gse222430_observed": 0.0,
+    "gse222430_percentile": 1.0
+  }
+}

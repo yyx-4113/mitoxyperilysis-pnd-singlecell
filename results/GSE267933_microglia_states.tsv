@@ -1,0 +1,17 @@
+sample	group	mg_state	n	frac_of_microglia
+C1	Control	activated_DAM	39	0.03168155970755483
+C1	Control	homeostatic	1190	0.966693744922827
+C1	Control	proliferating	2	0.0016246953696181965
+C2	Control	activated_DAM	92	0.08795411089866156
+C2	Control	homeostatic	952	0.9101338432122371
+C2	Control	proliferating	2	0.0019120458891013384
+C3	Control	activated_DAM	68	0.0482611781405252
+C3	Control	homeostatic	1341	0.9517388218594748
+S1	Surgery	activated_DAM	58	0.04027777777777778
+S1	Surgery	homeostatic	1382	0.9597222222222223
+S2	Surgery	activated_DAM	70	0.03767491926803014
+S2	Surgery	homeostatic	1786	0.961248654467169
+S2	Surgery	proliferating	2	0.001076426264800861
+S3	Surgery	activated_DAM	42	0.03271028037383177
+S3	Surgery	homeostatic	1240	0.9657320872274143
+S3	Surgery	proliferating	2	0.001557632398753894

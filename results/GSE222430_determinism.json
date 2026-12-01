@@ -1,0 +1,17 @@
+{
+  "stage": "determinism check for the anaesthesia arm",
+  "runs_compared": 2,
+  "rows_identical": 54,
+  "rows_total": 54,
+  "max_abs_diff": 0,
+  "leiden_identical": true,
+  "celltype_identical": true,
+  "seeds": {
+    "pca": 0,
+    "neighbors": 0,
+    "harmony": 0,
+    "leiden": 0,
+    "umap": "random_state=0"
+  },
+  "note": "run 1 and the seeded re-run agree cell-for-cell"
+}

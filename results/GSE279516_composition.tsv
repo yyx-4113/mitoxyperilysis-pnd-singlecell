@@ -1,0 +1,9 @@
+celltype_cluster	n
+astrocyte	361
+endothelial	140
+microglia	371
+neuron_excitatory	9481
+neuron_inhibitory	1205
+oligodendrocyte	2584
+opc	538
+unassigned	54

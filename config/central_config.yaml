@@ -1,0 +1,221 @@
+# Central configuration - mitoxyperilysis -> PND adaptation
+# All paths are placeholders for local data that have NOT been downloaded yet.
+# Do not report any score until Stage 0 checksum verification passes.
+
+project:
+  id: mitoxyperilysis-pnd
+  version: 0.1.0
+  generated: 2026-11-30
+  status: partially_executed_predictive_only
+
+paths:
+  # Relative to repository root. Run every script with cwd = repository root;
+  # keeping this ASCII avoids R fread() failures on Windows C locale with CJK paths.
+  workspace: "."
+  source_xml: "data/source/PMC12875127.xml"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"
+  figures_dir: "figures"
+
+source_paper:
+  doi: "10.1016/j.cell.2025.11.002"
+  pmid: "41317732"
+  pmcid: "PMC12875127"
+  volume: 188
+  issue: 25
+  pages: "7155-7174.e25"
+  data_availability:
+    rna_seq_geo: "GSE235046"
+    metabolomics_workbench: "ST002738"
+    original_code: false
+
+datasets:
+  discovery:
+    accession: "GSE235046"
+    organism: "mouse"
+    tissue: "BMDM"
+    design: ["Media", "CS", "LPS", "LPS+CS", "LPS+CS+Torin"]
+    replicates_per_group: 3
+    stimulation_hours: 9
+    platform: "GPL24247"
+    count_file: "GSE235046_Count_table.txt.gz"
+    sra_bioproject: "PRJNA984253"
+    verified: true
+  pnd_bulk:
+    - accession: "GSE215410"
+      organism: "mouse"
+      tissue: "hippocampus"
+      groups: ["naive", "surgery_day3"]
+      n_per_group: 2
+      verified: true
+      note: "exploratory only; very small n"
+    - accession: "GSE163943"
+      organism: "human"
+      tissue: "peripheral_blood"
+      assay: "Agilent lncRNA+mRNA array GPL26963"
+      groups: ["POD", "control"]
+      n_per_group: 4
+      verified: true
+      note: "exploratory only; no fasting metadata"
+  pnd_singlecell:
+    - accession: "GSE291019"
+      organism: "human"
+      tissue: "brain_resection_epilepsy_surgery"
+      assay: "10x snRNA-seq"
+      samples: 18
+      groups: ["POD", "non-POD"]
+      verified: true
+      note: "GEO record has no linked PMID as of 2026-11-30"
+    - accession: "GSE279516"
+      pmid: 42486944
+      organism: "mouse"
+      tissue: "hippocampus"
+      age: "18 months"
+      assay: "10x 3' v3.1 snRNA-seq, mm10"
+      model: "sevoflurane + exploratory laparotomy, day 3"
+      n_gsm: 1
+      n_series_matrix_samples: 1
+      groups_deposited: ["PND"]
+      control_available: false
+      verified: true
+      verified_on: "2026-12-01"
+      note: >-
+        ONLY GSM8574623 is public; filelist.txt lists a single
+        filtered_feature_matrix.h5. There is no control library, so no
+        between-group test is possible. Used for cell-type attribution only.
+      md5_tar: "d16d41fb323a890cb68c605132f7a45f"
+    - accession: "GSE267933"
+      pmid: 39540334
+      organism: "mouse"
+      tissue: "hippocampus"
+      age: "18 months, male C57BL/6"
+      assay: "10x 3' scRNA-seq, mm10, Cell Ranger 3.0.2, 27998 features"
+      model: "2.5% sevoflurane 30 min + modified laparotomy; 24 h harvest"
+      control: "50% O2 for the same duration"
+      groups: ["Control", "Surgery"]
+      n_per_group: 3
+      cells_deposited: 20684
+      verified: true
+      verified_on: "2026-12-01"
+      md5_tar: "4e39fba35d1cedeec0e75f12cea37ac5"
+      note: >-
+        The only mouse PND single-cell dataset WITH controls. Neuron-poor
+        (Slc17a7 detected in 0.4-1.0% of cells), so cell-type proportions
+        reflect dissociation survival, not in vivo abundance.
+      duplicate_deposit: "GSE289098"
+      duplicate_note: >-
+        GSE289098 (PMID 41176600) deposits the SAME six libraries: barcode
+        sets identical 6/6, Jaccard = 1.000. Never use both as independent
+        cohorts. See results/GSE289098_same_libraries.json.
+    - accession: "GSE222430"
+      organism: "mouse"
+      tissue: "hippocampus"
+      age: "old mice (age not stated numerically)"
+      assay: "10x 3' scRNA-seq, mm10 Ensembl 100, Cell Ranger 6.1.1, 31253 features"
+      model: "2% sevoflurane 6 h; 24 h harvest"
+      control: "air, same duration"
+      groups: ["Air", "Sevo"]
+      n_per_group: 3
+      cells_deposited: 50466
+      md5_tar: "4098ac75997ec0913e7f9aa08d137b56"
+      verified: true
+      verified_on: "2026-12-01"
+      note: >-
+        Anaesthesia-only arm. No surgery, so it isolates the anaesthetic
+        factor from surgical inflammation. Neuron-sufficient (66% neurons),
+        so composition is interpretable. Independent of GSE267933
+        (barcode Jaccard 0.0013, different Cell Ranger and feature set).
+  pending_verification:
+    - "GSE95426"
+    - "GSE174410"
+    - "GSE190880"
+    - "GSE95070"
+    - "GSE115440"
+
+signature:
+  name: "MPS-v0"
+  definition: "mitoxyperilysis permissiveness score, derived not validated"
+  build:
+    interaction_contrast: "(LPS+CS) - (LPS) - (CS) + (Media)"
+    rescue_contrast: "(LPS+CS+Torin) - (LPS+CS)"
+    rescue_rule: "sign(beta_rescue) opposite to sign(beta_interaction)"
+    log2fc_threshold: 0.5849625007   # log2(1.5)
+    fdr_threshold: 0.05
+    rescue_fdr_threshold: 0.10
+    gene_map_file: null   # optional TSV: source_id<TAB>gene_symbol
+    keep_directions_separate: true
+    ortholog_mapping: "uppercase_symbol_heuristic"  # biomaRt unavailable; NOT verified 1:1
+    min_genes_per_direction: 15
+    max_genes_per_direction: 500
+  scoring:
+    method: "ssGSEA"
+    score_formula: "ssGSEA(up) - ssGSEA(down)"
+    null_sets: 1000
+    null_matching: "expression_decile_and_size"
+  specificity_controls:
+    - "HALLMARK_APOPTOSIS"
+    - "HALLMARK_MTORC1_SIGNALING"
+    - "HALLMARK_OXIDATIVE_PHOSPHORYLATION"
+    - "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY"
+    - "FerrDb_ferroptosis_regulators"
+    - "random_matched_null"
+  explicit_non_claims:
+    - "score does not measure mitochondria-plasma membrane contact duration"
+    - "score does not prove membrane lysis"
+    - "no mTORC2-specific transcriptional hallmark set exists"
+
+imaging_validation:
+  contact_duration_threshold_minutes: 20
+  transient_contact_threshold_minutes: 4
+  probe_set:
+    - "CellMask (plasma membrane)"
+    - "MitoView / MitoTracker (mitochondria)"
+    - "Sytox / PI (membrane rupture)"
+    - "BODIPY-C11 ratiometric (lipid peroxidation)"
+    - "4-HNE-K/H/C adduct"
+    - "CellROX Deep Red / MitoSOX"
+    - "GSH-Glo"
+  interventions:
+    torin1_uM: 1.0
+    rapamycin_nM: 100.0
+    cytochalasinD_uM: 5.0
+    rictor_siRNA: true
+    rptor_siRNA_control: true
+    NAC: true
+    CK666: true
+
+statistics:
+  alpha: 0.05
+  two_sided: true
+  multiple_testing: "Benjamini-Hochberg FDR"
+  effect_sizes: ["log2FC", "OR with 95% CI", "standardized beta"]
+  unit_of_analysis: "donor_or_animal"
+  pseudoreplication_guard: "aggregate cells to donor before testing"
+  sample_size: null   # must be computed from local pilot MPS distribution
+
+software:
+  # Measured 2026-11-30; see docs/execution-report_v0.2.md and results/*_audit.json.
+  R: "4.4.3"
+  R_binary: "C:/Program Files/R/R-4.4.3/bin/Rscript.exe"
+  Bioconductor: "3.20"  # inferred from org.Hs.eg.db 3.20.0 / AnnotationDbi 1.68.0
+  org.Hs.eg.db: "3.20.0"
+  AnnotationDbi: "1.68.0"
+  DESeq2: null         # not installed; not used
+  edgeR: "4.4.2"
+  limma: "3.62.2"
+  GSVA: "2.0.7"
+  data.table: "1.18.2.1"
+  yaml_R: "2.3.12"
+  jsonlite: "2.0.0"
+  biomaRt: null        # not installed; ortholog mapping = uppercase symbol heuristic
+  python: "3.13.14"
+  scanpy: "1.13.0"
+  numpy: "2.5.4"
+  pandas: "3.1.1"
+  scipy: "1.18.1"
+  PyYAML: "6.0.4"
+  openpyxl: "3.1.5"
+  requests: "2.34.2"
+  python_versions_source: "results/audit_ledger.json generated 2026-11-30"
+  audit_note: "All versions measured locally; R-4.6.0 lacks GSVA/limma/edgeR and was not used."

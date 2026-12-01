@@ -1,0 +1,9 @@
+	microglia	border_macrophage	astrocyte	oligodendrocyte	opc	neuron_excitatory	neuron_inhibitory	endothelial	pericyte_vsmc	ependymal	choroid_plexus
+astrocyte	0.206	0.002	1.946	0.445	0.185	0.023	0.005	0.009	0.043	0.302	0.218
+choroid_plexus	0.148	0.002	0.106	0.245	0.039	0.008	0.0	0.042	0.001	0.079	2.698
+endothelial	0.35	0.046	0.088	0.421	0.073	0.036	0.003	2.397	0.393	0.019	0.17
+ependymal	0.23	0.069	0.691	0.346	0.032	0.005	0.067	0.007	0.101	1.357	0.401
+microglia	3.144	0.055	0.123	0.356	0.028	0.009	0.001	0.018	0.002	0.014	0.174
+neuron_inhibitory	0.582	0.056	0.204	0.411	0.068	0.046	0.364	0.01	0.005	0.019	0.256
+oligodendrocyte	0.213	0.008	0.107	3.523	0.696	0.014	0.002	0.011	0.002	0.144	0.178
+opc	0.27	0.002	0.437	0.611	2.479	0.004	0.038	0.01	0.003	0.329	0.251

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this code, the derived artifacts or the methods note, please cite this repository and the manuscript it accompanies."
+type: software
+title: "mitoxyperilysis-pnd-singlecell: reproducible re-analysis of a mitoxyperilysis readout in murine perioperative neurocognitive disorder models"
+abstract: >-
+  Computational re-analysis of public single-cell and single-nucleus datasets
+  testing whether a mitoxyperilysis (mitochondria-plasma-membrane lysis)
+  transcript readout is supported in murine models of perioperative
+  neurocognitive disorder. Includes a methods note showing that multi-gene AND
+  readouts in small cohorts can manufacture depth-driven group differences, and
+  three controls (Bernoulli thinning, detectability-matched null sets,
+  independence-based expected-positive counts). No new data and no wet-lab
+  experiments are included.
+authors:
+  - family-names: Yang
+    given-names: Yongxin
+    orcid: "https://orcid.org/0009-0004-9698-6552"
+    affiliation: "Department of Anesthesiology, The Second Affiliated Hospital of Fujian University of Traditional Chinese Medicine, Fuzhou, Fujian 350003, China"
+    email: "960856791@qq.com"
+repository-code: "https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"
+url: "https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"
+license: MIT
+version: 0.2.0
+date-released: "2026-12-01"
+keywords:
+  - single-cell RNA sequencing
+  - perioperative neurocognitive disorder
+  - mitoxyperilysis
+  - mitochondria-plasma membrane contact
+  - detection rate
+  - null model
+  - permutation test
+  - reproducibility
+references:
+  - type: article
+    title: "Detection-rate-matched null sets expose depth-driven artefacts in multi-gene AND readouts from small single-cell cohorts"
+    authors:
+      - family-names: Yang
+        given-names: Yongxin
+    status: submitted

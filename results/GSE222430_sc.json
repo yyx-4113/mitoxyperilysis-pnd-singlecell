@@ -1,0 +1,336 @@
+{
+  "stage": "19 / GSE222430 sevoflurane-alone arm",
+  "accession": "GSE222430",
+  "design": {
+    "libraries": {
+      "Air1": "GSM6923198",
+      "Air2": "GSM6923199",
+      "Air3": "GSM6923200",
+      "Sevo1": "GSM6923201",
+      "Sevo2": "GSM6923202",
+      "Sevo3": "GSM6923203"
+    },
+    "groups": {
+      "Air": [
+        "Air1",
+        "Air2",
+        "Air3"
+      ],
+      "Sevo": [
+        "Sevo1",
+        "Sevo2",
+        "Sevo3"
+      ]
+    },
+    "n_per_group": 3,
+    "contrast": "sevoflurane 2% x 6 h vs air, 24 h hippocampus, old mice",
+    "no_surgery": true
+  },
+  "raw_qc": {
+    "Air1": {
+      "cells": 7068,
+      "genes": 31253,
+      "nnz": 19529661
+    },
+    "Air2": {
+      "cells": 8720,
+      "genes": 31253,
+      "nnz": 24311280
+    },
+    "Air3": {
+      "cells": 7474,
+      "genes": 31253,
+      "nnz": 20369400
+    },
+    "Sevo1": {
+      "cells": 9795,
+      "genes": 31253,
+      "nnz": 26416701
+    },
+    "Sevo2": {
+      "cells": 8651,
+      "genes": 31253,
+      "nnz": 23701178
+    },
+    "Sevo3": {
+      "cells": 8758,
+      "genes": 31253,
+      "nnz": 25618592
+    }
+  },
+  "qc_before": {
+    "Air1": {
+      "median_genes": 2646.0,
+      "median_umi": 5801.0,
+      "median_pct_mt": 0.3985154628753662
+    },
+    "Air2": {
+      "median_genes": 2764.5,
+      "median_umi": 6433.5,
+      "median_pct_mt": 0.1418640911579132
+    },
+    "Air3": {
+      "median_genes": 2693.5,
+      "median_umi": 5991.0,
+      "median_pct_mt": 0.21123148500919342
+    },
+    "Sevo1": {
+      "median_genes": 2662.0,
+      "median_umi": 5578.0,
+      "median_pct_mt": 0.23777173459529877
+    },
+    "Sevo2": {
+      "median_genes": 2663.0,
+      "median_umi": 5465.0,
+      "median_pct_mt": 0.38009265065193176
+    },
+    "Sevo3": {
+      "median_genes": 2805.5,
+      "median_umi": 6097.0,
+      "median_pct_mt": 0.3365732729434967
+    }
+  },
+  "retained_fraction_by_sample": {
+    "Air1": 0.9960384833050367,
+    "Air2": 0.9972477064220183,
+    "Air3": 0.9945143162964946,
+    "Sevo1": 0.995507912200102,
+    "Sevo2": 0.9939891342041383,
+    "Sevo3": 0.9968029230417904
+  },
+  "n_cells_raw": 50466,
+  "n_cells_retained": 50249,
+  "integration": {
+    "harmony": true,
+    "rep": "X_pca_harmony",
+    "n_pcs": 30
+  },
+  "clustering": {
+    "resolution": 1.0,
+    "n_clusters": 35,
+    "panel_agreement_rate": 1.0,
+    "de_corroborated_rate": 0.3142857142857143,
+    "batch_dominated_cluster_rate": 0.0,
+    "verdict": "annotation accepted"
+  },
+  "label_agreement": {
+    "fraction_cells_matching_cluster_label": 0.8718581464307747,
+    "note": "Cell-level marker label vs cluster consensus. Mixed clusters dilute a cell type's pseudobulk, which is why the microglial CPM is also computed from per-cell labels alone."
+  },
+  "neuronal_depletion_audit": {
+    "detection_rate_by_sample": {
+      "Air1": {
+        "Slc17a7": 0.6401988636363637,
+        "Camk2a": 0.7676136363636363,
+        "Gad1": 0.278125
+      },
+      "Air2": {
+        "Slc17a7": 0.640409383624655,
+        "Camk2a": 0.7487350505979761,
+        "Gad1": 0.2204461821527139
+      },
+      "Air3": {
+        "Slc17a7": 0.6105206511502758,
+        "Camk2a": 0.7571639983855778,
+        "Gad1": 0.23099690569083817
+      },
+      "Sevo1": {
+        "Slc17a7": 0.6247564352374115,
+        "Camk2a": 0.7658701671623424,
+        "Gad1": 0.25340990667623836
+      },
+      "Sevo2": {
+        "Slc17a7": 0.6603093382951506,
+        "Camk2a": 0.7968368414931969,
+        "Gad1": 0.29782532852657284
+      },
+      "Sevo3": {
+        "Slc17a7": 0.634135166093929,
+        "Camk2a": 0.7785796105383734,
+        "Gad1": 0.2891179839633448
+      }
+    },
+    "neuron_fraction_of_cells": 0.6596151167187407,
+    "glial_fraction_of_cells": 0.30305080698123343,
+    "verdict": "neuron-sufficient library",
+    "consequence": "Cell-type proportions describe survival under dissociation, not in vivo abundance; only within-microglia density is directly interpretable."
+  },
+  "executable_cells": {
+    "independent_expected_frac": 0.00027066056031601346,
+    "observed_over_independent": [
+      15.204381209599843,
+      12.233988854081991,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "library_wide_ieg": {
+    "per_gene": {
+      "Fos": {
+        "by_celltype": {
+          "microglia": {
+            "air_mean": 4.33236640304373,
+            "sevo_mean": 14.02283201857304,
+            "ratio": 3.236760401595122
+          },
+          "astrocyte": {
+            "air_mean": 5.619366107475829,
+            "sevo_mean": 11.28441538818272,
+            "ratio": 2.008129595466344
+          },
+          "oligodendrocyte": {
+            "air_mean": 5.762094961726209,
+            "sevo_mean": 8.643371913324705,
+            "ratio": 1.5000398241849389
+          },
+          "opc": {
+            "air_mean": 2.592392348695291,
+            "sevo_mean": 10.094281269351715,
+            "ratio": 3.893809235485517
+          },
+          "neuron_excitatory": {
+            "air_mean": 2.756290103924727,
+            "sevo_mean": 6.5098670936735425,
+            "ratio": 2.361822176992195
+          },
+          "neuron_inhibitory": {
+            "air_mean": 2.493843638276481,
+            "sevo_mean": 6.175495541251674,
+            "ratio": 2.4762962065735676
+          },
+          "endothelial": {
+            "air_mean": 5.888293976841303,
+            "sevo_mean": 9.684483207540502,
+            "ratio": 1.6447010366040886
+          },
+          "ependymal": {
+            "air_mean": 8.32188166679332,
+            "sevo_mean": 55.84180635015692,
+            "ratio": 6.7102379709365065
+          }
+        },
+        "n_celltypes_up": 8,
+        "n_celltypes": 8,
+        "median_ratio": 2.4190591917828814
+      },
+      "Jun": {
+        "by_celltype": {
+          "microglia": {
+            "air_mean": 69.438803449176,
+            "sevo_mean": 68.1686275905606,
+            "ratio": 0.9817079817692268
+          },
+          "astrocyte": {
+            "air_mean": 49.11273443218419,
+            "sevo_mean": 51.235021157028996,
+            "ratio": 1.0432125547351736
+          },
+          "oligodendrocyte": {
+            "air_mean": 50.33216779253299,
+            "sevo_mean": 47.646572114890944,
+            "ratio": 0.9466425589155636
+          },
+          "opc": {
+            "air_mean": 34.404260826510246,
+            "sevo_mean": 36.800521994669005,
+            "ratio": 1.0696501279374186
+          },
+          "neuron_excitatory": {
+            "air_mean": 25.514482742467706,
+            "sevo_mean": 27.38679037421881,
+            "ratio": 1.0733821512530501
+          },
+          "neuron_inhibitory": {
+            "air_mean": 14.229464905130337,
+            "sevo_mean": 12.794398943773487,
+            "ratio": 0.899148283443923
+          },
+          "endothelial": {
+            "air_mean": 98.86494012768922,
+            "sevo_mean": 138.77831572200034,
+            "ratio": 1.4037161762578414
+          },
+          "ependymal": {
+            "air_mean": 59.59632650845209,
+            "sevo_mean": 55.554877643338195,
+            "ratio": 0.9321862755325914
+          }
+        },
+        "n_celltypes_up": 1,
+        "n_celltypes": 8,
+        "median_ratio": 1.0124602682522001
+      },
+      "Hspa1a": {
+        "by_celltype": {
+          "microglia": {
+            "air_mean": 4.124714878101097,
+            "sevo_mean": 9.775678539628773,
+            "ratio": 2.3700252813908973
+          },
+          "astrocyte": {
+            "air_mean": 3.2825251448530754,
+            "sevo_mean": 3.9627257214174656,
+            "ratio": 1.2072186949217827
+          },
+          "oligodendrocyte": {
+            "air_mean": 3.49390318975181,
+            "sevo_mean": 4.36720286254278,
+            "ratio": 1.249949590862306
+          },
+          "opc": {
+            "air_mean": 3.8882582399488452,
+            "sevo_mean": 3.460491473794427,
+            "ratio": 0.88998499077056
+          },
+          "neuron_excitatory": {
+            "air_mean": 1.46056400533019,
+            "sevo_mean": 2.166827026889157,
+            "ratio": 1.4835549958656569
+          },
+          "neuron_inhibitory": {
+            "air_mean": 1.424693955613554,
+            "sevo_mean": 1.736607033834444,
+            "ratio": 1.2189333905656687
+          },
+          "endothelial": {
+            "air_mean": 16.639095084411583,
+            "sevo_mean": 13.189793141915962,
+            "ratio": 0.7926989463671545
+          },
+          "ependymal": {
+            "air_mean": 2.766954873685492,
+            "sevo_mean": 3.5095837936316556,
+            "ratio": 1.2683921328131407
+          }
+        },
+        "n_celltypes_up": 6,
+        "n_celltypes": 8,
+        "median_ratio": 1.2344414907139873
+      }
+    },
+    "genes_rising_in_most_celltypes": [
+      "Fos"
+    ],
+    "min_cells_per_library": 20,
+    "celltypes_excluded_low_n": [
+      "choroid_plexus"
+    ],
+    "interpretation": "Fos rises in 8/8 cell types (median ratio 2.42); Jun rises in 1/8 cell types (median ratio 1.01); Hspa1a rises in 6/8 cell types (median ratio 1.23). A gene rising in nearly every cell type is a LIBRARY-level stress/handling factor rather than microglial biology; core-module flatness surviving that shift is not a technical washout."
+  },
+  "four_arm_power": {
+    "per_cell_probability_from_marginals": 0.00027066056031601346,
+    "mean_microglia_per_library": 278.0,
+    "expected_positive_cells_per_library": 0.07524363576785174,
+    "microglia_needed_for_5_expected": 18473.323169663807,
+    "fold_short_of_power": 66.45080276857485,
+    "verdict": "four-arm rule is structurally underpowered here; a zero count cannot be read as biological absence"
+  },
+  "min_attainable_p": 0.1,
+  "caveats": [
+    "n=3 vs 3: minimum attainable two-sided permutation p is 0.10, so no metric here can be significant by construction; read effect sizes and CIs.",
+    "Control gas is AIR here but 50% O2 in GSE267933 - the two arms are not formally comparable and no cross-study test statistic is computed.",
+    "Anaesthesia depth/temperature/monitoring are not reported by the depositors."
+  ]
+}

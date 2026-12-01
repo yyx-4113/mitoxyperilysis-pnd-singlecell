@@ -1,0 +1,17 @@
+# Raw GEO downloads (2.8 GB) are re-fetched, never committed.
+data/
+
+# WorkBuddy project data (agent memory, logs) — not part of the scientific package.
+.workbuddy/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

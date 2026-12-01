@@ -1,0 +1,75 @@
+{
+  "signature": "results/reference_mouse_signature_cpm.tsv",
+  "bulk": "data/processed/GSE339068_expr.tsv",
+  "case_fold_bridging": true,
+  "match_rate_of_signature": 0.7887,
+  "n_genes_fitted": 1130,
+  "signature_condition_number": 2.604223370330587,
+  "per_sample_diagnostics": {
+    "Con1": {
+      "r2": 0.3008285110552741,
+      "median_rel_residual": 0.48318510743409376,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "Con2": {
+      "r2": 0.30609318452752166,
+      "median_rel_residual": 0.47336206316102364,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "Con3": {
+      "r2": 0.28340570055333325,
+      "median_rel_residual": 0.4909153719268543,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "Con4": {
+      "r2": 0.2845225261560289,
+      "median_rel_residual": 0.4852808584166333,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "Con5": {
+      "r2": 0.2932295236710517,
+      "median_rel_residual": 0.47560922575422965,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "PND1": {
+      "r2": 0.266566479503341,
+      "median_rel_residual": 0.47008154977373595,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "PND2": {
+      "r2": 0.27769984858717267,
+      "median_rel_residual": 0.477743386076115,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "PND3": {
+      "r2": 0.2916694301545186,
+      "median_rel_residual": 0.48188076571072824,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "PND4": {
+      "r2": 0.3127019603220589,
+      "median_rel_residual": 0.4749017455919957,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    },
+    "PND5": {
+      "r2": 0.3077468364273026,
+      "median_rel_residual": 0.48702489583772673,
+      "n_genes_used": 1130,
+      "low_fit_flag": true
+    }
+  },
+  "caveat": [
+    "NNLS returns proportions even when the reference cannot describe the target; read r2 before any proportion.",
+    "Proportions are relative composition, not absolute cell numbers.",
+    "The snRNA reference has a ~148x cytoplasmic depletion; transfer to whole-cell bulk carries a per-gene bias bounded by the sigma sweep in deconvolution_validation.json."
+  ]
+}

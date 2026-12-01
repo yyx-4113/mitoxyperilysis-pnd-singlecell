@@ -1,0 +1,96 @@
+{
+  "stage": "6-errata / GSE267933 purity correction",
+  "bug": "purity was computed on celltype_cluster (the cluster consensus), giving 1.000 for every cluster by construction",
+  "corrected_purity_min": 0.3125,
+  "corrected_purity_median": 0.9313893653516295,
+  "n_clusters": 27,
+  "n_clusters_purity_below_0_8": 10,
+  "cell_level_label_agreement": 0.9503991547311575,
+  "microglia_clusters": [
+    {
+      "leiden": 1,
+      "n_cells": 1827,
+      "assigned": "microglia",
+      "purity_corrected": 0.9994526546250684,
+      "second_label": "oligodendrocyte",
+      "second_share": 0.0005473453749315818
+    },
+    {
+      "leiden": 2,
+      "n_cells": 1811,
+      "assigned": "microglia",
+      "purity_corrected": 0.9994478188845941,
+      "second_label": "oligodendrocyte",
+      "second_share": 0.0005521811154058532
+    },
+    {
+      "leiden": 4,
+      "n_cells": 1297,
+      "assigned": "microglia",
+      "purity_corrected": 0.9992289899768697,
+      "second_label": "oligodendrocyte",
+      "second_share": 0.0007710100231303007
+    },
+    {
+      "leiden": 5,
+      "n_cells": 1249,
+      "assigned": "microglia",
+      "purity_corrected": 0.9863891112890312,
+      "second_label": "oligodendrocyte",
+      "second_share": 0.012810248198558846
+    },
+    {
+      "leiden": 7,
+      "n_cells": 930,
+      "assigned": "microglia",
+      "purity_corrected": 0.9989247311827957,
+      "second_label": "oligodendrocyte",
+      "second_share": 0.001075268817204301
+    },
+    {
+      "leiden": 11,
+      "n_cells": 531,
+      "assigned": "microglia",
+      "purity_corrected": 0.9736346516007532,
+      "second_label": "oligodendrocyte",
+      "second_share": 0.01694915254237288
+    },
+    {
+      "leiden": 15,
+      "n_cells": 228,
+      "assigned": "microglia",
+      "purity_corrected": 0.6491228070175439,
+      "second_label": "border_macrophage",
+      "second_share": 0.27631578947368424
+    },
+    {
+      "leiden": 16,
+      "n_cells": 218,
+      "assigned": "microglia",
+      "purity_corrected": 1.0,
+      "second_label": NaN,
+      "second_share": 0.0
+    },
+    {
+      "leiden": 19,
+      "n_cells": 141,
+      "assigned": "microglia",
+      "purity_corrected": 0.8936170212765957,
+      "second_label": "unassigned",
+      "second_share": 0.04964539007092199
+    },
+    {
+      "leiden": 25,
+      "n_cells": 36,
+      "assigned": "microglia",
+      "purity_corrected": 1.0,
+      "second_label": NaN,
+      "second_share": 0.0
+    }
+  ],
+  "microglia_cells_total": 8268,
+  "non_microglia_cells_inside_microglia_clusters": 130,
+  "contamination_fraction_of_microglia_pseudobulk": 0.015723270440251572,
+  "verdict": "contamination is small enough (<10%) that the Stage 6 within-microglia CPM ratios are not materially diluted",
+  "consequence_for_v0.8": "no v0.8 headline number changes; only the reported purity column was wrong and is superseded here"
+}

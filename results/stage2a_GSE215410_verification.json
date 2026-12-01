@@ -1,0 +1,59 @@
+{
+  "accession": "GSE215410",
+  "inputs": [
+    {
+      "path": "data\\raw\\GSE215410_genes.rawcount.anno.xlsx",
+      "bytes": 3240148,
+      "sha256": "37ab32dcc6bdd54bb6cfe619dfe2eb80506e061fbefe2572397c3b7867a8a92e"
+    },
+    {
+      "path": "data\\raw\\GSE215410_series_matrix.txt.gz",
+      "bytes": 2567,
+      "sha256": "de4cc0b97bef1d7ad344d8b8198402dac87625f0396b96c700eb1f47af0de8e4"
+    }
+  ],
+  "groups": {
+    "naive": 2,
+    "surgery_day3": 2
+  },
+  "samples": [
+    {
+      "sample": "C1_hippocampus, naïve, rep1",
+      "geo_accession": "GSM6635112",
+      "series_title": "hippocampus, naïve, rep1",
+      "group": "naive",
+      "xlsx_column": "C1"
+    },
+    {
+      "sample": "C2_hippocampus, naïve, rep2",
+      "geo_accession": "GSM6635113",
+      "series_title": "hippocampus, naïve, rep2",
+      "group": "naive",
+      "xlsx_column": "C2"
+    },
+    {
+      "sample": "P1_hippocampus, surgery, day 3, rep1",
+      "geo_accession": "GSM6635114",
+      "series_title": "hippocampus, surgery, day 3, rep1",
+      "group": "surgery_day3",
+      "xlsx_column": "P1"
+    },
+    {
+      "sample": "P2_hippocampus, surgery, day 3, rep2",
+      "geo_accession": "GSM6635115",
+      "series_title": "hippocampus, surgery, day 3, rep2",
+      "group": "surgery_day3",
+      "xlsx_column": "P2"
+    }
+  ],
+  "n_genes": 31024,
+  "expr_min": 0.0,
+  "expr_max": 424549.0,
+  "outputs": {
+    "expr": "data\\processed\\GSE215410_expr.tsv",
+    "meta": "data\\processed\\GSE215410_meta.tsv"
+  },
+  "group_assignment": "inferred: xlsx columns C1,C2 -> naive; P1,P2 -> surgery day3, matched by order to series-matrix !Sample_title",
+  "n_genes_raw": 31060,
+  "n_genes_symbol": 31024
+}

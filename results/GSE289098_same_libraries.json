@@ -1,0 +1,65 @@
+{
+  "stage": "15b / duplicate-deposit verification",
+  "gse267933": "PMID 39540334, 6 GSMs, per-sample 10x triples",
+  "gse289098": "PMID 41176600, 1 integrated matrix, no GSM",
+  "declared_mapping_source": "GSE289098 data_processing_protocols.txt.gz",
+  "per_sample": [
+    {
+      "gse289098_suffix": "1",
+      "gse267933_sample": "S1",
+      "n_gse289098": 3776,
+      "n_gse267933": 3776,
+      "identical_set": true,
+      "jaccard": 1.0,
+      "n_only_in_gse267933": 0
+    },
+    {
+      "gse289098_suffix": "2",
+      "gse267933_sample": "C3",
+      "n_gse289098": 3692,
+      "n_gse267933": 3692,
+      "identical_set": true,
+      "jaccard": 1.0,
+      "n_only_in_gse267933": 0
+    },
+    {
+      "gse289098_suffix": "3",
+      "gse267933_sample": "S2",
+      "n_gse289098": 4083,
+      "n_gse267933": 4083,
+      "identical_set": true,
+      "jaccard": 1.0,
+      "n_only_in_gse267933": 0
+    },
+    {
+      "gse289098_suffix": "4",
+      "gse267933_sample": "S3",
+      "n_gse289098": 2686,
+      "n_gse267933": 2686,
+      "identical_set": true,
+      "jaccard": 1.0,
+      "n_only_in_gse267933": 0
+    },
+    {
+      "gse289098_suffix": "5",
+      "gse267933_sample": "C2",
+      "n_gse289098": 3276,
+      "n_gse267933": 3276,
+      "identical_set": true,
+      "jaccard": 1.0,
+      "n_only_in_gse267933": 0
+    },
+    {
+      "gse289098_suffix": "6",
+      "gse267933_sample": "C1",
+      "n_gse289098": 3171,
+      "n_gse267933": 3171,
+      "identical_set": true,
+      "jaccard": 1.0,
+      "n_only_in_gse267933": 0
+    }
+  ],
+  "all_six_identical": true,
+  "verdict": "SAME SIX LIBRARIES - GSE289098 is a re-deposit and must not be counted as independent replication",
+  "consequence": "effective n remains 3 vs 3 from one experiment; pooling the two accessions would be pseudoreplication"
+}

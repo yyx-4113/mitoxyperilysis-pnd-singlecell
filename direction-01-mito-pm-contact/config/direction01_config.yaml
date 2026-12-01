@@ -1,0 +1,136 @@
+# Direction 01 - measure the phenotype, not the transcript
+# 方向①：直接测线粒体-质膜接触 / 氧化损伤，并加双打击强度梯度
+# 本目录与父项目（mitoxyperilysis-pnd）共享机制假设，但不共享任何分析产物。
+# 所有参数只写"预注册值"，未做湿实验前不得改写为"结果"。
+
+project:
+  id: direction-01-mito-pm-contact
+  parent_id: mitoxyperilysis-pnd
+  version: 0.1.0
+  generated: "2026-12-01"
+  status: design_only_no_wetlab_data
+  rationale: >
+    Stage 2-7 的全部终点都是转录本层（ssGSEA / CPM / 四臂共现），结构上不能判定
+    "接触-氧化-裂解"是否真的发生。本方向把测量对象换成空间表型与氧化产物，
+    并把两个打击从"有/无"改成强度梯度，使协同可以被正式检验而不是被叙事。
+
+paths:
+  workspace: "."
+  docs_dir: "docs"
+  results_dir: "results"
+  figures_dir: "figures"
+  protocols_dir: "protocols"
+
+# ---- 测量对象（primary object）----
+measurement:
+  primary_endpoint: "per-cell fraction of mito-PM contact events with dwell >= 20 min"
+  primary_endpoint_short: "D20 fraction"
+  dwell_threshold_min: 20        # 与 Wang & Kanneganti 2025 的判定阈值一致
+  short_contact_reference_min: 4 # 原文对照多为 <4 min
+  contact_definition_nm: 30      # TEM 形态学接触判定（外膜-质膜间距）
+  tIRF_axial_cutoff_nm: 100      # 近膜光学切片，不能等同 30 nm 接触
+  secondary_endpoints:
+    - "contact-local lipid peroxidation index (C11-BODIPY 581/591 ratio inside contact mask)"
+    - "time to first PM permeabilisation per cell (Sytox Green), right-censored"
+    - "p-AKT(S473) / p-SGK1 normalised to total AKT/SGK1"
+    - "4-HNE adducts co-localised with outer mitochondrial membrane marker"
+  explicitly_rejected_endpoints:
+    - "MPS-v0 ssGSEA score (transcript proxy; cannot prove execution)"
+    - "microglial CPM of TLR4/BAX/BID (expression, not contact)"
+    - "four-arm co-occurrence in single cells (power-degenerate, see v0.8/v0.9)"
+
+# ---- 双打击强度设计 ----
+two_hit:
+  in_vitro:
+    cell_models:
+      - "primary mouse BMDM (C57BL/6J, 12-18 wk)"
+      - "primary mouse microglia (mixed glia, CD11b MACS)"
+      - "human monocyte-derived macrophage (elderly surgical patients, bridging arm)"
+    hit_immune:
+      agent: LPS
+      unit: ng_per_mL
+      levels: [0, 0.1, 1, 10, 100]
+      pathway_negative: {agent: "poly(I:C)", unit: ng_per_mL, levels: [0, 100, 1000]}
+      alt_agent: {agent: "PAM3CSK4", unit: ng_per_mL, levels: [0, 10, 100, 1000]}
+    hit_metabolic:
+      agent: "CS medium (no glucose, no glutamine, no pyruvate)"
+      unit: h
+      levels: [0, 2, 4, 8, 12]
+      rescue_control: {agent: "glucose", unit: mM, level: 5.5}
+      graded_alt: {agent: "glucose", unit: mM, levels: [0, 1, 2.5, 5.5, 11]}
+    timepoints_h: [6, 12, 16, 20, 24]
+  in_vivo:
+    strain: "C57BL/6J, male, 18 mo"
+    fasting_h: [0, 6, 12, 16]   # 18 h 已在设计文档中排除：体重下降>15%、皮质酮显著升高，无法与代谢打击区分
+    surgery: ["sham (anesthesia only)", "laparotomy 30 min", "laparotomy 90 min with bowel manipulation"]
+    readouts: ["hippocampal PLA (Tom20 x Na/K-ATPase) in Iba1+ cells", "4-HNE / 8-OHdG", "p-AKT S473", "behaviour (NOR, Y-maze)"]
+  synergy_definition:
+    scale: "logit (cell-level long-dwell probability)"
+    null: "additive on logit scale, i.e. interaction coefficient beta_AB = 0"
+    secondary_null: "Bliss independence on lysis probability; reported as delta_S with bootstrap CI"
+    rule: "不得以'单打击不显著、双打击显著'代替交互检验"
+
+# ---- 功效模拟（由 pipeline 生成，勿手改数字）----
+power_dwell:
+  p_control: 0.05
+  p_treatment_grid: [0.10, 0.15, 0.20, 0.25, 0.30]
+  n_arm: [3, 4, 5, 6, 8, 10]
+  cells_per_cluster: [30, 60, 100]
+  icc: [0.05, 0.10, 0.20, 0.30]
+  sims: 2000
+  alpha: 0.05
+  power_target: 0.80
+  seed: 20261201
+
+power_synergy:
+  p_baseline_logit: -3.5
+  main_effect_logit: 0.7
+  interaction_or: [1.0, 2.0, 3.0, 5.0, 8.0]
+  n_per_cell: [3, 4, 5, 6, 8]
+  cells_per_cluster: [50, 100, 200]
+  cluster_sd_logit: 0.4
+  sims: 2000
+  alpha: 0.05
+  seed: 20261201
+
+# ---- 体内层分组与样本量（Stage V；n 由实测 ICC/SD 回填，不预先写死）----
+in_vivo_plan:
+  strain: "C57BL/6J, male, 18 mo"
+  cage_size: 4
+  seed: 20261201
+  # 三层递进：先估方差，再检验核心交互，最后才铺剂量面
+  stages:
+    V1_pilot:
+      design_cells: 4           # 禁食 0/16 h × 手术 sham/90 min
+      n_per_cell: 3
+      purpose: "估 sigma_bio、sigma_cell、ICC；不用于假设检验"
+    V2_main:
+      design_cells: 4           # 同 V1 的 2x2 核心
+      n_per_cell: 11            # 由 05_icc_backfill 反解：delta=1.8 sigma_bio 时 n=11（MDE 见 invivo_design.json）
+      purpose: "主终点：禁食 x 手术 交互（PLA puncta / Iba1+ cell）"
+    V3_extension:
+      design_cells: 8           # 禁食 6/12 h × 三种手术 + 0/16 h × 30 min
+      n_per_cell: 10
+      conditional: "仅当 V2 交互 95% CI 排除 0 才启动"
+    V4_behaviour:
+      design_cells: 4
+      n_per_cell: 10
+      conditional: "仅当 V2 组织学阳性才启动；独立动物，24 h 组不能复用"
+  primary_endpoint: "animal-level mean PLA puncta per Iba1+ cell (CA1+DG), log scale"
+  secondary_endpoints:
+    - "4-HNE / TOM20 colocalisation index in Iba1+ cells"
+    - "p-NDRG1(T346)+ Iba1+ cells (%)"
+    - "Iba1+ cells per mm^2"
+    - "NOR discrimination index (V4 only)"
+  sacrifice_h: [24]
+  blinding: "切片编号由第二人编码；分析者在统计输出后解码"
+
+decision_rules:
+  go:
+    - "D20 fraction 在最大双打击下 >= 对照的 3 倍，且交互项 95% CI 排除 0"
+    - "同一条件下 T_lysis 的 Cox HR >= 2（以 cluster 为稳健单位）"
+    - "Rictor 敲低使 D20 fraction 下降 >= 50%，rapamycin 100 nM 无同等效应"
+  no_go:
+    - "最大强度双打击仍未提高 D20 fraction（交互 CI 含 0）→ 该模型在该时间点不成立，停止扩数据集"
+    - "只有 split-NanoLuc 累积信号升高而逐事件驻留不升高 → 判为接触'次数'增加而非'时长'延长，主结论改写"
+    - "poly(I:C) 与 LPS 等效 → 判为非 TLR4 特异，退回上游重设"

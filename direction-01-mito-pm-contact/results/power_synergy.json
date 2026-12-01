@@ -1,0 +1,53 @@
+{
+  "script": "pipeline/02_power_synergy.py",
+  "seed": 20261201,
+  "sims": 2000,
+  "alpha": 0.05,
+  "p_baseline": 0.02931223075135632,
+  "main_effect_or": 2.0137527074704766,
+  "cluster_sd_logit": 0.4,
+  "headline_power": {
+    "n3_k100_OR2.0": 0.1545,
+    "n3_k100_OR3.0": 0.3175,
+    "n3_k100_OR5.0": 0.5855,
+    "n4_k100_OR2.0": 0.2085,
+    "n4_k100_OR3.0": 0.4075,
+    "n4_k100_OR5.0": 0.691,
+    "n6_k100_OR2.0": 0.2825,
+    "n6_k100_OR3.0": 0.5645,
+    "n6_k100_OR5.0": 0.861,
+    "n6_k200_OR2.0": 0.358,
+    "n6_k200_OR3.0": 0.686,
+    "n6_k200_OR5.0": 0.9365,
+    "n8_k100_OR2.0": 0.3545,
+    "n8_k100_OR3.0": 0.7065,
+    "n8_k100_OR5.0": 0.951,
+    "n8_k200_OR2.0": 0.465,
+    "n8_k200_OR3.0": 0.809,
+    "n8_k200_OR5.0": 0.98
+  },
+  "false_pattern_rate_when_no_interaction": {
+    "n3_k100": 0.249,
+    "n4_k100": 0.424,
+    "n6_k100": 0.442,
+    "n8_k100": 0.3185
+  },
+  "mde_interaction_or_by_n_k": {
+    "n3_k50": null,
+    "n3_k100": null,
+    "n3_k200": 8.0,
+    "n4_k50": 8.0,
+    "n4_k100": 8.0,
+    "n4_k200": 5.0,
+    "n5_k50": 8.0,
+    "n5_k100": 5.0,
+    "n5_k200": 5.0,
+    "n6_k50": 5.0,
+    "n6_k100": 5.0,
+    "n6_k200": 5.0,
+    "n8_k50": 5.0,
+    "n8_k100": 5.0,
+    "n8_k200": 3.0
+  },
+  "note": "power_interaction tests ab = 0 on the empirical-logit scale, which is the only valid basis for a synergy claim. false_pattern_rate_when_no_interaction is the type-I error of the 'single hits n.s. + double hit significant' shortcut."
+}

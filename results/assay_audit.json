@@ -1,0 +1,36 @@
+{
+  "purpose": "Decide whether snRNA-seq can measure the mitoxyperilysis core machinery",
+  "prespecified_rule": "gene quantifiable if >= 100 UMIs in donor",
+  "donors": {
+    "N1": {
+      "group": "non-POD",
+      "n_cells": 4817,
+      "total_umis": 7410832.0,
+      "median_umis_per_cell": 646.0,
+      "nuclear_panel_umis": 509653.0,
+      "nuclear_pct": 6.877136062455605,
+      "cytosolic_panel_umis": 3448.0,
+      "cytosolic_pct": 0.04652648987320182,
+      "nuclear_over_cytosolic": 147.81119489559165,
+      "core_umis": {
+        "TLR2": 43.0,
+        "TLR4": 69.0,
+        "TLR7": 23.0,
+        "TLR8": 2.0,
+        "MYD88": 4.0,
+        "BAX": 80.0,
+        "BAK1": 11.0,
+        "BID": 292.0,
+        "RICTOR": 1896.0,
+        "NINJ1": 37.0
+      },
+      "core_measurable": [
+        "BID",
+        "RICTOR"
+      ],
+      "core_measurable_n": "2/10"
+    }
+  },
+  "positive_control": "nuclear MALAT1/NEAT1 should dominate; cytosolic ACTB/GAPDH should be near-absent",
+  "interpretation": "If cytosolic housekeeping UMIs are ~2 orders of magnitude below nuclear ones, the assay has removed the compartment where this pathway's mRNAs reside. Cell-type COMPOSITION remains measurable; pathway EXPRESSION does not."
+}

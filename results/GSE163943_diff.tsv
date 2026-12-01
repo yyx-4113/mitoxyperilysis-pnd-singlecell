@@ -1,0 +1,2 @@
+logFC	AveExpr	t	P.Value	adj.P.Val	B	tested_level	reference_level	direction_note
+0.0381192568418741	0.618016414028731	0.303792626013938	0.77154531307254	0.77154531307254	-4.82032687321374	POD	control	logFC > 0 means higher in tested_level than reference_level

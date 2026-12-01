@@ -1,0 +1,35 @@
+{
+  "purpose": "CODE-PATH CHECK ONLY; one donor, no group comparison, no biological claim",
+  "donor": "GSM8827637_N1",
+  "n_cells_raw": 5850,
+  "n_cells_after_qc": 4817,
+  "median_genes_per_cell": 486.0,
+  "median_pct_mt": 0.8445297479629517,
+  "signature_genes_total": {
+    "up": 500,
+    "down": 500
+  },
+  "signature_genes_detected": {
+    "up": 401,
+    "down": 332
+  },
+  "signature_detection_pct": {
+    "up": 80.2,
+    "down": 66.4
+  },
+  "MPS_v0_distribution": {
+    "mean": 0.02367847220280583,
+    "sd": 0.0374602235225922,
+    "p05": -0.03729257384856958,
+    "p95": 0.08641344970556424
+  },
+  "celltype_counts": {
+    "microglia": 1230,
+    "neuron": 1205,
+    "oligodendrocyte": 1160,
+    "astrocyte": 687,
+    "OPC": 292,
+    "endothelial": 243
+  },
+  "caveat": "snRNA under-detects cytoplasmic/mitochondrial transcripts; low coverage is expected and is not evidence of pathway absence."
+}

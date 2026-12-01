@@ -1,0 +1,27 @@
+{
+  "source": "GSE60361 (Zeisel 2015), mouse cortex/CA1, whole-cell SMART-seq",
+  "n_cells_used": 3005,
+  "celltypes": [
+    "astrocyte",
+    "endothelial",
+    "microglia",
+    "neuron",
+    "oligodendrocyte"
+  ],
+  "n_signature_genes": 1500,
+  "n_markers_per_celltype": {
+    "astrocyte": 300,
+    "endothelial": 300,
+    "microglia": 300,
+    "neuron": 300,
+    "oligodendrocyte": 300
+  },
+  "units": "pseudo-CPM (per-cell-type mean expression rescaled to 1e6)",
+  "count_model": "count-like",
+  "selection_rule": "pseudoCPM_own >= 20.0 and >= 2.0x max(other), top 300",
+  "why_this_reference": "same species + same compartment as the bulk target; removes cross-species and nuclear-depletion biases",
+  "caveat": [
+    "Full-length SMART-seq vs bulk RNA-seq still differs in 3' bias and dynamic range; not the same platform.",
+    "Cortex/CA1 composition differs from whole hippocampus; only the per-cell-type PROFILES are used, not the proportions."
+  ]
+}

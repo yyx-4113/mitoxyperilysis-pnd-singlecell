@@ -1,0 +1,25 @@
+{
+  "stage": 1,
+  "timestamp": "2026-11-30 21:35:59.843771",
+  "inputs": {
+    "counts": "./data/processed/GSE235046_counts_symbol.tsv",
+    "sample_map": "./data/processed/GSE235046_sample_map.tsv"
+  },
+  "input_sha256": {
+    "counts": "e07a59c39bda4ff8eee4c5e82640d1753ae32203ae84cad9a39c22373d923464",
+    "sample_map": "6cd84d0a1471262abfa86c8a2a3d9886de08f125e821dfae6b5b587b5d6eea87"
+  },
+  "r_version": "R version 4.4.3 (2025-02-28 ucrt)",
+  "package_versions": ["4.4.2", "3.62.2", "1.18.2.1", "2.3.12", "2.0.0"],
+  "n_genes_input": 55543,
+  "n_genes_after_filter": 15477,
+  "thresholds": {
+    "log2fc": 0.585,
+    "fdr_synergy": 0.05,
+    "fdr_rescue": 0.1
+  },
+  "n_up": 500,
+  "n_down": 500,
+  "ortholog_policy": "uppercase symbol heuristic; NOT a verified 1:1 ortholog map",
+  "status": "PASS"
+}

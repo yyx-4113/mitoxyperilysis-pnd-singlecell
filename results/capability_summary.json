@@ -1,0 +1,79 @@
+{
+  "question": "Does the PND brain contain cells able to run the mitoxyperilysis machinery?",
+  "design": "pseudobulk CPM per (donor x cell type); Leiden clusters annotated from cluster-level markers",
+  "unit_of_analysis": "donor; no inferential test at this sample size",
+  "measurable": {
+    "core_genes": [
+      "TLR2",
+      "TLR4",
+      "TLR7",
+      "TLR8",
+      "MYD88",
+      "BAX",
+      "BAK1",
+      "BID",
+      "RICTOR",
+      "NINJ1"
+    ],
+    "prespecified_cpm_threshold": 10.0,
+    "not_measurable_in_snRNA": [
+      "mitochondria-plasma-membrane contact duration (>20 min): requires live imaging",
+      "local lipid peroxidation (BODIPY-C11 / 4-HNE): requires imaging or lipidomics",
+      "plasma membrane rupture (NINJ1-dependent LDH/HMGB1 release): requires wet lab"
+    ]
+  },
+  "donors_done": [
+    "N1"
+  ],
+  "donors_skipped": [],
+  "per_donor": {
+    "N1": {
+      "group": "non-POD",
+      "n_cells_after_qc": 4817,
+      "median_umis": 646.0,
+      "median_genes": 486.0,
+      "clusters": 8,
+      "cluster_labels": {
+        "0": "microglia",
+        "1": "oligodendrocyte",
+        "2": "oligodendrocyte",
+        "3": "astrocyte",
+        "4": "neuron",
+        "5": "neuron",
+        "6": "OPC",
+        "7": "unassigned"
+      },
+      "core_present": [
+        "TLR2",
+        "TLR4",
+        "TLR7",
+        "TLR8",
+        "MYD88",
+        "BAX",
+        "BAK1",
+        "BID",
+        "RICTOR",
+        "NINJ1"
+      ],
+      "core_missing": [],
+      "celltype_counts": {
+        "oligodendrocyte": 1429,
+        "microglia": 1357,
+        "neuron": 1233,
+        "astrocyte": 452,
+        "OPC": 277,
+        "unassigned": 69
+      },
+      "signature_present": {
+        "up": "401/500",
+        "down": "332/500"
+      }
+    }
+  },
+  "caveat": [
+    "snRNA-seq under-detects cytoplasmic and mitochondrial transcripts; 'not detected' != 'not expressed'.",
+    "Depth is low (median ~650 UMIs/nucleus in N1); only pseudobulk CPM is interpretable.",
+    "MPS-v0 has no gold-standard calibration; used here only as a coverage sanity check.",
+    "Cell types are cluster-level marker assignments, not validated reference mapping."
+  ]
+}

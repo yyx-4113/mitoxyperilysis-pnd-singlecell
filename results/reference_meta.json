@@ -1,0 +1,53 @@
+{
+  "source": "GSE291019 snRNA-seq (Homo sapiens, brain)",
+  "donors": [
+    "N1",
+    "N2",
+    "N3"
+  ],
+  "nuclei_per_donor_celltype": {
+    "N1": {
+      "OPC": 277,
+      "astrocyte": 452,
+      "microglia": 1357,
+      "neuron": 1233,
+      "oligodendrocyte": 1429
+    },
+    "N2": {
+      "OPC": 818,
+      "astrocyte": 305,
+      "neuron": 3748,
+      "oligodendrocyte": 722
+    },
+    "N3": {
+      "OPC": 637,
+      "astrocyte": 494,
+      "endothelial": 113,
+      "microglia": 1520,
+      "neuron": 633,
+      "oligodendrocyte": 2768
+    }
+  },
+  "celltypes": [
+    "OPC",
+    "astrocyte",
+    "microglia",
+    "neuron",
+    "oligodendrocyte"
+  ],
+  "n_signature_genes": 1491,
+  "n_markers_per_celltype": {
+    "OPC": 291,
+    "astrocyte": 300,
+    "microglia": 300,
+    "neuron": 300,
+    "oligodendrocyte": 300
+  },
+  "selection_rule": "CPM_own >= 20.0 and CPM_own >= 2.0x max(other cell types), top 300",
+  "combining_rule": "median of per-donor pseudobulk CPM",
+  "caveat": [
+    "Reference is snRNA-derived: cytoplasmic transcripts are depleted ~148x (see assay_audit).",
+    "Deconvolution accuracy validated on snRNA pseudobulk mixtures; transfer to whole-cell bulk is NOT validated by this step.",
+    "Cell types come from cluster-level marker annotation, not from a curated reference atlas."
+  ]
+}

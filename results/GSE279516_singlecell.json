@@ -1,0 +1,130 @@
+{
+  "dataset": "GSE279516 / GSM8574623",
+  "pmid": 42486944,
+  "organism": "Mus musculus",
+  "tissue": "hippocampus",
+  "age": "18 months",
+  "assay": "10x 3' v3.1 single-NUCLEUS RNA-seq, mm10",
+  "model": "sevoflurane + exploratory laparotomy, day 3",
+  "n_libraries": 1,
+  "n_gsm": 1,
+  "groups_deposited": [
+    "PND"
+  ],
+  "control_available": false,
+  "design_consequence": "Only one PND library is public. No between-group comparison is possible in this dataset; every statistic below is descriptive and within-library. It answers attribution (which cells carry the transcripts) but NOT 'more cells vs more transcript per cell'.",
+  "qc": {
+    "before": {
+      "cells": 14736,
+      "genes": 32285,
+      "median_genes_per_nucleus": 1915.0,
+      "median_umi_per_nucleus": 3711.0,
+      "median_pct_mt": 0.008707776665687561,
+      "median_pct_ribo": 0.21236896514892578
+    },
+    "after": {
+      "cells": 14734,
+      "retained_fraction": 0.9998642779587406
+    },
+    "filters": {
+      "min_genes": 200,
+      "max_pct_mt": 5.0
+    }
+  },
+  "nuclear_stripping_audit": {
+    "frac_detecting_Malat1": 1.0,
+    "frac_detecting_cytoplasmic_probes": {
+      "Actb": 0.1476856250848378,
+      "Gapdh": 0.09719017239038957,
+      "B2m": 0.02402606216913262,
+      "Sst": 0.14571738835346817,
+      "Calb1": 0.12623863173612054
+    },
+    "stripping_factor_malat1_over_cytoplasmic": 9.244572719287238,
+    "interpretation": "A large factor means cytoplasmic transcripts are depleted by the nuclear isolation. Low detection of a membrane-proximal transcript (e.g. Tlr4) must therefore be read as assay-limited, not as absence of expression."
+  },
+  "clustering": {
+    "resolution": 1.0,
+    "n_clusters": 25,
+    "cluster_label_purity": {
+      "0": 0.8625041514447027,
+      "1": 0.8872340425531915,
+      "2": 0.8611825192802056,
+      "3": 0.9926071956628881,
+      "4": 0.8171428571428572,
+      "5": 0.934730056406124,
+      "6": 0.9244935543278084,
+      "7": 0.9881925522252498,
+      "8": 0.47835497835497837,
+      "9": 0.4669365721997301,
+      "10": 0.5074074074074074,
+      "11": 0.9675376088677752,
+      "12": 0.9285714285714286,
+      "13": 0.8525469168900804,
+      "14": 0.654639175257732,
+      "15": 0.8524096385542169,
+      "16": 0.7086614173228346,
+      "17": 0.5210526315789473,
+      "18": 0.5299539170506913,
+      "19": 0.8652291105121294,
+      "20": 0.22142857142857142,
+      "21": 0.8421052631578947,
+      "22": 0.4117647058823529,
+      "23": 0.3333333333333333,
+      "24": 0.9897959183673469
+    }
+  },
+  "composition": [
+    {
+      "celltype_cluster": "astrocyte",
+      "n": 361
+    },
+    {
+      "celltype_cluster": "endothelial",
+      "n": 140
+    },
+    {
+      "celltype_cluster": "microglia",
+      "n": 371
+    },
+    {
+      "celltype_cluster": "neuron_excitatory",
+      "n": 9481
+    },
+    {
+      "celltype_cluster": "neuron_inhibitory",
+      "n": 1205
+    },
+    {
+      "celltype_cluster": "oligodendrocyte",
+      "n": 2584
+    },
+    {
+      "celltype_cluster": "opc",
+      "n": 538
+    },
+    {
+      "celltype_cluster": "unassigned",
+      "n": 54
+    }
+  ],
+  "core_genes": [
+    "Tlr2",
+    "Tlr4",
+    "Tlr7",
+    "Tlr8",
+    "Myd88",
+    "Bax",
+    "Bak1",
+    "Bid",
+    "Rictor",
+    "Ninj1"
+  ],
+  "usage": "python 11_gse279516_sc.py config/central_config.yaml --resolution 1.0",
+  "caveat": [
+    "n=1 library: cells are NOT independent replicates. All p-values are descriptive rankings, not evidence.",
+    "snRNA under-samples cytoplasmic and membrane-proximal transcripts.",
+    "Transcript presence is not pathway activity; no contact or lysis readout.",
+    "Cell-type labels are marker-driven and were not validated by protein or electrophysiology."
+  ]
+}

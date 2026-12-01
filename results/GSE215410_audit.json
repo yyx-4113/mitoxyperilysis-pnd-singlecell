@@ -1,0 +1,40 @@
+{
+  "stage": "2b",
+  "label": "GSE215410",
+  "r_version": "R version 4.4.3 (2025-02-28 ucrt)",
+  "package_versions": ["2.0.7", "3.62.2", "4.4.2", "2.0.0"],
+  "inputs": {
+    "expr": "data/processed/GSE215410_expr.tsv",
+    "meta": "data/processed/GSE215410_meta.tsv",
+    "up": "results/mps_v0_up.tsv",
+    "down": "results/mps_v0_down.tsv",
+    "hallmark": "data/raw/MSigDB_Hallmark_2020_Enrichr.gmt"
+  },
+  "input_sha256": {
+    "expr": "48240c691989db91f1ca279ee90f4e9252c98454701280b2a59ed5ef30183ad3",
+    "meta": "13098141c6349e44852ce36a698760779a3228edd3f169e7ae1570e1a7384743",
+    "up": "1f499b1d72dbdd53d8ee2c281a166c0115eaa871949231711c038b6a3302b597",
+    "down": "33ed8de7637967b07e0c5fce9e04595ed469c9cb49347cfc4cfd48f3321e4057"
+  },
+  "n_genes": 29636,
+  "n_samples": 4,
+  "groups": {
+    "naive": 2,
+    "surgery_day3": 2
+  },
+  "signature_present": {
+    "up": 475,
+    "down": 460
+  },
+  "null_sets": 1000,
+  "null_seed": 20261130,
+  "null_decile_up": 8,
+  "null_decile_down": 6,
+  "null_fallback_up": false,
+  "null_fallback_down": false,
+  "n_hallmark_controls": 4,
+  "regression_coef": "groupsurgery_day3",
+  "covariates_used": [],
+  "covariates_excluded": ["geo_accession", "series_title", "xlsx_column"],
+  "caveat": "Scores are permutation-calibrated proxies; no membrane-contact or lysis evidence."
+}
