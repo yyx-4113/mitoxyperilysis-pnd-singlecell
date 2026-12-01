@@ -34,15 +34,15 @@ def main() -> int:
     def check(name: str, mutate_doc: str | None, mutate_audit: dict | None, gate: Path):
         try:
             if mutate_doc is not None:
-                DOC.write_text(mutate_doc, encoding="utf-8")
+                DOC.write_text(mutate_doc, encoding="utf-8", newline="\n")
             if mutate_audit is not None:
-                AUDIT.write_text(json.dumps(mutate_audit, indent=2), encoding="utf-8")
+                AUDIT.write_text(json.dumps(mutate_audit, indent=2), encoding="utf-8", newline="\n")
             rc, out = run_gate(gate)
             first = out.splitlines()[0] if out else "(no output)"
             results.append((name, rc != 0, first))
         finally:
-            DOC.write_text(original_doc, encoding="utf-8")
-            AUDIT.write_text(original_audit, encoding="utf-8")
+            DOC.write_text(original_doc, encoding="utf-8", newline="\n")
+            AUDIT.write_text(original_audit, encoding="utf-8", newline="\n")
 
     # Repeated number: only ONE of several instances is corrupted.
     check("doc: one of several 'ratio 1.60'",

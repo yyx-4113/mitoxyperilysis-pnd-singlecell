@@ -251,7 +251,7 @@ All code, configurations, manuscript source and audit JSON/TSV artifacts are ver
 """
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(text, encoding="utf-8")
+OUT.write_text(text, encoding="utf-8", newline="\n")
 
 # Expected occurrence counts: generated from the same text, consumed by the gate.
 from manuscript_checks import SEMANTIC_ANCHORS, build_checks, digit_tokens
@@ -275,7 +275,7 @@ manifest["__figure_refs__"] = {
 mdir = HERE.parent / "results"
 mdir.mkdir(parents=True, exist_ok=True)
 (mdir / "methods_manuscript_manifest.json").write_text(
-    json.dumps(manifest, indent=2), encoding="utf-8")
+    json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
 
 print(f"WROTE {OUT} ({len(text.split())} words)")
 print(f"WROTE {mdir / 'methods_manuscript_manifest.json'} ({len(manifest)} needles)")

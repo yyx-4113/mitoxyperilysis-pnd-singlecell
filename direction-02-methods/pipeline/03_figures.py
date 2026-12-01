@@ -224,6 +224,6 @@ plt.close(fig)
 
 AUDIT = ROOT / "results" / "methods_figure_audit.json"
 AUDIT.parent.mkdir(parents=True, exist_ok=True)
-AUDIT.write_text(json.dumps(audit, indent=2), encoding="utf-8")
+AUDIT.write_text(json.dumps(audit, indent=2), encoding="utf-8", newline="\n")
 print("wrote figures/fig_detection-rate-matched-null-sets_{flow,null}.{png,pdf}")
 print("wrote", AUDIT)

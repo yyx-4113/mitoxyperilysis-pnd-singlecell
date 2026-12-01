@@ -69,7 +69,7 @@ def main(argv: list[str]) -> int:
         print(f"MANIFEST {'OK' if ok else 'MISMATCH'}: {len(current)} files")
         return 0 if ok else 1
 
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     total = sum(p.stat().st_size for p in files)
     print(f"WROTE {OUT} ({len(files)} files, {total / 1024 / 1024:.1f} MB)")
     return 0
