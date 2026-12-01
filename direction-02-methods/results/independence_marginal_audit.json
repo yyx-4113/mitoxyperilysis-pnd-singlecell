@@ -1,0 +1,332 @@
+{
+  "stage": "08 / exact union vs sum-of-marginals for the independence expectation",
+  "question": "section 2.6 defines p_a as the detection probability of ARM a; P(any of several genes) is a union, and the sum of marginals is only an upper bound for it",
+  "datasets": {
+    "GSE267933": {
+      "per_sample": [
+        {
+          "sample": "C1",
+          "group": "Control",
+          "n_microglia": 1231,
+          "p_any_tlr_union": 0.77091795,
+          "p_any_bcl_union": 0.66287571,
+          "p_myd88": 0.42729488,
+          "p_rictor": 0.08204712,
+          "sum_tlr_marginals": 1.16815597,
+          "sum_bcl_marginals": 0.85783916,
+          "indep_union": 0.0179156,
+          "indep_sum": 0.03513158,
+          "observed_n": 22,
+          "observed_frac": 0.01787165
+        },
+        {
+          "sample": "C2",
+          "group": "Control",
+          "n_microglia": 1046,
+          "p_any_tlr_union": 0.8126195,
+          "p_any_bcl_union": 0.64722753,
+          "p_myd88": 0.42829828,
+          "p_rictor": 0.06022945,
+          "sum_tlr_marginals": 1.25047801,
+          "sum_bcl_marginals": 0.84321224,
+          "indep_union": 0.01356749,
+          "indep_sum": 0.02719995,
+          "observed_n": 22,
+          "observed_frac": 0.0210325
+        },
+        {
+          "sample": "C3",
+          "group": "Control",
+          "n_microglia": 1409,
+          "p_any_tlr_union": 0.79985806,
+          "p_any_bcl_union": 0.70191625,
+          "p_myd88": 0.40738112,
+          "p_rictor": 0.06529454,
+          "sum_tlr_marginals": 1.24982257,
+          "sum_bcl_marginals": 0.94251242,
+          "indep_union": 0.01493399,
+          "indep_sum": 0.03133381,
+          "observed_n": 23,
+          "observed_frac": 0.01632363
+        },
+        {
+          "sample": "S1",
+          "group": "Surgery",
+          "n_microglia": 1440,
+          "p_any_tlr_union": 0.79652778,
+          "p_any_bcl_union": 0.70208333,
+          "p_myd88": 0.4875,
+          "p_rictor": 0.08611111,
+          "sum_tlr_marginals": 1.24236111,
+          "sum_bcl_marginals": 1.00416667,
+          "indep_union": 0.02347596,
+          "indep_sum": 0.05237059,
+          "observed_n": 48,
+          "observed_frac": 0.03333333
+        },
+        {
+          "sample": "S2",
+          "group": "Surgery",
+          "n_microglia": 1858,
+          "p_any_tlr_union": 0.7378902,
+          "p_any_bcl_union": 0.65123789,
+          "p_myd88": 0.37728741,
+          "p_rictor": 0.08934338,
+          "sum_tlr_marginals": 1.1350915,
+          "sum_bcl_marginals": 0.89935414,
+          "indep_union": 0.01619818,
+          "indep_sum": 0.03441092,
+          "observed_n": 41,
+          "observed_frac": 0.02206674
+        },
+        {
+          "sample": "S3",
+          "group": "Surgery",
+          "n_microglia": 1284,
+          "p_any_tlr_union": 0.85046729,
+          "p_any_bcl_union": 0.73753894,
+          "p_myd88": 0.60202492,
+          "p_rictor": 0.07165109,
+          "sum_tlr_marginals": 1.51557632,
+          "sum_bcl_marginals": 1.09968847,
+          "indep_union": 0.02705701,
+          "indep_sum": 0.07189269,
+          "observed_n": 42,
+          "observed_frac": 0.03271028
+        }
+      ],
+      "per_gene_detection": {
+        "Tlr2": {
+          "C1": 0.559708,
+          "C2": 0.575526,
+          "C3": 0.625976,
+          "S1": 0.684722,
+          "S2": 0.533907,
+          "S3": 0.71028
+        },
+        "Tlr4": {
+          "C1": 0.163282,
+          "C2": 0.160612,
+          "C3": 0.164656,
+          "S1": 0.188889,
+          "S2": 0.155544,
+          "S3": 0.27648
+        },
+        "Tlr7": {
+          "C1": 0.445167,
+          "C2": 0.51434,
+          "C3": 0.459191,
+          "S1": 0.36875,
+          "S2": 0.44564,
+          "S3": 0.528816
+        },
+        "Bax": {
+          "C1": 0.536149,
+          "C2": 0.527725,
+          "C3": 0.580554,
+          "S1": 0.547917,
+          "S2": 0.517761,
+          "S3": 0.569315
+        },
+        "Bak1": {
+          "C1": 0.13485,
+          "C2": 0.161568,
+          "C3": 0.165366,
+          "S1": 0.172222,
+          "S2": 0.163617,
+          "S3": 0.291277
+        },
+        "Bid": {
+          "C1": 0.18684,
+          "C2": 0.15392,
+          "C3": 0.196593,
+          "S1": 0.284028,
+          "S2": 0.217976,
+          "S3": 0.239097
+        }
+      },
+      "pooled_arm_detection": {
+        "any_tlr": 0.79051766,
+        "any_bcl": 0.68335752,
+        "myd88": 0.45041122,
+        "rictor": 0.07716497,
+        "rule": 0.02394775
+      },
+      "pooled_indep_union": 0.018775390158830833,
+      "pooled_indep_sum": 0.04102295185407387,
+      "pooled_sum_over_union": 2.1849320577116793,
+      "mean_indep_union": 0.01885803788697554,
+      "mean_indep_sum": 0.04205659134372706,
+      "observed_mean_frac": 0.023889689960720387,
+      "observed_over_indep_union": 1.2723937962740066,
+      "observed_over_indep_sum": 0.5823493649530725,
+      "mean_microglia_per_library": 1378.0,
+      "expected_positives_per_library_union": 25.87248763886889,
+      "microglia_needed_for_5_expected_union": 266.30605051092886,
+      "fold_short_union": 0.1932554793257829
+    },
+    "GSE222430": {
+      "per_sample": [
+        {
+          "sample": "Air1",
+          "group": "Air",
+          "n_microglia": 243,
+          "p_any_tlr_union": 0.43209877,
+          "p_any_bcl_union": 0.19341564,
+          "p_myd88": 0.01234568,
+          "p_rictor": 0.19753086,
+          "sum_tlr_marginals": 0.51028807,
+          "sum_bcl_marginals": 0.20987654,
+          "indep_union": 0.00020381,
+          "indep_sum": 0.00026117,
+          "observed_n": 1,
+          "observed_frac": 0.00411523
+        },
+        {
+          "sample": "Air2",
+          "group": "Air",
+          "n_microglia": 302,
+          "p_any_tlr_union": 0.37086093,
+          "p_any_bcl_union": 0.16225166,
+          "p_myd88": 0.01655629,
+          "p_rictor": 0.2218543,
+          "sum_tlr_marginals": 0.4205298,
+          "sum_bcl_marginals": 0.16556291,
+          "indep_union": 0.00022102,
+          "indep_sum": 0.00025574,
+          "observed_n": 1,
+          "observed_frac": 0.00331126
+        },
+        {
+          "sample": "Air3",
+          "group": "Air",
+          "n_microglia": 213,
+          "p_any_tlr_union": 0.45070423,
+          "p_any_bcl_union": 0.19248826,
+          "p_myd88": 0.01408451,
+          "p_rictor": 0.23004695,
+          "sum_tlr_marginals": 0.51643192,
+          "sum_bcl_marginals": 0.19248826,
+          "indep_union": 0.0002811,
+          "indep_sum": 0.00032209,
+          "observed_n": 0,
+          "observed_frac": 0.0
+        },
+        {
+          "sample": "Sevo1",
+          "group": "Sevo",
+          "n_microglia": 353,
+          "p_any_tlr_union": 0.37110482,
+          "p_any_bcl_union": 0.16147309,
+          "p_myd88": 0.01699717,
+          "p_rictor": 0.20396601,
+          "sum_tlr_marginals": 0.39943343,
+          "sum_bcl_marginals": 0.16713881,
+          "indep_union": 0.00020775,
+          "indep_sum": 0.00023145,
+          "observed_n": 0,
+          "observed_frac": 0.0
+        },
+        {
+          "sample": "Sevo2",
+          "group": "Sevo",
+          "n_microglia": 284,
+          "p_any_tlr_union": 0.38380282,
+          "p_any_bcl_union": 0.16549296,
+          "p_myd88": 0.00352113,
+          "p_rictor": 0.19014085,
+          "sum_tlr_marginals": 0.41549296,
+          "sum_bcl_marginals": 0.17605634,
+          "indep_union": 4.253e-05,
+          "indep_sum": 4.897e-05,
+          "observed_n": 0,
+          "observed_frac": 0.0
+        },
+        {
+          "sample": "Sevo3",
+          "group": "Sevo",
+          "n_microglia": 273,
+          "p_any_tlr_union": 0.49450549,
+          "p_any_bcl_union": 0.18681319,
+          "p_myd88": 0.02564103,
+          "p_rictor": 0.23809524,
+          "sum_tlr_marginals": 0.56410256,
+          "sum_bcl_marginals": 0.1978022,
+          "indep_union": 0.00056398,
+          "indep_sum": 0.0006812,
+          "observed_n": 0,
+          "observed_frac": 0.0
+        }
+      ],
+      "per_gene_detection": {
+        "Tlr2": {
+          "Air1": 0.004115,
+          "Air2": 0.006623,
+          "Air3": 0.00939,
+          "Sevo1": 0.008499,
+          "Sevo2": 0.003521,
+          "Sevo3": 0.007326
+        },
+        "Tlr4": {
+          "Air1": 0.148148,
+          "Air2": 0.119205,
+          "Air3": 0.131455,
+          "Sevo1": 0.093484,
+          "Sevo2": 0.077465,
+          "Sevo3": 0.14652
+        },
+        "Tlr7": {
+          "Air1": 0.358025,
+          "Air2": 0.294702,
+          "Air3": 0.375587,
+          "Sevo1": 0.29745,
+          "Sevo2": 0.334507,
+          "Sevo3": 0.410256
+        },
+        "Bax": {
+          "Air1": 0.098765,
+          "Air2": 0.062914,
+          "Air3": 0.075117,
+          "Sevo1": 0.05949,
+          "Sevo2": 0.126761,
+          "Sevo3": 0.076923
+        },
+        "Bak1": {
+          "Air1": 0.012346,
+          "Air2": 0.023179,
+          "Air3": 0.023474,
+          "Sevo1": 0.042493,
+          "Sevo2": 0.007042,
+          "Sevo3": 0.021978
+        },
+        "Bid": {
+          "Air1": 0.098765,
+          "Air2": 0.07947,
+          "Air3": 0.093897,
+          "Sevo1": 0.065156,
+          "Sevo2": 0.042254,
+          "Sevo3": 0.098901
+        }
+      },
+      "pooled_arm_detection": {
+        "any_tlr": 0.41247002,
+        "any_bcl": 0.17505995,
+        "myd88": 0.01498801,
+        "rictor": 0.21282974,
+        "rule": 0.00119904
+      },
+      "pooled_indep_union": 0.00023033262983541256,
+      "pooled_indep_sum": 0.00027066056031601346,
+      "pooled_sum_over_union": 1.175085616438356,
+      "mean_indep_union": 0.0002533627598040623,
+      "mean_indep_sum": 0.0003001038006291941,
+      "observed_mean_frac": 0.001237747435932376,
+      "observed_over_indep_union": 5.373739000057551,
+      "observed_over_indep_sum": 4.573061677280306,
+      "mean_microglia_per_library": 278.0,
+      "expected_positives_per_library_union": 0.06403247109424469,
+      "microglia_needed_for_5_expected_union": 21707.736344489364,
+      "fold_short_union": 78.0853825341344
+    }
+  }
+}

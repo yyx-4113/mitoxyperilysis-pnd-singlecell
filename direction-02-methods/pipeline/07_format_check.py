@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.2.md"
+DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.3.md"
 
 # Verified 2026-12-01; see docs/journal-selection_v0.3.md for sourcing.
 PROFILES = {
@@ -25,8 +25,10 @@ PROFILES = {
         "display_max": None,
         "title_max": None,
         "main_excludes": (),
-        # BMC requires a structured abstract (Background/Methods/Results/Conclusions)
-        # and 3-10 keywords; keywords are a separate field, not abstract words.
+        # BMC's Research-article page (accessed 2026-12-02) requires the structured
+        # abstract sections Background, Results and Conclusions. A Methods section is
+        # permitted but not required, so the v0.3 abstract uses the required three.
+        # Keywords are a separate field, not abstract words.
         "abstract_structured": True,
         "keywords_range": (3, 10),
         "source": "link.springer.com/journal/12859 + BMC unified abstract policy",
@@ -58,6 +60,9 @@ PROFILES = {
 }
 
 
+BODY_SECTIONS = ("Background", "Methods", "Results", "Discussion", "Conclusions")
+
+
 def sections(text: str) -> dict[str, str]:
     """Split the manuscript on level-2 headings."""
     parts = re.split(r"^## ", text, flags=re.M)
@@ -74,13 +79,14 @@ def nwords(s: str) -> int:
 
 def main_body(sec: dict[str, str], excludes: tuple[str, ...]) -> int:
     """Main text word count per journal definition."""
-    keys = [k for k in sec if k[0].isdigit()]  # numbered sections 1..5
     total = 0
-    for k in keys:
-        low = k.lower()
-        if "methods" in excludes and low.startswith("2."):
+    for k in BODY_SECTIONS:
+        if k not in sec:
             continue
-        if "data" in excludes and low.startswith("5."):
+        low = k.lower()
+        if "methods" in excludes and low == "methods":
+            continue
+        if "data" in excludes and low.startswith("declaration"):
             continue
         total += nwords(sec[k])
     return total
@@ -99,7 +105,7 @@ def main() -> int:
     kw_match = re.search(r"\*\*Keywords:\*\*(.*)", abstract_raw)
     keywords = [k.strip(" .;") for k in kw_match.group(1).split(";")] if kw_match else []
     abstract = abstract_raw[: kw_match.start()] if kw_match else abstract_raw
-    headings = [h for h in ("Background", "Methods", "Results", "Conclusions")
+    headings = [h for h in ("Background", "Results", "Conclusions")
                 if f"**{h}.**" in abstract]
 
     stats = {
@@ -123,12 +129,12 @@ def main() -> int:
     print(f"legends    {stats['legends']:>5} words")
     print(f"references {stats['reference_count']:>5} entries / {stats['references']} words")
     body14 = 0
-    for k, v in sec.items():
-        if k[0].isdigit():
-            print(f"  §{k[:38]:38} {nwords(v):>5} words")
-            if k[0] in "1234":
-                body14 += nwords(v)
-    print(f"  §1-§4 body total{'':22} {body14:>5} words")
+    for k in BODY_SECTIONS:
+        if k in sec:
+            print(f"  {k:40} {nwords(sec[k]):>5} words")
+            if k in ("Background", "Methods", "Results", "Discussion"):
+                body14 += nwords(sec[k])
+    print(f"  {'body total (Background-Discussion)':40} {body14:>5} words")
 
     rows = []
     for name, p in PROFILES.items():
@@ -139,17 +145,17 @@ def main() -> int:
         if p["main_max"] is not None:
             checks.append(("main text", body, p["main_max"]))
         if p["display_max"] is not None:
-            checks.append(("display items", 2, p["display_max"]))
+            checks.append(("display items", stats["figures"], p["display_max"]))
         if p["title_max"] is not None and name.startswith("PLOS"):
             checks.append(("title chars", len(title), p["title_max"]))
         elif p["title_max"] is not None:
             checks.append(("title words", stats["title_words"], p["title_max"]))
         reqs = []
         if p.get("abstract_structured"):
-            missing = [h for h in ("Background", "Methods", "Results", "Conclusions")
+            missing = [h for h in ("Background", "Results", "Conclusions")
                        if h not in stats["headings"]]
             reqs.append(("structured abstract", not missing,
-                         "4/4 headings" if not missing else "missing " + ", ".join(missing)))
+                         "3/3 headings" if not missing else "missing " + ", ".join(missing)))
         if p.get("keywords_range"):
             lo, hi = p["keywords_range"]
             reqs.append(("keywords", lo <= stats["keywords"] <= hi,

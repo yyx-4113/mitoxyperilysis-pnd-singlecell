@@ -1,0 +1,181 @@
+{
+  "stage": "10 / cell-level properties of four-arm-positive microglia",
+  "question": "are positives simply the deepest cells, or cells with a leaked/dying transcriptome, rather than a distinct state?",
+  "datasets": {
+    "GSE267933": {
+      "per_library": [
+        {
+          "sample": "C1",
+          "group": "Control",
+          "n_microglia": 1231,
+          "n_positive": 22,
+          "median_total_umi_positive": 7525.0,
+          "median_total_umi_negative": 6801.0,
+          "umi_ratio_pos_over_neg": 1.1064549330980737,
+          "median_pct_mt_positive": 3.1076698,
+          "median_pct_mt_negative": 3.9519212,
+          "median_core_transcripts_in_positive": 5.0,
+          "frac_positives_with_exactly_4_core": 0.3181818181818182
+        },
+        {
+          "sample": "C2",
+          "group": "Control",
+          "n_microglia": 1046,
+          "n_positive": 22,
+          "median_total_umi_positive": 7647.5,
+          "median_total_umi_negative": 6494.0,
+          "umi_ratio_pos_over_neg": 1.177625500461965,
+          "median_pct_mt_positive": 4.8225888,
+          "median_pct_mt_negative": 4.6050315,
+          "median_core_transcripts_in_positive": 5.0,
+          "frac_positives_with_exactly_4_core": 0.3181818181818182
+        },
+        {
+          "sample": "C3",
+          "group": "Control",
+          "n_microglia": 1409,
+          "n_positive": 23,
+          "median_total_umi_positive": 8948.0,
+          "median_total_umi_negative": 7280.5,
+          "umi_ratio_pos_over_neg": 1.2290364672755991,
+          "median_pct_mt_positive": 3.5534215,
+          "median_pct_mt_negative": 3.9335708,
+          "median_core_transcripts_in_positive": 5.0,
+          "frac_positives_with_exactly_4_core": 0.30434782608695654
+        },
+        {
+          "sample": "S1",
+          "group": "Surgery",
+          "n_microglia": 1440,
+          "n_positive": 48,
+          "median_total_umi_positive": 9065.5,
+          "median_total_umi_negative": 7459.0,
+          "umi_ratio_pos_over_neg": 1.2153773964338384,
+          "median_pct_mt_positive": 4.411484,
+          "median_pct_mt_negative": 4.5356559999999995,
+          "median_core_transcripts_in_positive": 5.0,
+          "frac_positives_with_exactly_4_core": 0.3333333333333333
+        },
+        {
+          "sample": "S2",
+          "group": "Surgery",
+          "n_microglia": 1858,
+          "n_positive": 41,
+          "median_total_umi_positive": 8956.0,
+          "median_total_umi_negative": 6998.0,
+          "umi_ratio_pos_over_neg": 1.2797942269219778,
+          "median_pct_mt_positive": 4.2816367,
+          "median_pct_mt_negative": 4.7526464,
+          "median_core_transcripts_in_positive": 5.0,
+          "frac_positives_with_exactly_4_core": 0.2926829268292683
+        },
+        {
+          "sample": "S3",
+          "group": "Surgery",
+          "n_microglia": 1284,
+          "n_positive": 42,
+          "median_total_umi_positive": 11659.5,
+          "median_total_umi_negative": 9485.5,
+          "umi_ratio_pos_over_neg": 1.2291919245163672,
+          "median_pct_mt_positive": 3.6022512,
+          "median_pct_mt_negative": 4.07992265,
+          "median_core_transcripts_in_positive": 5.0,
+          "frac_positives_with_exactly_4_core": 0.09523809523809523
+        }
+      ],
+      "n_positive_pooled": 198,
+      "n_microglia_pooled": 8268,
+      "pooled_umi_ratio_pos_over_neg": 1.2451404629438836,
+      "pooled_pct_mt_positive": 3.9534996,
+      "pooled_pct_mt_negative": 4.3392623,
+      "pooled_median_core_transcripts_in_positive": 5.0,
+      "pooled_frac_positives_with_exactly_4_core": 0.2676767676767677,
+      "pooled_frac_positives_single_transcript_tlr_arm": 0.4090909090909091,
+      "pooled_frac_positives_single_transcript_bcl_arm": 0.6565656565656566
+    },
+    "GSE222430": {
+      "per_library": [
+        {
+          "sample": "Air1",
+          "group": "Air",
+          "n_microglia": 243,
+          "n_positive": 1,
+          "median_total_umi_positive": null,
+          "median_total_umi_negative": null,
+          "umi_ratio_pos_over_neg": null,
+          "median_pct_mt_positive": null,
+          "median_pct_mt_negative": null,
+          "median_core_transcripts_in_positive": null,
+          "frac_positives_with_exactly_4_core": null
+        },
+        {
+          "sample": "Air2",
+          "group": "Air",
+          "n_microglia": 302,
+          "n_positive": 1,
+          "median_total_umi_positive": null,
+          "median_total_umi_negative": null,
+          "umi_ratio_pos_over_neg": null,
+          "median_pct_mt_positive": null,
+          "median_pct_mt_negative": null,
+          "median_core_transcripts_in_positive": null,
+          "frac_positives_with_exactly_4_core": null
+        },
+        {
+          "sample": "Air3",
+          "group": "Air",
+          "n_microglia": 213,
+          "n_positive": 0,
+          "median_total_umi_positive": null,
+          "median_total_umi_negative": null,
+          "umi_ratio_pos_over_neg": null,
+          "median_pct_mt_positive": null,
+          "median_pct_mt_negative": null,
+          "median_core_transcripts_in_positive": null,
+          "frac_positives_with_exactly_4_core": null
+        },
+        {
+          "sample": "Sevo1",
+          "group": "Sevo",
+          "n_microglia": 353,
+          "n_positive": 0,
+          "median_total_umi_positive": null,
+          "median_total_umi_negative": null,
+          "umi_ratio_pos_over_neg": null,
+          "median_pct_mt_positive": null,
+          "median_pct_mt_negative": null,
+          "median_core_transcripts_in_positive": null,
+          "frac_positives_with_exactly_4_core": null
+        },
+        {
+          "sample": "Sevo2",
+          "group": "Sevo",
+          "n_microglia": 284,
+          "n_positive": 0,
+          "median_total_umi_positive": null,
+          "median_total_umi_negative": null,
+          "umi_ratio_pos_over_neg": null,
+          "median_pct_mt_positive": null,
+          "median_pct_mt_negative": null,
+          "median_core_transcripts_in_positive": null,
+          "frac_positives_with_exactly_4_core": null
+        },
+        {
+          "sample": "Sevo3",
+          "group": "Sevo",
+          "n_microglia": 273,
+          "n_positive": 0,
+          "median_total_umi_positive": null,
+          "median_total_umi_negative": null,
+          "umi_ratio_pos_over_neg": null,
+          "median_pct_mt_positive": null,
+          "median_pct_mt_negative": null,
+          "median_core_transcripts_in_positive": null,
+          "frac_positives_with_exactly_4_core": null
+        }
+      ],
+      "n_positive_pooled": 2,
+      "n_microglia_pooled": 1668
+    }
+  }
+}

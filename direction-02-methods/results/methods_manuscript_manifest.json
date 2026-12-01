@@ -1,33 +1,63 @@
 {
   "title-prefix": 1,
+  "article-type": 1,
   "author-orcid-uri": 1,
   "data-availability-url": 1,
   "data-availability-tag": 1,
   "data-availability-manifest": 1,
+  "decl-ethics": 1,
+  "decl-consent": 1,
+  "decl-availability": 1,
+  "decl-competing": 1,
+  "decl-funding": 1,
+  "decl-contributions": 1,
+  "decl-acknowledgements": 1,
+  "abbreviations-section": 1,
   "gse267933-observed-ratio": 3,
   "gse267933-group-percentages": 2,
   "gse267933-null-median": 1,
-  "gse267933-null-q95": 1,
+  "gse267933-null-q95": 2,
   "gse267933-null-uppertail": 2,
-  "gse267933-null-percentile": 3,
-  "gse267933-null-distinct": 2,
+  "gse267933-null-percentile": 2,
+  "gse267933-null-distinct": 1,
+  "gse267933-null-grid": 1,
   "gse267933-thin-3000": 1,
   "gse267933-thin-5000": 1,
   "gse267933-thin-7000": 1,
   "gse267933-depth-genes": 1,
   "gse267933-depth-umi": 1,
-  "gse267933-null-draws": 4,
-  "gse267933-null-pool": 2,
+  "gse267933-depth-p": 1,
+  "gse267933-null-draws": 5,
+  "gse267933-null-pool": 1,
   "gse267933-null-topk": 1,
   "perm-floor": 1,
+  "ind-sum-gse267933": 1,
+  "ind-inflation": 1,
+  "ind-observed-mean": 1,
+  "ind-direction": 1,
+  "ind-union-gse222430": 2,
   "gse222430-expected": 1,
   "gse222430-needed": 3,
-  "gse222430-fold": 1,
+  "gse222430-fold": 2,
   "gse222430-null-median": 1,
   "gse222430-uppertail": 2,
-  "gse222430-direction": 1,
   "gse279516-expected": 2,
   "gse279516-nuclei": 1,
+  "sim-reps": 2,
+  "sim-calibration": 1,
+  "sim-depth-called": 1,
+  "sim-depth-ratio": 2,
+  "sim-power": 1,
+  "sim-both": 1,
+  "sim-c-ratio": 1,
+  "sim-depth-match": 1,
+  "cell-umi-ratio": 2,
+  "cell-umi-range": 1,
+  "cell-mito": 1,
+  "cell-core-count": 1,
+  "cell-minimum": 1,
+  "cell-tlr-single": 1,
+  "cell-bcl-single": 2,
   "purity-median": 1,
   "purity-below": 1,
   "purity-min": 1,
@@ -40,6 +70,7 @@
   "wetlab-caveat": 1,
   "no-biological-claim": 1,
   "validation-path": 1,
+  "terminology": 6,
   "ref-method-permutation": 1,
   "ref-method-depth": 1,
   "__digits__": {
@@ -53,8 +84,8 @@
       "4113": 1
     },
     "data-availability-tag": {
-      "0.2": 10,
-      "0": 230
+      "0.3": 9,
+      "0": 290
     },
     "data-availability-manifest": {
       "256": 2
@@ -63,24 +94,29 @@
       "1.60": 6
     },
     "gse267933-group-percentages": {
-      "1.84": 4,
-      "2.94": 4
+      "1.84": 3,
+      "2.94": 3
     },
     "gse267933-null-median": {
       "1.569": 4
     },
     "gse267933-null-q95": {
-      "95": 17,
+      "95": 23,
       "1.958": 4
     },
     "gse267933-null-uppertail": {
       "0.46": 4
     },
     "gse267933-null-percentile": {
-      "54": 8
+      "54": 7
     },
     "gse267933-null-distinct": {
-      "20": 37
+      "20": 47,
+      "88": 9
+    },
+    "gse267933-null-grid": {
+      "152": 1,
+      "400": 1
     },
     "gse267933-thin-3000": {
       "3,000": 2,
@@ -93,7 +129,7 @@
     },
     "gse267933-thin-7000": {
       "7,000": 2,
-      "1.27": 1
+      "1.27": 2
     },
     "gse267933-depth-genes": {
       "325": 1
@@ -101,36 +137,54 @@
     "gse267933-depth-umi": {
       "1,159": 1
     },
+    "gse267933-depth-p": {
+      "0.10": 12,
+      "0.20": 3
+    },
     "gse267933-null-draws": {
-      "200": 10
+      "200": 13
     },
     "gse267933-null-pool": {
       "10,837": 3
     },
     "gse267933-null-topk": {
-      "20": 37
+      "20": 47
     },
     "perm-floor": {
-      "0.10": 10
+      "0.10": 12
+    },
+    "ind-sum-gse267933": {
+      "4.10": 1,
+      "1.88": 2
+    },
+    "ind-inflation": {
+      "2.18": 2
+    },
+    "ind-observed-mean": {
+      "2.39": 1,
+      "1.88": 2
+    },
+    "ind-direction": {
+      "1.27": 2
+    },
+    "ind-union-gse222430": {
+      "2.30": 2,
+      "04": 7
     },
     "gse222430-expected": {
-      "0.075": 4
+      "0.064": 4
     },
     "gse222430-needed": {
-      "18,473": 3
+      "21,708": 3
     },
     "gse222430-fold": {
-      "66": 4
+      "78": 4
     },
     "gse222430-null-median": {
-      "0.0": 12
+      "0.0": 17
     },
     "gse222430-uppertail": {
-      "1.0": 7
-    },
-    "gse222430-direction": {
-      "15.2": 1,
-      "12.2": 1
+      "1.0": 8
     },
     "gse279516-expected": {
       "0.0092": 2
@@ -138,12 +192,61 @@
     "gse279516-nuclei": {
       "371": 2
     },
+    "sim-reps": {
+      "100": 3
+    },
+    "sim-calibration": {
+      "0.06": 9
+    },
+    "sim-depth-called": {
+      "0.06": 9
+    },
+    "sim-depth-ratio": {
+      "1.34": 2,
+      "1.00": 5
+    },
+    "sim-power": {
+      "0.96": 3
+    },
+    "sim-both": {
+      "0.99": 2
+    },
+    "sim-c-ratio": {
+      "1.91": 1
+    },
+    "sim-depth-match": {
+      "16.8": 1
+    },
+    "cell-umi-ratio": {
+      "1.25": 2
+    },
+    "cell-umi-range": {
+      "1.11": 2,
+      "1.28": 2
+    },
+    "cell-mito": {
+      "3.95": 2,
+      "4.34": 1
+    },
+    "cell-core-count": {
+      "5": 91,
+      "8": 87
+    },
+    "cell-minimum": {
+      "27": 16
+    },
+    "cell-tlr-single": {
+      "41": 7
+    },
+    "cell-bcl-single": {
+      "66": 2
+    },
     "purity-median": {
       "0.931": 1
     },
     "purity-below": {
-      "10": 23,
-      "27": 11,
+      "10": 26,
+      "27": 16,
       "0.8": 1
     },
     "purity-min": {
@@ -159,15 +262,15 @@
       "48": 7
     },
     "determinism-gse222430": {
-      "222430": 10,
-      "54": 8
+      "222430": 13,
+      "54": 7
     },
     "duplicate-jaccard": {
       "1.000": 2
     },
     "ci-only-count": {
-      "4": 87,
-      "0.20": 2,
+      "4": 107,
+      "0.20": 3,
       "0.30": 2
     },
     "ref-method-permutation": {
@@ -187,18 +290,19 @@
       "validation": 5
     },
     "no-biological-claim": {
-      "biological": 7,
-      "claim": 6
+      "biological": 6,
+      "claim": 9
     },
     "validation-path": {
-      "microglia": 16,
+      "microglia": 21,
       "imaging": 2,
-      "p-akt": 0
+      "p-akt": 1
     }
   },
   "__figure_refs__": {
     "Figure 1": 2,
     "Figure 2": 3,
+    "Figure 3": 2,
     "wet-lab validation": 3
   }
 }

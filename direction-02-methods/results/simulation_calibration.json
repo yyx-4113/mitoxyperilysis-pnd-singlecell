@@ -1,0 +1,3741 @@
+{
+  "stage": "09 / operating characteristics of the three diagnostics on synthetic data",
+  "generative_model": {
+    "genes": 668,
+    "housekeeping": 60,
+    "pool": 600,
+    "arm_sizes": [
+      3,
+      1,
+      3,
+      1
+    ],
+    "arm_basal_detection": [
+      [
+        0.12,
+        0.1,
+        0.06
+      ],
+      [
+        0.35
+      ],
+      [
+        0.2,
+        0.28,
+        0.15
+      ],
+      [
+        0.55
+      ]
+    ],
+    "libraries": 6,
+    "cells_per_library": 600,
+    "size_factor": "log-normal(sigma 0.9), rescaled to mean 1",
+    "detection": "Poisson(mu_g * size_c * depth_lib * fold_c) > 0",
+    "enrichment": "fold applied to arm genes in the treated libraries only",
+    "thinning_target": "0.8 x median control total UMI",
+    "null": "log-detection matching over the 6 libraries, top-20, arm-size draws"
+  },
+  "summary": [
+    {
+      "scenario": "A0_no_depth_no_module",
+      "depth_ratio_set": 1.0,
+      "module_fold": 1.0,
+      "reps": 100,
+      "null_draws_per_rep": 200,
+      "median_ratio_observed": 0.981897116644823,
+      "iqr_ratio_observed": [
+        0.9175863044708545,
+        1.0880339805825243
+      ],
+      "median_ratio_thinned": 1.0,
+      "median_depth_ratio_realised": 0.9994150965314041,
+      "null_upper_tail_median": 0.5125,
+      "null_upper_tail_q10": 0.12,
+      "null_upper_tail_q90": 0.9205000000000001,
+      "frac_called_specific_at_0.05": 0.06,
+      "median_expected_positives_per_library": 7.752016559999428,
+      "frac_ratio_above_1.3": 0.02,
+      "frac_ratio_above_1.3_after_thinning": 0.42
+    },
+    {
+      "scenario": "A_depth_only",
+      "depth_ratio_set": 1.17,
+      "module_fold": 1.0,
+      "reps": 100,
+      "null_draws_per_rep": 200,
+      "median_ratio_observed": 1.3398113207547169,
+      "iqr_ratio_observed": [
+        1.2094155844155845,
+        1.4285714285714286
+      ],
+      "median_ratio_thinned": 1.0,
+      "median_depth_ratio_realised": 1.169923805756156,
+      "null_upper_tail_median": 0.4825,
+      "null_upper_tail_q10": 0.09800000000000002,
+      "null_upper_tail_q90": 0.9020000000000002,
+      "frac_called_specific_at_0.05": 0.06,
+      "median_expected_positives_per_library": 9.528781290936143,
+      "frac_ratio_above_1.3": 0.6,
+      "frac_ratio_above_1.3_after_thinning": 0.38
+    },
+    {
+      "scenario": "B_true_enrichment",
+      "depth_ratio_set": 1.0,
+      "module_fold": 1.25,
+      "reps": 100,
+      "null_draws_per_rep": 200,
+      "median_ratio_observed": 1.4349838969404185,
+      "iqr_ratio_observed": [
+        1.3391304347826085,
+        1.5522408963585435
+      ],
+      "median_ratio_thinned": 2.1833333333333336,
+      "median_depth_ratio_realised": 0.9999247241760362,
+      "null_upper_tail_median": 0.0,
+      "null_upper_tail_q10": 0.0,
+      "null_upper_tail_q90": 0.03050000000000004,
+      "frac_called_specific_at_0.05": 0.96,
+      "median_expected_positives_per_library": 10.443842469078646,
+      "frac_ratio_above_1.3": 0.84,
+      "frac_ratio_above_1.3_after_thinning": 0.79
+    },
+    {
+      "scenario": "C_depth_and_enrichment",
+      "depth_ratio_set": 1.17,
+      "module_fold": 1.25,
+      "reps": 100,
+      "null_draws_per_rep": 200,
+      "median_ratio_observed": 1.9094356796116507,
+      "iqr_ratio_observed": [
+        1.782806513409962,
+        2.01347747134264
+      ],
+      "median_ratio_thinned": 2.0,
+      "median_depth_ratio_realised": 1.1755994356306767,
+      "null_upper_tail_median": 0.0,
+      "null_upper_tail_q10": 0.0,
+      "null_upper_tail_q90": 0.01,
+      "frac_called_specific_at_0.05": 0.99,
+      "median_expected_positives_per_library": 12.87016918680877,
+      "frac_ratio_above_1.3": 1.0,
+      "frac_ratio_above_1.3_after_thinning": 0.77
+    }
+  ],
+  "per_rep": {
+    "A0_no_depth_no_module": [
+      {
+        "rep": 0,
+        "ratio_observed": 0.867188,
+        "ratio_thinned": 0.4,
+        "null_upper_tail": 0.66,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.387308,
+        "depth_ratio_realised": 0.979468
+      },
+      {
+        "rep": 1,
+        "ratio_observed": 1.009615,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.39,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.820198,
+        "depth_ratio_realised": 1.012575
+      },
+      {
+        "rep": 2,
+        "ratio_observed": 1.087379,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.295,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.5545,
+        "depth_ratio_realised": 1.009866
+      },
+      {
+        "rep": 3,
+        "ratio_observed": 0.905512,
+        "ratio_thinned": 0.333333,
+        "null_upper_tail": 0.955,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.602519,
+        "depth_ratio_realised": 1.000361
+      },
+      {
+        "rep": 4,
+        "ratio_observed": 0.761062,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 1.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.485936,
+        "depth_ratio_realised": 1.055496
+      },
+      {
+        "rep": 5,
+        "ratio_observed": 1.066667,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.085,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.199776,
+        "depth_ratio_realised": 1.010289
+      },
+      {
+        "rep": 6,
+        "ratio_observed": 1.04902,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.28,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.478639,
+        "depth_ratio_realised": 1.013229
+      },
+      {
+        "rep": 7,
+        "ratio_observed": 1.228261,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.25,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.705256,
+        "depth_ratio_realised": 1.072859
+      },
+      {
+        "rep": 8,
+        "ratio_observed": 0.942857,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.675,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.765112,
+        "depth_ratio_realised": 0.974124
+      },
+      {
+        "rep": 9,
+        "ratio_observed": 1.0,
+        "ratio_thinned": 0.6,
+        "null_upper_tail": 0.45,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.622101,
+        "depth_ratio_realised": 1.034134
+      },
+      {
+        "rep": 10,
+        "ratio_observed": 0.8,
+        "ratio_thinned": 0.428571,
+        "null_upper_tail": 0.89,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.498061,
+        "depth_ratio_realised": 0.957989
+      },
+      {
+        "rep": 11,
+        "ratio_observed": 0.804688,
+        "ratio_thinned": 1.166667,
+        "null_upper_tail": 0.965,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.424144,
+        "depth_ratio_realised": 0.990757
+      },
+      {
+        "rep": 12,
+        "ratio_observed": 1.142857,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.575,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.904367,
+        "depth_ratio_realised": 1.089417
+      },
+      {
+        "rep": 13,
+        "ratio_observed": 1.057692,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.11,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.820563,
+        "depth_ratio_realised": 1.005332
+      },
+      {
+        "rep": 14,
+        "ratio_observed": 0.939655,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.505,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.630709,
+        "depth_ratio_realised": 0.979116
+      },
+      {
+        "rep": 15,
+        "ratio_observed": 0.971154,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.92,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.45783,
+        "depth_ratio_realised": 0.991324
+      },
+      {
+        "rep": 16,
+        "ratio_observed": 1.029703,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.755,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.699811,
+        "depth_ratio_realised": 1.033073
+      },
+      {
+        "rep": 17,
+        "ratio_observed": 1.067961,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.52,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.645014,
+        "depth_ratio_realised": 1.002195
+      },
+      {
+        "rep": 18,
+        "ratio_observed": 0.854545,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.7,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.632248,
+        "depth_ratio_realised": 0.975382
+      },
+      {
+        "rep": 19,
+        "ratio_observed": 0.972477,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.95,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.880568,
+        "depth_ratio_realised": 0.993205
+      },
+      {
+        "rep": 20,
+        "ratio_observed": 1.128713,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.25,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.368673,
+        "depth_ratio_realised": 0.962582
+      },
+      {
+        "rep": 21,
+        "ratio_observed": 0.807692,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.885,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.133963,
+        "depth_ratio_realised": 0.994618
+      },
+      {
+        "rep": 22,
+        "ratio_observed": 1.0,
+        "ratio_thinned": 1.4,
+        "null_upper_tail": 0.49,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.364571,
+        "depth_ratio_realised": 0.953252
+      },
+      {
+        "rep": 23,
+        "ratio_observed": 0.890909,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.815,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.95025,
+        "depth_ratio_realised": 0.997757
+      },
+      {
+        "rep": 24,
+        "ratio_observed": 1.06,
+        "ratio_thinned": 2.25,
+        "null_upper_tail": 0.38,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.812979,
+        "depth_ratio_realised": 0.945292
+      },
+      {
+        "rep": 25,
+        "ratio_observed": 1.22619,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.225,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.856504,
+        "depth_ratio_realised": 1.037462
+      },
+      {
+        "rep": 26,
+        "ratio_observed": 0.982143,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.295,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.451308,
+        "depth_ratio_realised": 0.994337
+      },
+      {
+        "rep": 27,
+        "ratio_observed": 0.932203,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.455,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.769338,
+        "depth_ratio_realised": 0.995262
+      },
+      {
+        "rep": 28,
+        "ratio_observed": 0.94,
+        "ratio_thinned": 0.333333,
+        "null_upper_tail": 0.435,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.762312,
+        "depth_ratio_realised": 1.018259
+      },
+      {
+        "rep": 29,
+        "ratio_observed": 1.329545,
+        "ratio_thinned": 5.0,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.081076,
+        "depth_ratio_realised": 1.077741
+      },
+      {
+        "rep": 30,
+        "ratio_observed": 1.128713,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.175,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.741722,
+        "depth_ratio_realised": 1.03059
+      },
+      {
+        "rep": 31,
+        "ratio_observed": 0.801653,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.98,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.655883,
+        "depth_ratio_realised": 0.969617
+      },
+      {
+        "rep": 32,
+        "ratio_observed": 0.940171,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.785,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.251269,
+        "depth_ratio_realised": 1.023811
+      },
+      {
+        "rep": 33,
+        "ratio_observed": 0.954955,
+        "ratio_thinned": 0.571429,
+        "null_upper_tail": 0.775,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.693217,
+        "depth_ratio_realised": 1.047804
+      },
+      {
+        "rep": 34,
+        "ratio_observed": 1.040816,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.365,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.820484,
+        "depth_ratio_realised": 0.981075
+      },
+      {
+        "rep": 35,
+        "ratio_observed": 1.028302,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.305,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.657746,
+        "depth_ratio_realised": 0.970353
+      },
+      {
+        "rep": 36,
+        "ratio_observed": 0.95098,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.62,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.392908,
+        "depth_ratio_realised": 1.014681
+      },
+      {
+        "rep": 37,
+        "ratio_observed": 1.177083,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.59,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.861475,
+        "depth_ratio_realised": 1.089995
+      },
+      {
+        "rep": 38,
+        "ratio_observed": 1.27957,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.215,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.274345,
+        "depth_ratio_realised": 0.97043
+      },
+      {
+        "rep": 39,
+        "ratio_observed": 0.973214,
+        "ratio_thinned": 0.571429,
+        "null_upper_tail": 0.28,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.131746,
+        "depth_ratio_realised": 1.00946
+      },
+      {
+        "rep": 40,
+        "ratio_observed": 1.065421,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.16,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.948724,
+        "depth_ratio_realised": 0.981213
+      },
+      {
+        "rep": 41,
+        "ratio_observed": 1.103774,
+        "ratio_thinned": 0.4,
+        "null_upper_tail": 0.335,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.266389,
+        "depth_ratio_realised": 1.015512
+      },
+      {
+        "rep": 42,
+        "ratio_observed": 0.814516,
+        "ratio_thinned": 0.3,
+        "null_upper_tail": 0.575,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.156947,
+        "depth_ratio_realised": 0.932398
+      },
+      {
+        "rep": 43,
+        "ratio_observed": 1.125,
+        "ratio_thinned": 0.166667,
+        "null_upper_tail": 0.6,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.712231,
+        "depth_ratio_realised": 1.112897
+      },
+      {
+        "rep": 44,
+        "ratio_observed": 1.064815,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.65,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.615764,
+        "depth_ratio_realised": 1.025574
+      },
+      {
+        "rep": 45,
+        "ratio_observed": 1.04717,
+        "ratio_thinned": 0.7,
+        "null_upper_tail": 0.58,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.05971,
+        "depth_ratio_realised": 0.990399
+      },
+      {
+        "rep": 46,
+        "ratio_observed": 0.982301,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.61,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.852057,
+        "depth_ratio_realised": 1.001405
+      },
+      {
+        "rep": 47,
+        "ratio_observed": 1.22449,
+        "ratio_thinned": 8.0,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.602957,
+        "depth_ratio_realised": 1.001086
+      },
+      {
+        "rep": 48,
+        "ratio_observed": 1.09,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.125,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.824269,
+        "depth_ratio_realised": 1.023804
+      },
+      {
+        "rep": 49,
+        "ratio_observed": 0.820513,
+        "ratio_thinned": 0.714286,
+        "null_upper_tail": 0.735,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.627264,
+        "depth_ratio_realised": 0.982596
+      },
+      {
+        "rep": 50,
+        "ratio_observed": 1.086538,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.44,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.768842,
+        "depth_ratio_realised": 1.031807
+      },
+      {
+        "rep": 51,
+        "ratio_observed": 1.06,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.135,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.631048,
+        "depth_ratio_realised": 0.979283
+      },
+      {
+        "rep": 52,
+        "ratio_observed": 0.806723,
+        "ratio_thinned": 0.4,
+        "null_upper_tail": 0.935,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.976159,
+        "depth_ratio_realised": 0.990893
+      },
+      {
+        "rep": 53,
+        "ratio_observed": 0.912281,
+        "ratio_thinned": 0.571429,
+        "null_upper_tail": 0.79,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.675785,
+        "depth_ratio_realised": 0.986746
+      },
+      {
+        "rep": 54,
+        "ratio_observed": 1.39759,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.02,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.641401,
+        "depth_ratio_realised": 0.998469
+      },
+      {
+        "rep": 55,
+        "ratio_observed": 1.2,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.18,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.105958,
+        "depth_ratio_realised": 1.036251
+      },
+      {
+        "rep": 56,
+        "ratio_observed": 1.045045,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.43,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.223427,
+        "depth_ratio_realised": 1.040165
+      },
+      {
+        "rep": 57,
+        "ratio_observed": 1.085714,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.36,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.397108,
+        "depth_ratio_realised": 0.991105
+      },
+      {
+        "rep": 58,
+        "ratio_observed": 1.058824,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.44,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.023447,
+        "depth_ratio_realised": 1.046068
+      },
+      {
+        "rep": 59,
+        "ratio_observed": 0.939655,
+        "ratio_thinned": 0.888889,
+        "null_upper_tail": 0.495,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.625988,
+        "depth_ratio_realised": 1.016282
+      },
+      {
+        "rep": 60,
+        "ratio_observed": 1.153846,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.12,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.306392,
+        "depth_ratio_realised": 0.970958
+      },
+      {
+        "rep": 61,
+        "ratio_observed": 0.969697,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.805,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.185081,
+        "depth_ratio_realised": 1.035603
+      },
+      {
+        "rep": 62,
+        "ratio_observed": 0.981132,
+        "ratio_thinned": 0.166667,
+        "null_upper_tail": 0.45,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.175726,
+        "depth_ratio_realised": 0.992902
+      },
+      {
+        "rep": 63,
+        "ratio_observed": 0.971963,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.58,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.327452,
+        "depth_ratio_realised": 1.009774
+      },
+      {
+        "rep": 64,
+        "ratio_observed": 1.211538,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.12,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.244508,
+        "depth_ratio_realised": 1.0184
+      },
+      {
+        "rep": 65,
+        "ratio_observed": 0.980769,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.77,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.649142,
+        "depth_ratio_realised": 0.966468
+      },
+      {
+        "rep": 66,
+        "ratio_observed": 0.879032,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.84,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.56138,
+        "depth_ratio_realised": 0.936022
+      },
+      {
+        "rep": 67,
+        "ratio_observed": 0.919355,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.81,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.726108,
+        "depth_ratio_realised": 0.986438
+      },
+      {
+        "rep": 68,
+        "ratio_observed": 0.737705,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 1.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.555815,
+        "depth_ratio_realised": 1.001787
+      },
+      {
+        "rep": 69,
+        "ratio_observed": 1.098039,
+        "ratio_thinned": 1.8,
+        "null_upper_tail": 0.475,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.580299,
+        "depth_ratio_realised": 1.005042
+      },
+      {
+        "rep": 70,
+        "ratio_observed": 0.82243,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.815,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.271306,
+        "depth_ratio_realised": 0.965587
+      },
+      {
+        "rep": 71,
+        "ratio_observed": 1.1,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.345,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.633958,
+        "depth_ratio_realised": 1.092253
+      },
+      {
+        "rep": 72,
+        "ratio_observed": 0.789916,
+        "ratio_thinned": 0.375,
+        "null_upper_tail": 0.525,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.941491,
+        "depth_ratio_realised": 0.930008
+      },
+      {
+        "rep": 73,
+        "ratio_observed": 0.963964,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.695,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.715503,
+        "depth_ratio_realised": 0.96988
+      },
+      {
+        "rep": 74,
+        "ratio_observed": 1.148515,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.045,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.203826,
+        "depth_ratio_realised": 1.014992
+      },
+      {
+        "rep": 75,
+        "ratio_observed": 0.990476,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.4,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.843283,
+        "depth_ratio_realised": 0.987627
+      },
+      {
+        "rep": 76,
+        "ratio_observed": 0.855856,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.85,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.791191,
+        "depth_ratio_realised": 1.068609
+      },
+      {
+        "rep": 77,
+        "ratio_observed": 0.957627,
+        "ratio_thinned": 0.571429,
+        "null_upper_tail": 0.645,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.727201,
+        "depth_ratio_realised": 0.994526
+      },
+      {
+        "rep": 78,
+        "ratio_observed": 0.958763,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.65,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.473727,
+        "depth_ratio_realised": 0.957485
+      },
+      {
+        "rep": 79,
+        "ratio_observed": 0.956522,
+        "ratio_thinned": 2.333333,
+        "null_upper_tail": 0.865,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.676453,
+        "depth_ratio_realised": 1.104317
+      },
+      {
+        "rep": 80,
+        "ratio_observed": 1.206897,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.245,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.768363,
+        "depth_ratio_realised": 1.035996
+      },
+      {
+        "rep": 81,
+        "ratio_observed": 1.017241,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.235,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.2463,
+        "depth_ratio_realised": 1.016096
+      },
+      {
+        "rep": 82,
+        "ratio_observed": 0.747899,
+        "ratio_thinned": 0.444444,
+        "null_upper_tail": 0.655,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.458045,
+        "depth_ratio_realised": 0.924801
+      },
+      {
+        "rep": 83,
+        "ratio_observed": 0.8,
+        "ratio_thinned": 0.428571,
+        "null_upper_tail": 0.93,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.49987,
+        "depth_ratio_realised": 0.932292
+      },
+      {
+        "rep": 84,
+        "ratio_observed": 1.102041,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.365,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.788313,
+        "depth_ratio_realised": 1.01899
+      },
+      {
+        "rep": 85,
+        "ratio_observed": 0.9375,
+        "ratio_thinned": 2.333333,
+        "null_upper_tail": 0.595,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.01411,
+        "depth_ratio_realised": 1.001227
+      },
+      {
+        "rep": 86,
+        "ratio_observed": 0.866667,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.64,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.638062,
+        "depth_ratio_realised": 0.974511
+      },
+      {
+        "rep": 87,
+        "ratio_observed": 0.801587,
+        "ratio_thinned": 0.4,
+        "null_upper_tail": 0.925,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.462863,
+        "depth_ratio_realised": 0.963084
+      },
+      {
+        "rep": 88,
+        "ratio_observed": 0.756522,
+        "ratio_thinned": 0.6,
+        "null_upper_tail": 0.955,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.42658,
+        "depth_ratio_realised": 0.972252
+      },
+      {
+        "rep": 89,
+        "ratio_observed": 1.287234,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.717975,
+        "depth_ratio_realised": 0.988795
+      },
+      {
+        "rep": 90,
+        "ratio_observed": 1.018519,
+        "ratio_thinned": 7.0,
+        "null_upper_tail": 0.23,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.281418,
+        "depth_ratio_realised": 0.993855
+      },
+      {
+        "rep": 91,
+        "ratio_observed": 1.216495,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.065,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.972414,
+        "depth_ratio_realised": 1.000466
+      },
+      {
+        "rep": 92,
+        "ratio_observed": 0.911765,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.84,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.443619,
+        "depth_ratio_realised": 1.028906
+      },
+      {
+        "rep": 93,
+        "ratio_observed": 0.973214,
+        "ratio_thinned": 0.142857,
+        "null_upper_tail": 0.59,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.248068,
+        "depth_ratio_realised": 1.032734
+      },
+      {
+        "rep": 94,
+        "ratio_observed": 0.971698,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.535,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.208834,
+        "depth_ratio_realised": 0.975346
+      },
+      {
+        "rep": 95,
+        "ratio_observed": 0.981651,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.505,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.225467,
+        "depth_ratio_realised": 1.040899
+      },
+      {
+        "rep": 96,
+        "ratio_observed": 1.272727,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.707602,
+        "depth_ratio_realised": 0.970571
+      },
+      {
+        "rep": 97,
+        "ratio_observed": 0.907407,
+        "ratio_thinned": 1.166667,
+        "null_upper_tail": 0.7,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.520924,
+        "depth_ratio_realised": 0.978293
+      },
+      {
+        "rep": 98,
+        "ratio_observed": 1.103093,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.335,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.480471,
+        "depth_ratio_realised": 1.050965
+      },
+      {
+        "rep": 99,
+        "ratio_observed": 0.944444,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.4,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 7.587435,
+        "depth_ratio_realised": 0.974747
+      }
+    ],
+    "A_depth_only": [
+      {
+        "rep": 0,
+        "ratio_observed": 1.510638,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.77,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.111668,
+        "depth_ratio_realised": 1.227475
+      },
+      {
+        "rep": 1,
+        "ratio_observed": 1.340909,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.385,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.295159,
+        "depth_ratio_realised": 1.136158
+      },
+      {
+        "rep": 2,
+        "ratio_observed": 1.34,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.735,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.311774,
+        "depth_ratio_realised": 1.175288
+      },
+      {
+        "rep": 3,
+        "ratio_observed": 1.382353,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.145,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.343211,
+        "depth_ratio_realised": 1.165836
+      },
+      {
+        "rep": 4,
+        "ratio_observed": 1.445455,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.075,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.368031,
+        "depth_ratio_realised": 1.184966
+      },
+      {
+        "rep": 5,
+        "ratio_observed": 1.272727,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.88,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.691345,
+        "depth_ratio_realised": 1.168096
+      },
+      {
+        "rep": 6,
+        "ratio_observed": 1.184211,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.71,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.059487,
+        "depth_ratio_realised": 1.18977
+      },
+      {
+        "rep": 7,
+        "ratio_observed": 1.45098,
+        "ratio_thinned": 0.714286,
+        "null_upper_tail": 0.585,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.526762,
+        "depth_ratio_realised": 1.192615
+      },
+      {
+        "rep": 8,
+        "ratio_observed": 1.173913,
+        "ratio_thinned": 5.0,
+        "null_upper_tail": 0.525,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.030869,
+        "depth_ratio_realised": 1.143813
+      },
+      {
+        "rep": 9,
+        "ratio_observed": 1.008547,
+        "ratio_thinned": 0.333333,
+        "null_upper_tail": 0.99,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.181176,
+        "depth_ratio_realised": 1.140382
+      },
+      {
+        "rep": 10,
+        "ratio_observed": 1.282828,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.565,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.142547,
+        "depth_ratio_realised": 1.197551
+      },
+      {
+        "rep": 11,
+        "ratio_observed": 1.230769,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.35,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.619969,
+        "depth_ratio_realised": 1.198516
+      },
+      {
+        "rep": 12,
+        "ratio_observed": 1.305556,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.825,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.563832,
+        "depth_ratio_realised": 1.201646
+      },
+      {
+        "rep": 13,
+        "ratio_observed": 1.428571,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.275,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.676963,
+        "depth_ratio_realised": 1.164216
+      },
+      {
+        "rep": 14,
+        "ratio_observed": 1.428571,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.1,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.34769,
+        "depth_ratio_realised": 1.174036
+      },
+      {
+        "rep": 15,
+        "ratio_observed": 1.288288,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.435,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.828163,
+        "depth_ratio_realised": 1.063344
+      },
+      {
+        "rep": 16,
+        "ratio_observed": 1.219048,
+        "ratio_thinned": 0.6,
+        "null_upper_tail": 0.535,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.856281,
+        "depth_ratio_realised": 1.149216
+      },
+      {
+        "rep": 17,
+        "ratio_observed": 1.416667,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.3,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.426973,
+        "depth_ratio_realised": 1.157945
+      },
+      {
+        "rep": 18,
+        "ratio_observed": 1.140351,
+        "ratio_thinned": 0.625,
+        "null_upper_tail": 0.705,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.857277,
+        "depth_ratio_realised": 1.118188
+      },
+      {
+        "rep": 19,
+        "ratio_observed": 1.357143,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.31,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.320011,
+        "depth_ratio_realised": 1.162707
+      },
+      {
+        "rep": 20,
+        "ratio_observed": 1.53125,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.145,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.998316,
+        "depth_ratio_realised": 1.186494
+      },
+      {
+        "rep": 21,
+        "ratio_observed": 1.35,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.49,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.288445,
+        "depth_ratio_realised": 1.200633
+      },
+      {
+        "rep": 22,
+        "ratio_observed": 1.483146,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.38,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.566863,
+        "depth_ratio_realised": 1.252063
+      },
+      {
+        "rep": 23,
+        "ratio_observed": 1.428571,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.37,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.333385,
+        "depth_ratio_realised": 1.229232
+      },
+      {
+        "rep": 24,
+        "ratio_observed": 1.153846,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.66,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.690261,
+        "depth_ratio_realised": 1.15368
+      },
+      {
+        "rep": 25,
+        "ratio_observed": 1.115702,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.9,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.360507,
+        "depth_ratio_realised": 1.172241
+      },
+      {
+        "rep": 26,
+        "ratio_observed": 1.476636,
+        "ratio_thinned": 0.6,
+        "null_upper_tail": 0.07,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.405147,
+        "depth_ratio_realised": 1.20804
+      },
+      {
+        "rep": 27,
+        "ratio_observed": 1.049587,
+        "ratio_thinned": 0.0,
+        "null_upper_tail": 0.925,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.17441,
+        "depth_ratio_realised": 1.243076
+      },
+      {
+        "rep": 28,
+        "ratio_observed": 1.247706,
+        "ratio_thinned": 0.166667,
+        "null_upper_tail": 0.55,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.427169,
+        "depth_ratio_realised": 1.127301
+      },
+      {
+        "rep": 29,
+        "ratio_observed": 1.347826,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.215,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.961627,
+        "depth_ratio_realised": 1.158634
+      },
+      {
+        "rep": 30,
+        "ratio_observed": 1.417476,
+        "ratio_thinned": 0.25,
+        "null_upper_tail": 0.35,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.524993,
+        "depth_ratio_realised": 1.24557
+      },
+      {
+        "rep": 31,
+        "ratio_observed": 1.35,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.415,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.216399,
+        "depth_ratio_realised": 1.137422
+      },
+      {
+        "rep": 32,
+        "ratio_observed": 1.407407,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.275,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.849865,
+        "depth_ratio_realised": 1.154736
+      },
+      {
+        "rep": 33,
+        "ratio_observed": 1.485149,
+        "ratio_thinned": 1.142857,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.156344,
+        "depth_ratio_realised": 1.100909
+      },
+      {
+        "rep": 34,
+        "ratio_observed": 1.12,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.985,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.044555,
+        "depth_ratio_realised": 1.191509
+      },
+      {
+        "rep": 35,
+        "ratio_observed": 1.107438,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.82,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.995154,
+        "depth_ratio_realised": 1.199844
+      },
+      {
+        "rep": 36,
+        "ratio_observed": 1.212963,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.815,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.306344,
+        "depth_ratio_realised": 1.176244
+      },
+      {
+        "rep": 37,
+        "ratio_observed": 1.474747,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.28,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.926577,
+        "depth_ratio_realised": 1.179895
+      },
+      {
+        "rep": 38,
+        "ratio_observed": 1.372727,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.425,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.992404,
+        "depth_ratio_realised": 1.222595
+      },
+      {
+        "rep": 39,
+        "ratio_observed": 1.527473,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.205,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.34999,
+        "depth_ratio_realised": 1.218824
+      },
+      {
+        "rep": 40,
+        "ratio_observed": 1.336634,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.27,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.196874,
+        "depth_ratio_realised": 1.150087
+      },
+      {
+        "rep": 41,
+        "ratio_observed": 1.163636,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.855,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.872262,
+        "depth_ratio_realised": 1.162987
+      },
+      {
+        "rep": 42,
+        "ratio_observed": 1.082569,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.985,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.326459,
+        "depth_ratio_realised": 1.112172
+      },
+      {
+        "rep": 43,
+        "ratio_observed": 1.372549,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.63,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.207865,
+        "depth_ratio_realised": 1.199962
+      },
+      {
+        "rep": 44,
+        "ratio_observed": 1.361111,
+        "ratio_thinned": 1.166667,
+        "null_upper_tail": 0.24,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.597475,
+        "depth_ratio_realised": 1.263396
+      },
+      {
+        "rep": 45,
+        "ratio_observed": 1.196429,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.575,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.457178,
+        "depth_ratio_realised": 1.208636
+      },
+      {
+        "rep": 46,
+        "ratio_observed": 1.315789,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.165,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.599798,
+        "depth_ratio_realised": 1.073769
+      },
+      {
+        "rep": 47,
+        "ratio_observed": 1.357895,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.575,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.995799,
+        "depth_ratio_realised": 1.182575
+      },
+      {
+        "rep": 48,
+        "ratio_observed": 1.388889,
+        "ratio_thinned": 2.333333,
+        "null_upper_tail": 0.14,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.209372,
+        "depth_ratio_realised": 1.113156
+      },
+      {
+        "rep": 49,
+        "ratio_observed": 1.030075,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.99,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.79845,
+        "depth_ratio_realised": 1.159493
+      },
+      {
+        "rep": 50,
+        "ratio_observed": 1.071429,
+        "ratio_thinned": 0.142857,
+        "null_upper_tail": 0.95,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.731109,
+        "depth_ratio_realised": 1.19304
+      },
+      {
+        "rep": 51,
+        "ratio_observed": 1.424528,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.195,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.256379,
+        "depth_ratio_realised": 1.128229
+      },
+      {
+        "rep": 52,
+        "ratio_observed": 1.082707,
+        "ratio_thinned": 0.625,
+        "null_upper_tail": 0.925,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.346776,
+        "depth_ratio_realised": 1.098888
+      },
+      {
+        "rep": 53,
+        "ratio_observed": 1.233645,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.4,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.870952,
+        "depth_ratio_realised": 1.088824
+      },
+      {
+        "rep": 54,
+        "ratio_observed": 1.378641,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.65,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.190697,
+        "depth_ratio_realised": 1.127824
+      },
+      {
+        "rep": 55,
+        "ratio_observed": 1.345794,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.77,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.135331,
+        "depth_ratio_realised": 1.182236
+      },
+      {
+        "rep": 56,
+        "ratio_observed": 1.18018,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.68,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.420411,
+        "depth_ratio_realised": 1.153068
+      },
+      {
+        "rep": 57,
+        "ratio_observed": 1.307692,
+        "ratio_thinned": 0.25,
+        "null_upper_tail": 0.92,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.057373,
+        "depth_ratio_realised": 1.244302
+      },
+      {
+        "rep": 58,
+        "ratio_observed": 1.447619,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.13,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.334291,
+        "depth_ratio_realised": 1.11036
+      },
+      {
+        "rep": 59,
+        "ratio_observed": 1.638298,
+        "ratio_thinned": 4.0,
+        "null_upper_tail": 0.035,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.180996,
+        "depth_ratio_realised": 1.204331
+      },
+      {
+        "rep": 60,
+        "ratio_observed": 1.209524,
+        "ratio_thinned": 5.0,
+        "null_upper_tail": 0.515,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.562172,
+        "depth_ratio_realised": 1.130852
+      },
+      {
+        "rep": 61,
+        "ratio_observed": 1.342857,
+        "ratio_thinned": 0.833333,
+        "null_upper_tail": 0.51,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.442168,
+        "depth_ratio_realised": 1.189829
+      },
+      {
+        "rep": 62,
+        "ratio_observed": 1.554348,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.025,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.228688,
+        "depth_ratio_realised": 1.162781
+      },
+      {
+        "rep": 63,
+        "ratio_observed": 1.537634,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.055,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.909785,
+        "depth_ratio_realised": 1.186814
+      },
+      {
+        "rep": 64,
+        "ratio_observed": 1.215517,
+        "ratio_thinned": 0.5,
+        "null_upper_tail": 0.37,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.473305,
+        "depth_ratio_realised": 1.151376
+      },
+      {
+        "rep": 65,
+        "ratio_observed": 1.177966,
+        "ratio_thinned": 0.333333,
+        "null_upper_tail": 0.89,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.17519,
+        "depth_ratio_realised": 1.153338
+      },
+      {
+        "rep": 66,
+        "ratio_observed": 1.469388,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.135,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.530801,
+        "depth_ratio_realised": 1.164836
+      },
+      {
+        "rep": 67,
+        "ratio_observed": 1.586957,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.03,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.070287,
+        "depth_ratio_realised": 1.127658
+      },
+      {
+        "rep": 68,
+        "ratio_observed": 1.489583,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.32,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.58357,
+        "depth_ratio_realised": 1.171752
+      },
+      {
+        "rep": 69,
+        "ratio_observed": 1.155963,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.615,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.478756,
+        "depth_ratio_realised": 1.142232
+      },
+      {
+        "rep": 70,
+        "ratio_observed": 1.40625,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.665,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.858743,
+        "depth_ratio_realised": 1.201567
+      },
+      {
+        "rep": 71,
+        "ratio_observed": 1.428571,
+        "ratio_thinned": 0.0,
+        "null_upper_tail": 0.325,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.594299,
+        "depth_ratio_realised": 1.077372
+      },
+      {
+        "rep": 72,
+        "ratio_observed": 1.190909,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.505,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.254907,
+        "depth_ratio_realised": 1.159632
+      },
+      {
+        "rep": 73,
+        "ratio_observed": 1.398058,
+        "ratio_thinned": 1.4,
+        "null_upper_tail": 0.185,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.205848,
+        "depth_ratio_realised": 1.120985
+      },
+      {
+        "rep": 74,
+        "ratio_observed": 1.216981,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.285,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.060961,
+        "depth_ratio_realised": 1.132322
+      },
+      {
+        "rep": 75,
+        "ratio_observed": 1.280374,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.2,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.555942,
+        "depth_ratio_realised": 1.178431
+      },
+      {
+        "rep": 76,
+        "ratio_observed": 1.050847,
+        "ratio_thinned": 0.833333,
+        "null_upper_tail": 0.89,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.720148,
+        "depth_ratio_realised": 1.122558
+      },
+      {
+        "rep": 77,
+        "ratio_observed": 1.208696,
+        "ratio_thinned": 2.333333,
+        "null_upper_tail": 0.75,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.717715,
+        "depth_ratio_realised": 1.140065
+      },
+      {
+        "rep": 78,
+        "ratio_observed": 1.327103,
+        "ratio_thinned": 0.714286,
+        "null_upper_tail": 0.645,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.705721,
+        "depth_ratio_realised": 1.193157
+      },
+      {
+        "rep": 79,
+        "ratio_observed": 1.643678,
+        "ratio_thinned": 0.444444,
+        "null_upper_tail": 0.145,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.173315,
+        "depth_ratio_realised": 1.200618
+      },
+      {
+        "rep": 80,
+        "ratio_observed": 1.124031,
+        "ratio_thinned": 1.125,
+        "null_upper_tail": 0.79,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.358212,
+        "depth_ratio_realised": 1.185676
+      },
+      {
+        "rep": 81,
+        "ratio_observed": 1.138889,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.63,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.41569,
+        "depth_ratio_realised": 1.131455
+      },
+      {
+        "rep": 82,
+        "ratio_observed": 1.317757,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.785,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.004932,
+        "depth_ratio_realised": 1.288208
+      },
+      {
+        "rep": 83,
+        "ratio_observed": 1.308411,
+        "ratio_thinned": 0.75,
+        "null_upper_tail": 0.89,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.215776,
+        "depth_ratio_realised": 1.181212
+      },
+      {
+        "rep": 84,
+        "ratio_observed": 1.425743,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.425,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.065875,
+        "depth_ratio_realised": 1.173166
+      },
+      {
+        "rep": 85,
+        "ratio_observed": 1.339623,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.475,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.775324,
+        "depth_ratio_realised": 1.189659
+      },
+      {
+        "rep": 86,
+        "ratio_observed": 1.597938,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.190116,
+        "depth_ratio_realised": 1.081057
+      },
+      {
+        "rep": 87,
+        "ratio_observed": 1.316327,
+        "ratio_thinned": 0.777778,
+        "null_upper_tail": 0.345,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.499858,
+        "depth_ratio_realised": 1.113458
+      },
+      {
+        "rep": 88,
+        "ratio_observed": 1.509804,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.22,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.615011,
+        "depth_ratio_realised": 1.193884
+      },
+      {
+        "rep": 89,
+        "ratio_observed": 1.252336,
+        "ratio_thinned": 0.285714,
+        "null_upper_tail": 0.725,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.584809,
+        "depth_ratio_realised": 1.191599
+      },
+      {
+        "rep": 90,
+        "ratio_observed": 1.427083,
+        "ratio_thinned": 5.0,
+        "null_upper_tail": 0.11,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.571836,
+        "depth_ratio_realised": 1.175802
+      },
+      {
+        "rep": 91,
+        "ratio_observed": 1.209091,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.795,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.055242,
+        "depth_ratio_realised": 1.161241
+      },
+      {
+        "rep": 92,
+        "ratio_observed": 1.313131,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.44,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.023925,
+        "depth_ratio_realised": 1.201731
+      },
+      {
+        "rep": 93,
+        "ratio_observed": 1.466667,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.32,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 8.325124,
+        "depth_ratio_realised": 1.165041
+      },
+      {
+        "rep": 94,
+        "ratio_observed": 1.254902,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.9,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.720501,
+        "depth_ratio_realised": 1.140886
+      },
+      {
+        "rep": 95,
+        "ratio_observed": 1.425926,
+        "ratio_thinned": 0.333333,
+        "null_upper_tail": 0.495,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.674681,
+        "depth_ratio_realised": 1.17883
+      },
+      {
+        "rep": 96,
+        "ratio_observed": 1.460784,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.08,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.242846,
+        "depth_ratio_realised": 1.179808
+      },
+      {
+        "rep": 97,
+        "ratio_observed": 1.547368,
+        "ratio_thinned": 0.8,
+        "null_upper_tail": 0.035,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.059085,
+        "depth_ratio_realised": 1.164983
+      },
+      {
+        "rep": 98,
+        "ratio_observed": 1.181818,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.93,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.469859,
+        "depth_ratio_realised": 1.13981
+      },
+      {
+        "rep": 99,
+        "ratio_observed": 1.252427,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.925,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.167916,
+        "depth_ratio_realised": 1.190224
+      }
+    ],
+    "B_true_enrichment": [
+      {
+        "rep": 0,
+        "ratio_observed": 1.54902,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.087658,
+        "depth_ratio_realised": 0.988275
+      },
+      {
+        "rep": 1,
+        "ratio_observed": 1.357143,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.695756,
+        "depth_ratio_realised": 0.989662
+      },
+      {
+        "rep": 2,
+        "ratio_observed": 1.463636,
+        "ratio_thinned": 8.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.942402,
+        "depth_ratio_realised": 1.018794
+      },
+      {
+        "rep": 3,
+        "ratio_observed": 1.4,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.580391,
+        "depth_ratio_realised": 1.055684
+      },
+      {
+        "rep": 4,
+        "ratio_observed": 1.680851,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.768759,
+        "depth_ratio_realised": 0.979306
+      },
+      {
+        "rep": 5,
+        "ratio_observed": 1.262136,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.03,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.835593,
+        "depth_ratio_realised": 0.999004
+      },
+      {
+        "rep": 6,
+        "ratio_observed": 1.561905,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.365883,
+        "depth_ratio_realised": 1.009344
+      },
+      {
+        "rep": 7,
+        "ratio_observed": 1.541667,
+        "ratio_thinned": 7.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.95642,
+        "depth_ratio_realised": 1.056737
+      },
+      {
+        "rep": 8,
+        "ratio_observed": 1.191667,
+        "ratio_thinned": 1.285714,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.397739,
+        "depth_ratio_realised": 0.944281
+      },
+      {
+        "rep": 9,
+        "ratio_observed": 1.327731,
+        "ratio_thinned": 1.444444,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.2981,
+        "depth_ratio_realised": 0.958249
+      },
+      {
+        "rep": 10,
+        "ratio_observed": 1.285714,
+        "ratio_thinned": 2.166667,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.798658,
+        "depth_ratio_realised": 0.952926
+      },
+      {
+        "rep": 11,
+        "ratio_observed": 1.415929,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.045,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.365767,
+        "depth_ratio_realised": 1.058313
+      },
+      {
+        "rep": 12,
+        "ratio_observed": 1.763441,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.679255,
+        "depth_ratio_realised": 0.977657
+      },
+      {
+        "rep": 13,
+        "ratio_observed": 1.39823,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.70132,
+        "depth_ratio_realised": 0.983915
+      },
+      {
+        "rep": 14,
+        "ratio_observed": 1.512821,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.805975,
+        "depth_ratio_realised": 1.00977
+      },
+      {
+        "rep": 15,
+        "ratio_observed": 1.352381,
+        "ratio_thinned": 0.875,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.197458,
+        "depth_ratio_realised": 1.007184
+      },
+      {
+        "rep": 16,
+        "ratio_observed": 1.452174,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.3125,
+        "depth_ratio_realised": 0.987098
+      },
+      {
+        "rep": 17,
+        "ratio_observed": 1.504673,
+        "ratio_thinned": 2.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.814019,
+        "depth_ratio_realised": 1.006105
+      },
+      {
+        "rep": 18,
+        "ratio_observed": 1.431373,
+        "ratio_thinned": 3.333333,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.813206,
+        "depth_ratio_realised": 0.998541
+      },
+      {
+        "rep": 19,
+        "ratio_observed": 1.453704,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.677185,
+        "depth_ratio_realised": 1.057427
+      },
+      {
+        "rep": 20,
+        "ratio_observed": 1.213675,
+        "ratio_thinned": 0.857143,
+        "null_upper_tail": 0.04,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.033769,
+        "depth_ratio_realised": 0.967827
+      },
+      {
+        "rep": 21,
+        "ratio_observed": 1.292683,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.629763,
+        "depth_ratio_realised": 0.978893
+      },
+      {
+        "rep": 22,
+        "ratio_observed": 1.578431,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.26731,
+        "depth_ratio_realised": 0.984633
+      },
+      {
+        "rep": 23,
+        "ratio_observed": 1.518868,
+        "ratio_thinned": NaN,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.636175,
+        "depth_ratio_realised": 1.015814
+      },
+      {
+        "rep": 24,
+        "ratio_observed": 1.35514,
+        "ratio_thinned": 0.857143,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.451222,
+        "depth_ratio_realised": 0.978023
+      },
+      {
+        "rep": 25,
+        "ratio_observed": 1.330275,
+        "ratio_thinned": 2.4,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.293435,
+        "depth_ratio_realised": 0.957399
+      },
+      {
+        "rep": 26,
+        "ratio_observed": 1.666667,
+        "ratio_thinned": 4.333333,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.388401,
+        "depth_ratio_realised": 0.979871
+      },
+      {
+        "rep": 27,
+        "ratio_observed": 1.29661,
+        "ratio_thinned": 0.888889,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.602478,
+        "depth_ratio_realised": 0.93971
+      },
+      {
+        "rep": 28,
+        "ratio_observed": 1.673267,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.409532,
+        "depth_ratio_realised": 1.052663
+      },
+      {
+        "rep": 29,
+        "ratio_observed": 1.635417,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.849544,
+        "depth_ratio_realised": 0.977305
+      },
+      {
+        "rep": 30,
+        "ratio_observed": 1.372727,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.195366,
+        "depth_ratio_realised": 0.964159
+      },
+      {
+        "rep": 31,
+        "ratio_observed": 1.495238,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.895737,
+        "depth_ratio_realised": 1.059317
+      },
+      {
+        "rep": 32,
+        "ratio_observed": 1.308333,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.02,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.155776,
+        "depth_ratio_realised": 0.963445
+      },
+      {
+        "rep": 33,
+        "ratio_observed": 1.666667,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.757448,
+        "depth_ratio_realised": 1.010142
+      },
+      {
+        "rep": 34,
+        "ratio_observed": 1.45283,
+        "ratio_thinned": 2.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.86841,
+        "depth_ratio_realised": 0.988486
+      },
+      {
+        "rep": 35,
+        "ratio_observed": 1.584158,
+        "ratio_thinned": 1.571429,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.917962,
+        "depth_ratio_realised": 0.991821
+      },
+      {
+        "rep": 36,
+        "ratio_observed": 1.392523,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.215748,
+        "depth_ratio_realised": 1.041474
+      },
+      {
+        "rep": 37,
+        "ratio_observed": 1.534653,
+        "ratio_thinned": 2.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.389284,
+        "depth_ratio_realised": 1.017563
+      },
+      {
+        "rep": 38,
+        "ratio_observed": 1.6,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.35454,
+        "depth_ratio_realised": 0.982593
+      },
+      {
+        "rep": 39,
+        "ratio_observed": 1.694737,
+        "ratio_thinned": 15.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.135237,
+        "depth_ratio_realised": 0.976324
+      },
+      {
+        "rep": 40,
+        "ratio_observed": 1.358491,
+        "ratio_thinned": 1.8,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.265365,
+        "depth_ratio_realised": 1.067797
+      },
+      {
+        "rep": 41,
+        "ratio_observed": 1.306306,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.773578,
+        "depth_ratio_realised": 0.939552
+      },
+      {
+        "rep": 42,
+        "ratio_observed": 1.545455,
+        "ratio_thinned": 3.25,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.42581,
+        "depth_ratio_realised": 0.978095
+      },
+      {
+        "rep": 43,
+        "ratio_observed": 1.575472,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.606734,
+        "depth_ratio_realised": 0.982358
+      },
+      {
+        "rep": 44,
+        "ratio_observed": 1.318182,
+        "ratio_thinned": 2.333333,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.461875,
+        "depth_ratio_realised": 0.965466
+      },
+      {
+        "rep": 45,
+        "ratio_observed": 1.510638,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.019777,
+        "depth_ratio_realised": 1.012696
+      },
+      {
+        "rep": 46,
+        "ratio_observed": 1.384615,
+        "ratio_thinned": 8.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.555423,
+        "depth_ratio_realised": 0.994102
+      },
+      {
+        "rep": 47,
+        "ratio_observed": 1.54386,
+        "ratio_thinned": 1.4,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.249241,
+        "depth_ratio_realised": 1.039044
+      },
+      {
+        "rep": 48,
+        "ratio_observed": 1.486486,
+        "ratio_thinned": 2.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.702113,
+        "depth_ratio_realised": 1.025829
+      },
+      {
+        "rep": 49,
+        "ratio_observed": 1.434783,
+        "ratio_thinned": 0.9,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.880855,
+        "depth_ratio_realised": 1.013551
+      },
+      {
+        "rep": 50,
+        "ratio_observed": 1.373832,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.671743,
+        "depth_ratio_realised": 1.03586
+      },
+      {
+        "rep": 51,
+        "ratio_observed": 1.528846,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.97627,
+        "depth_ratio_realised": 1.02724
+      },
+      {
+        "rep": 52,
+        "ratio_observed": 1.429825,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.98504,
+        "depth_ratio_realised": 1.01115
+      },
+      {
+        "rep": 53,
+        "ratio_observed": 1.47,
+        "ratio_thinned": 8.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.936395,
+        "depth_ratio_realised": 1.059456
+      },
+      {
+        "rep": 54,
+        "ratio_observed": 1.636364,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.038976,
+        "depth_ratio_realised": 1.03376
+      },
+      {
+        "rep": 55,
+        "ratio_observed": 1.245283,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.23,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.892161,
+        "depth_ratio_realised": 1.062285
+      },
+      {
+        "rep": 56,
+        "ratio_observed": 1.915663,
+        "ratio_thinned": NaN,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.218935,
+        "depth_ratio_realised": 1.015802
+      },
+      {
+        "rep": 57,
+        "ratio_observed": 1.297521,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.035,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.373215,
+        "depth_ratio_realised": 1.017674
+      },
+      {
+        "rep": 58,
+        "ratio_observed": 1.411765,
+        "ratio_thinned": 1.166667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.577622,
+        "depth_ratio_realised": 0.96819
+      },
+      {
+        "rep": 59,
+        "ratio_observed": 1.267241,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.381347,
+        "depth_ratio_realised": 0.968501
+      },
+      {
+        "rep": 60,
+        "ratio_observed": 1.105691,
+        "ratio_thinned": 4.0,
+        "null_upper_tail": 0.05,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.745648,
+        "depth_ratio_realised": 0.970278
+      },
+      {
+        "rep": 61,
+        "ratio_observed": 1.362832,
+        "ratio_thinned": 0.7,
+        "null_upper_tail": 0.1,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.7099,
+        "depth_ratio_realised": 1.012176
+      },
+      {
+        "rep": 62,
+        "ratio_observed": 1.371429,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.708555,
+        "depth_ratio_realised": 1.003226
+      },
+      {
+        "rep": 63,
+        "ratio_observed": 1.709677,
+        "ratio_thinned": 3.8,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.601742,
+        "depth_ratio_realised": 0.964186
+      },
+      {
+        "rep": 64,
+        "ratio_observed": 1.216667,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.02,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.394506,
+        "depth_ratio_realised": 0.994809
+      },
+      {
+        "rep": 65,
+        "ratio_observed": 1.298246,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.04,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.484238,
+        "depth_ratio_realised": 1.035551
+      },
+      {
+        "rep": 66,
+        "ratio_observed": 1.226891,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.055,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.966407,
+        "depth_ratio_realised": 0.980341
+      },
+      {
+        "rep": 67,
+        "ratio_observed": 1.418182,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.745099,
+        "depth_ratio_realised": 1.045623
+      },
+      {
+        "rep": 68,
+        "ratio_observed": 1.464646,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.162034,
+        "depth_ratio_realised": 0.985002
+      },
+      {
+        "rep": 69,
+        "ratio_observed": 1.433962,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.988216,
+        "depth_ratio_realised": 1.004776
+      },
+      {
+        "rep": 70,
+        "ratio_observed": 1.536842,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.675641,
+        "depth_ratio_realised": 1.056649
+      },
+      {
+        "rep": 71,
+        "ratio_observed": 1.304348,
+        "ratio_thinned": 0.777778,
+        "null_upper_tail": 0.03,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.565148,
+        "depth_ratio_realised": 1.011294
+      },
+      {
+        "rep": 72,
+        "ratio_observed": 1.435185,
+        "ratio_thinned": 2.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.677656,
+        "depth_ratio_realised": 1.006981
+      },
+      {
+        "rep": 73,
+        "ratio_observed": 1.797872,
+        "ratio_thinned": 2.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.734545,
+        "depth_ratio_realised": 1.002985
+      },
+      {
+        "rep": 74,
+        "ratio_observed": 1.113821,
+        "ratio_thinned": 1.666667,
+        "null_upper_tail": 0.14,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.269725,
+        "depth_ratio_realised": 0.971143
+      },
+      {
+        "rep": 75,
+        "ratio_observed": 1.714286,
+        "ratio_thinned": 6.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.843781,
+        "depth_ratio_realised": 0.990234
+      },
+      {
+        "rep": 76,
+        "ratio_observed": 1.495238,
+        "ratio_thinned": 4.333333,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.546577,
+        "depth_ratio_realised": 1.01067
+      },
+      {
+        "rep": 77,
+        "ratio_observed": 1.410714,
+        "ratio_thinned": 11.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.5086,
+        "depth_ratio_realised": 1.03323
+      },
+      {
+        "rep": 78,
+        "ratio_observed": 1.4,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.02,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.391746,
+        "depth_ratio_realised": 0.972558
+      },
+      {
+        "rep": 79,
+        "ratio_observed": 1.167939,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.087737,
+        "depth_ratio_realised": 0.948523
+      },
+      {
+        "rep": 80,
+        "ratio_observed": 1.333333,
+        "ratio_thinned": 1.125,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.451206,
+        "depth_ratio_realised": 0.982733
+      },
+      {
+        "rep": 81,
+        "ratio_observed": 1.316239,
+        "ratio_thinned": 0.6,
+        "null_upper_tail": 0.025,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.804033,
+        "depth_ratio_realised": 0.93348
+      },
+      {
+        "rep": 82,
+        "ratio_observed": 1.677083,
+        "ratio_thinned": 10.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.614972,
+        "depth_ratio_realised": 1.06744
+      },
+      {
+        "rep": 83,
+        "ratio_observed": 1.468468,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 9.817775,
+        "depth_ratio_realised": 0.960161
+      },
+      {
+        "rep": 84,
+        "ratio_observed": 1.923077,
+        "ratio_thinned": 7.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.911236,
+        "depth_ratio_realised": 1.034662
+      },
+      {
+        "rep": 85,
+        "ratio_observed": 1.65625,
+        "ratio_thinned": 1.142857,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.935031,
+        "depth_ratio_realised": 0.959233
+      },
+      {
+        "rep": 86,
+        "ratio_observed": 1.526316,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.226372,
+        "depth_ratio_realised": 0.965949
+      },
+      {
+        "rep": 87,
+        "ratio_observed": 1.705882,
+        "ratio_thinned": 4.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.544594,
+        "depth_ratio_realised": 0.958634
+      },
+      {
+        "rep": 88,
+        "ratio_observed": 1.61165,
+        "ratio_thinned": 10.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.142888,
+        "depth_ratio_realised": 1.010199
+      },
+      {
+        "rep": 89,
+        "ratio_observed": 1.561905,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.820098,
+        "depth_ratio_realised": 1.000846
+      },
+      {
+        "rep": 90,
+        "ratio_observed": 1.429825,
+        "ratio_thinned": 6.5,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.011877,
+        "depth_ratio_realised": 1.029816
+      },
+      {
+        "rep": 91,
+        "ratio_observed": 1.286885,
+        "ratio_thinned": 2.25,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.888535,
+        "depth_ratio_realised": 0.977416
+      },
+      {
+        "rep": 92,
+        "ratio_observed": 1.368421,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.190539,
+        "depth_ratio_realised": 1.083738
+      },
+      {
+        "rep": 93,
+        "ratio_observed": 1.33913,
+        "ratio_thinned": 1.333333,
+        "null_upper_tail": 0.05,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.494583,
+        "depth_ratio_realised": 1.025771
+      },
+      {
+        "rep": 94,
+        "ratio_observed": 1.589474,
+        "ratio_thinned": 4.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.09112,
+        "depth_ratio_realised": 1.011003
+      },
+      {
+        "rep": 95,
+        "ratio_observed": 1.485437,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.025,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.525442,
+        "depth_ratio_realised": 1.0031
+      },
+      {
+        "rep": 96,
+        "ratio_observed": 1.622642,
+        "ratio_thinned": 2.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.412341,
+        "depth_ratio_realised": 1.011772
+      },
+      {
+        "rep": 97,
+        "ratio_observed": 1.528846,
+        "ratio_thinned": 5.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.114465,
+        "depth_ratio_realised": 0.987495
+      },
+      {
+        "rep": 98,
+        "ratio_observed": 1.37963,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.208688,
+        "depth_ratio_realised": 0.971435
+      },
+      {
+        "rep": 99,
+        "ratio_observed": 1.33913,
+        "ratio_thinned": 1.428571,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 10.152391,
+        "depth_ratio_realised": 1.008328
+      }
+    ],
+    "C_depth_and_enrichment": [
+      {
+        "rep": 0,
+        "ratio_observed": 2.034091,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.065772,
+        "depth_ratio_realised": 1.104006
+      },
+      {
+        "rep": 1,
+        "ratio_observed": 1.912621,
+        "ratio_thinned": 9.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.680161,
+        "depth_ratio_realised": 1.210754
+      },
+      {
+        "rep": 2,
+        "ratio_observed": 1.960784,
+        "ratio_thinned": 3.25,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.945168,
+        "depth_ratio_realised": 1.212546
+      },
+      {
+        "rep": 3,
+        "ratio_observed": 1.970588,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.447327,
+        "depth_ratio_realised": 1.234159
+      },
+      {
+        "rep": 4,
+        "ratio_observed": 1.846847,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.358069,
+        "depth_ratio_realised": 1.240143
+      },
+      {
+        "rep": 5,
+        "ratio_observed": 2.061224,
+        "ratio_thinned": 4.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.61597,
+        "depth_ratio_realised": 1.200318
+      },
+      {
+        "rep": 6,
+        "ratio_observed": 1.6,
+        "ratio_thinned": 2.333333,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.447587,
+        "depth_ratio_realised": 1.150119
+      },
+      {
+        "rep": 7,
+        "ratio_observed": 2.04717,
+        "ratio_thinned": 9.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.597579,
+        "depth_ratio_realised": 1.139523
+      },
+      {
+        "rep": 8,
+        "ratio_observed": 1.784483,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.03,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.407031,
+        "depth_ratio_realised": 1.208623
+      },
+      {
+        "rep": 9,
+        "ratio_observed": 1.747664,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.748444,
+        "depth_ratio_realised": 1.213092
+      },
+      {
+        "rep": 10,
+        "ratio_observed": 2.020202,
+        "ratio_thinned": 1.8,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.572493,
+        "depth_ratio_realised": 1.216672
+      },
+      {
+        "rep": 11,
+        "ratio_observed": 1.979592,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.257743,
+        "depth_ratio_realised": 1.139904
+      },
+      {
+        "rep": 12,
+        "ratio_observed": 1.466102,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.13,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.377419,
+        "depth_ratio_realised": 1.191266
+      },
+      {
+        "rep": 13,
+        "ratio_observed": 1.9,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.629948,
+        "depth_ratio_realised": 1.066611
+      },
+      {
+        "rep": 14,
+        "ratio_observed": 1.895238,
+        "ratio_thinned": 5.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.799531,
+        "depth_ratio_realised": 1.099788
+      },
+      {
+        "rep": 15,
+        "ratio_observed": 1.61157,
+        "ratio_thinned": 1.625,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.28049,
+        "depth_ratio_realised": 1.108348
+      },
+      {
+        "rep": 16,
+        "ratio_observed": 1.9,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.501729,
+        "depth_ratio_realised": 1.164049
+      },
+      {
+        "rep": 17,
+        "ratio_observed": 1.785714,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.973148,
+        "depth_ratio_realised": 1.204139
+      },
+      {
+        "rep": 18,
+        "ratio_observed": 2.409639,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.894522,
+        "depth_ratio_realised": 1.179412
+      },
+      {
+        "rep": 19,
+        "ratio_observed": 2.04,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.563181,
+        "depth_ratio_realised": 1.202544
+      },
+      {
+        "rep": 20,
+        "ratio_observed": 1.954128,
+        "ratio_thinned": 4.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.851643,
+        "depth_ratio_realised": 1.20054
+      },
+      {
+        "rep": 21,
+        "ratio_observed": 1.878788,
+        "ratio_thinned": 2.6,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.922578,
+        "depth_ratio_realised": 1.208049
+      },
+      {
+        "rep": 22,
+        "ratio_observed": 1.882353,
+        "ratio_thinned": 5.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.45758,
+        "depth_ratio_realised": 1.16461
+      },
+      {
+        "rep": 23,
+        "ratio_observed": 1.935185,
+        "ratio_thinned": 2.857143,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.248532,
+        "depth_ratio_realised": 1.216214
+      },
+      {
+        "rep": 24,
+        "ratio_observed": 1.96,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.01,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.066345,
+        "depth_ratio_realised": 1.194868
+      },
+      {
+        "rep": 25,
+        "ratio_observed": 2.159574,
+        "ratio_thinned": 4.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.554955,
+        "depth_ratio_realised": 1.123583
+      },
+      {
+        "rep": 26,
+        "ratio_observed": 1.683333,
+        "ratio_thinned": 0.6,
+        "null_upper_tail": 0.035,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 14.250937,
+        "depth_ratio_realised": 1.157693
+      },
+      {
+        "rep": 27,
+        "ratio_observed": 2.038835,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.59069,
+        "depth_ratio_realised": 1.150052
+      },
+      {
+        "rep": 28,
+        "ratio_observed": 1.636364,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.125667,
+        "depth_ratio_realised": 1.126278
+      },
+      {
+        "rep": 29,
+        "ratio_observed": 1.669643,
+        "ratio_thinned": 1.6,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.670306,
+        "depth_ratio_realised": 1.127489
+      },
+      {
+        "rep": 30,
+        "ratio_observed": 1.855856,
+        "ratio_thinned": 3.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.384175,
+        "depth_ratio_realised": 1.112507
+      },
+      {
+        "rep": 31,
+        "ratio_observed": 1.747826,
+        "ratio_thinned": 1.777778,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.684387,
+        "depth_ratio_realised": 1.110331
+      },
+      {
+        "rep": 32,
+        "ratio_observed": 2.544304,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.084747,
+        "depth_ratio_realised": 1.198609
+      },
+      {
+        "rep": 33,
+        "ratio_observed": 1.675439,
+        "ratio_thinned": 1.125,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.941507,
+        "depth_ratio_realised": 1.133687
+      },
+      {
+        "rep": 34,
+        "ratio_observed": 1.87037,
+        "ratio_thinned": 1.375,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.466476,
+        "depth_ratio_realised": 1.171985
+      },
+      {
+        "rep": 35,
+        "ratio_observed": 2.040816,
+        "ratio_thinned": 2.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.861843,
+        "depth_ratio_realised": 1.16012
+      },
+      {
+        "rep": 36,
+        "ratio_observed": 1.893204,
+        "ratio_thinned": 1.285714,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.608195,
+        "depth_ratio_realised": 1.188121
+      },
+      {
+        "rep": 37,
+        "ratio_observed": 1.833333,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.972558,
+        "depth_ratio_realised": 1.22259
+      },
+      {
+        "rep": 38,
+        "ratio_observed": 1.686957,
+        "ratio_thinned": 1.142857,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.705775,
+        "depth_ratio_realised": 1.129783
+      },
+      {
+        "rep": 39,
+        "ratio_observed": 1.95,
+        "ratio_thinned": 5.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.565856,
+        "depth_ratio_realised": 1.099164
+      },
+      {
+        "rep": 40,
+        "ratio_observed": 1.666667,
+        "ratio_thinned": 1.4,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.687206,
+        "depth_ratio_realised": 1.104977
+      },
+      {
+        "rep": 41,
+        "ratio_observed": 2.010204,
+        "ratio_thinned": 2.166667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.959061,
+        "depth_ratio_realised": 1.128906
+      },
+      {
+        "rep": 42,
+        "ratio_observed": 1.678261,
+        "ratio_thinned": 1.222222,
+        "null_upper_tail": 0.02,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.239912,
+        "depth_ratio_realised": 1.143157
+      },
+      {
+        "rep": 43,
+        "ratio_observed": 1.553719,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.609644,
+        "depth_ratio_realised": 1.147401
+      },
+      {
+        "rep": 44,
+        "ratio_observed": 1.904348,
+        "ratio_thinned": 1.2,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.374683,
+        "depth_ratio_realised": 1.200044
+      },
+      {
+        "rep": 45,
+        "ratio_observed": 2.075269,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.778622,
+        "depth_ratio_realised": 1.135118
+      },
+      {
+        "rep": 46,
+        "ratio_observed": 2.15625,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.876136,
+        "depth_ratio_realised": 1.173014
+      },
+      {
+        "rep": 47,
+        "ratio_observed": 1.807339,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.459346,
+        "depth_ratio_realised": 1.16855
+      },
+      {
+        "rep": 48,
+        "ratio_observed": 1.876106,
+        "ratio_thinned": 3.333333,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.075859,
+        "depth_ratio_realised": 1.179297
+      },
+      {
+        "rep": 49,
+        "ratio_observed": 1.851852,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.843168,
+        "depth_ratio_realised": 1.227161
+      },
+      {
+        "rep": 50,
+        "ratio_observed": 2.010204,
+        "ratio_thinned": 1.375,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.964177,
+        "depth_ratio_realised": 1.110865
+      },
+      {
+        "rep": 51,
+        "ratio_observed": 2.010526,
+        "ratio_thinned": 1.857143,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.450273,
+        "depth_ratio_realised": 1.21932
+      },
+      {
+        "rep": 52,
+        "ratio_observed": 1.850467,
+        "ratio_thinned": 0.909091,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.767626,
+        "depth_ratio_realised": 1.085146
+      },
+      {
+        "rep": 53,
+        "ratio_observed": 2.532609,
+        "ratio_thinned": 1.555556,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 14.220482,
+        "depth_ratio_realised": 1.218111
+      },
+      {
+        "rep": 54,
+        "ratio_observed": 1.570093,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.442051,
+        "depth_ratio_realised": 1.183502
+      },
+      {
+        "rep": 55,
+        "ratio_observed": 1.961165,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.648063,
+        "depth_ratio_realised": 1.113248
+      },
+      {
+        "rep": 56,
+        "ratio_observed": 1.655462,
+        "ratio_thinned": 3.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.533315,
+        "depth_ratio_realised": 1.118552
+      },
+      {
+        "rep": 57,
+        "ratio_observed": 1.90625,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.713644,
+        "depth_ratio_realised": 1.159406
+      },
+      {
+        "rep": 58,
+        "ratio_observed": 2.05618,
+        "ratio_thinned": 1.625,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.80634,
+        "depth_ratio_realised": 1.148423
+      },
+      {
+        "rep": 59,
+        "ratio_observed": 1.805085,
+        "ratio_thinned": 0.833333,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.634753,
+        "depth_ratio_realised": 1.220569
+      },
+      {
+        "rep": 60,
+        "ratio_observed": 1.616071,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.015043,
+        "depth_ratio_realised": 1.127603
+      },
+      {
+        "rep": 61,
+        "ratio_observed": 2.0,
+        "ratio_thinned": 6.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.747763,
+        "depth_ratio_realised": 1.336089
+      },
+      {
+        "rep": 62,
+        "ratio_observed": 2.131313,
+        "ratio_thinned": 14.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.898799,
+        "depth_ratio_realised": 1.209848
+      },
+      {
+        "rep": 63,
+        "ratio_observed": 1.884956,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.076535,
+        "depth_ratio_realised": 1.099555
+      },
+      {
+        "rep": 64,
+        "ratio_observed": 1.904762,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.864202,
+        "depth_ratio_realised": 1.181022
+      },
+      {
+        "rep": 65,
+        "ratio_observed": 1.990099,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.684869,
+        "depth_ratio_realised": 1.172996
+      },
+      {
+        "rep": 66,
+        "ratio_observed": 2.15625,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.174144,
+        "depth_ratio_realised": 1.166023
+      },
+      {
+        "rep": 67,
+        "ratio_observed": 2.113402,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.123552,
+        "depth_ratio_realised": 1.197908
+      },
+      {
+        "rep": 68,
+        "ratio_observed": 1.92381,
+        "ratio_thinned": 1.8,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.598846,
+        "depth_ratio_realised": 1.16058
+      },
+      {
+        "rep": 69,
+        "ratio_observed": 1.777778,
+        "ratio_thinned": 3.0,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.123987,
+        "depth_ratio_realised": 1.131569
+      },
+      {
+        "rep": 70,
+        "ratio_observed": 1.695238,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.369771,
+        "depth_ratio_realised": 1.173759
+      },
+      {
+        "rep": 71,
+        "ratio_observed": 2.0,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.533548,
+        "depth_ratio_realised": 1.201645
+      },
+      {
+        "rep": 72,
+        "ratio_observed": 2.05102,
+        "ratio_thinned": 2.6,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.185308,
+        "depth_ratio_realised": 1.227775
+      },
+      {
+        "rep": 73,
+        "ratio_observed": 1.960784,
+        "ratio_thinned": 3.8,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.996572,
+        "depth_ratio_realised": 1.209671
+      },
+      {
+        "rep": 74,
+        "ratio_observed": 1.663636,
+        "ratio_thinned": 1.75,
+        "null_upper_tail": 0.015,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.278584,
+        "depth_ratio_realised": 1.231814
+      },
+      {
+        "rep": 75,
+        "ratio_observed": 1.941748,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.952258,
+        "depth_ratio_realised": 1.193761
+      },
+      {
+        "rep": 76,
+        "ratio_observed": 2.011236,
+        "ratio_thinned": 3.5,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.405681,
+        "depth_ratio_realised": 1.190204
+      },
+      {
+        "rep": 77,
+        "ratio_observed": 1.97,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.384986,
+        "depth_ratio_realised": 1.158673
+      },
+      {
+        "rep": 78,
+        "ratio_observed": 1.696429,
+        "ratio_thinned": 4.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.331248,
+        "depth_ratio_realised": 1.125561
+      },
+      {
+        "rep": 79,
+        "ratio_observed": 1.843137,
+        "ratio_thinned": 3.333333,
+        "null_upper_tail": 0.005,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 11.986416,
+        "depth_ratio_realised": 1.197251
+      },
+      {
+        "rep": 80,
+        "ratio_observed": 1.669492,
+        "ratio_thinned": 2.714286,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.388617,
+        "depth_ratio_realised": 1.167957
+      },
+      {
+        "rep": 81,
+        "ratio_observed": 2.020619,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.16166,
+        "depth_ratio_realised": 1.100799
+      },
+      {
+        "rep": 82,
+        "ratio_observed": 1.747899,
+        "ratio_thinned": 12.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.854417,
+        "depth_ratio_realised": 1.184138
+      },
+      {
+        "rep": 83,
+        "ratio_observed": 2.085106,
+        "ratio_thinned": NaN,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.524048,
+        "depth_ratio_realised": 1.225975
+      },
+      {
+        "rep": 84,
+        "ratio_observed": 1.850467,
+        "ratio_thinned": 1.25,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.744523,
+        "depth_ratio_realised": 1.223292
+      },
+      {
+        "rep": 85,
+        "ratio_observed": 1.528302,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.025,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.217577,
+        "depth_ratio_realised": 1.091392
+      },
+      {
+        "rep": 86,
+        "ratio_observed": 1.949495,
+        "ratio_thinned": 2.4,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.927244,
+        "depth_ratio_realised": 1.17744
+      },
+      {
+        "rep": 87,
+        "ratio_observed": 1.936842,
+        "ratio_thinned": 2.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.403995,
+        "depth_ratio_realised": 1.266463
+      },
+      {
+        "rep": 88,
+        "ratio_observed": 2.030303,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.926053,
+        "depth_ratio_realised": 1.24183
+      },
+      {
+        "rep": 89,
+        "ratio_observed": 1.660714,
+        "ratio_thinned": 1.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.68933,
+        "depth_ratio_realised": 1.120546
+      },
+      {
+        "rep": 90,
+        "ratio_observed": 2.293478,
+        "ratio_thinned": 0.666667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.904692,
+        "depth_ratio_realised": 1.196548
+      },
+      {
+        "rep": 91,
+        "ratio_observed": 1.913462,
+        "ratio_thinned": 1.142857,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.513386,
+        "depth_ratio_realised": 1.274406
+      },
+      {
+        "rep": 92,
+        "ratio_observed": 1.913462,
+        "ratio_thinned": 6.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.320402,
+        "depth_ratio_realised": 1.187981
+      },
+      {
+        "rep": 93,
+        "ratio_observed": 1.654867,
+        "ratio_thinned": 3.2,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.523459,
+        "depth_ratio_realised": 1.202445
+      },
+      {
+        "rep": 94,
+        "ratio_observed": 1.788462,
+        "ratio_thinned": 0.571429,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.670882,
+        "depth_ratio_realised": 1.112672
+      },
+      {
+        "rep": 95,
+        "ratio_observed": 2.037736,
+        "ratio_thinned": 3.25,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.517149,
+        "depth_ratio_realised": 1.177848
+      },
+      {
+        "rep": 96,
+        "ratio_observed": 2.406977,
+        "ratio_thinned": 2.166667,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.856529,
+        "depth_ratio_realised": 1.242217
+      },
+      {
+        "rep": 97,
+        "ratio_observed": 2.163265,
+        "ratio_thinned": 1.5,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.89094,
+        "depth_ratio_realised": 1.187403
+      },
+      {
+        "rep": 98,
+        "ratio_observed": 1.990291,
+        "ratio_thinned": 2.0,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 12.810339,
+        "depth_ratio_realised": 1.137285
+      },
+      {
+        "rep": 99,
+        "ratio_observed": 1.821429,
+        "ratio_thinned": 4.333333,
+        "null_upper_tail": 0.0,
+        "null_draws_defined": 200,
+        "expected_positives_per_library": 13.240063,
+        "depth_ratio_realised": 1.151553
+      }
+    ]
+  },
+  "reading": [
+    "A0 tests calibration: with no depth difference and no enrichment the upper-tail probability should be roughly uniform, so P(<=0.05) should sit near the nominal 0.05 rather than far below it.",
+    "A tests the artefact: a 17% depth difference should raise the observed ratio above 1, thinning should pull it back to about 1, and the null should almost never call specificity - the artefact is generic, not panel-specific.",
+    "B tests power: a real 25% enrichment at equal depth should be called specific far more often than the nominal rate.",
+    "C tests separability: with both signals present the ratio is inflated by depth while the null still recovers the real enrichment."
+  ]
+}

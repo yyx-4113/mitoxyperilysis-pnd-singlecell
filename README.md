@@ -1,8 +1,8 @@
 # mitoxyperilysis-pnd-singlecell
 
-Reproducibility package for a computational assessment of the **mitoxyperilysis** (mitochondria–plasma-membrane contact → local lipid peroxidation → membrane lysis) hypothesis in murine models of perioperative neurocognitive disorder (PND), and for a methods note on why multi-gene AND readouts in small single-cell cohorts can report effects that do not exist.
+Reproducibility package for a computational assessment of the **mitoxyperiosis** (mitochondria–plasma-membrane contact → local lipid peroxidation → membrane lysis) hypothesis in murine models of perioperative neurocognitive disorder (PND), and for a methods note on why multi-gene AND readouts in small single-cell cohorts can report effects that do not exist.
 
-**Status: v0.2.0 (2026-12-01).** Public re-analysis only. No new data were generated. No wet-lab experiment was performed. The Chinese working log is preserved verbatim in [`README.zh.md`](README.zh.md).
+**Status: v0.3.0 (2026-12-02).** Public re-analysis only. No new data were generated. No wet-lab experiment was performed. The Chinese working log is preserved verbatim in [`README.zh.md`](README.zh.md).
 
 ---
 
@@ -13,10 +13,10 @@ Reproducibility package for a computational assessment of the **mitoxyperilysis*
 | Bulk signature transfer | GSE235046-derived MPS-v0 signature → human bulk PND cohorts | Not supported (FDR 0.218) |
 | Human single-nucleus | GSE339068 / snRNA | Assay not informative for this signature (low cytoplasmic/mitochondrial transcript detection) |
 | Mouse single-nucleus, with control | GSE267933 (3 vs 3 libraries) | Within-microglia core transcripts flat (9/10 CI includes 1); the one "positive" (four-arm executable cells, 1.84% → 2.94%) is explained by sequencing depth |
-| Anaesthesia-only arm | GSE222430 (3 vs 3 libraries) | Module flat; zero four-arm cells but expected positives are 0.075 per library → the zero is not a negative |
+| Anaesthesia-only arm | GSE222430 (3 vs 3 libraries) | Module flat; zero four-arm cells but expected positives are 0.064 per library → the zero is not a negative |
 | Duplicate-deposit check | GSE289098 vs GSE267933 | Same six libraries (Jaccard = 1.000), so **not** an independent replication |
 
-The methods note (`direction-02-methods/`) formalises the third and fourth rows: a four-arm conjunction is depth-sensitive, the apparent group difference survives no depth-matched control, and the detectability-matched null puts the observed ratio at the 54th conventional percentile. Three controls are proposed and implemented: Bernoulli thinning to a common UMI target, a detectability-matched null set, and an independence-based expected-positive count.
+The methods note (`direction-02-methods/`) formalises the third and fourth rows: a four-arm conjunction is depth-sensitive, the apparent group difference survives no depth-matched control, and the detectability-matched null puts the observed ratio at the 54th conventional percentile. Three diagnostics are proposed and implemented: Bernoulli thinning to a common UMI target, a detectability-matched null set, and an expected-positive count computed from the exact arm-wise union. From v0.3 the note also reports the operating characteristics of the three diagnostics on synthetic data with known ground truth (6% false calls under a depth-only artefact, 96% detection of a real enrichment) and a cell-level audit showing that the positives are the deeper cells within each library and that 66% of them rest on a single BCL-family transcript.
 
 ## What is **not** claimed
 
@@ -47,10 +47,10 @@ Every number in the manuscript is generated from artifacts already in `results/`
 
 ```bash
 cd direction-02-methods
-python pipeline/01_build_manuscript.py   # writes docs/detection-rate-matched-null-sets_v0.2.md
-python pipeline/02_gate_manuscript.py    # 43/43 checks; 43/43 phrase + 59/59 digit negative controls
-python pipeline/03_figures.py            # Figure 1 (decision path) and Figure 2 (null distributions)
-python pipeline/04_gate_figures.py       # 34/34 checks; 28/28 negative controls
+python pipeline/01_build_manuscript.py   # writes docs/detection-rate-matched-null-sets_v0.3.md
+python pipeline/02_gate_manuscript.py    # 74/74 checks; 74/74 phrase + 89/89 digit negative controls
+python pipeline/03_figures.py            # Figure 1 (decision path), Figure 2 (nulls), Figure 3 (calibration)
+python pipeline/04_gate_figures.py       # 52/52 checks; 44/44 negative controls
 python pipeline/07_format_check.py       # per-journal word/format compliance
 ```
 
@@ -106,7 +106,7 @@ Seeds are fixed per module: thinning, null sampling and bootstrap use 20261201�
 
 Source data: NCBI GEO accessions GSE235046, GSE279516, GSE267933, GSE289098, GSE222430, GSE339068, GSE215410, GSE60361. Raw matrices are not redistributed here; download links and per-file checksums are given in the stage documents.
 
-Derived artifacts, figures, manuscript source and audit ledgers are in this repository at tag `v0.2.0`; `MANIFEST.sha256` lists SHA-256 checksums for every tracked file and can be regenerated with:
+Derived artifacts, figures, manuscript source and audit ledgers are in this repository at tag `v0.3.0`; `MANIFEST.sha256` lists SHA-256 checksums for every tracked file and can be regenerated with:
 
 ```bash
 python tools/make_manifest.py

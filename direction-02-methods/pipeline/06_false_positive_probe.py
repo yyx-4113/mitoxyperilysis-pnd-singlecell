@@ -24,18 +24,19 @@ from manuscript_checks import DOC, build_checks, validate  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "results" / "methods_manuscript_manifest.json"
 
-# 21 wording changes; not a single number or conclusion is altered.
+# 18 wording changes; not a single number or conclusion is altered.
 PARAPHRASES = [
     ("from 1.84% to 2.94%", "1.84% to 2.94%"),
     ("ratio 1.60", "a ratio of 1.60"),
     ("median ratio of 1.569", "median of 1.569"),
-    ("95% quantile 1.958", "q95 = 1.958"),
+    ("95% quantile of 1.958", "q95 = 1.958"),
     ("200 draws", "200 random draws"),
     ("pool of 10,837 genes", "10,837-gene pool"),
     ("At 3,000 UMI the ratio was", "At 3,000 UMI the corresponding ratio was"),
     ("at 5,000 UMI it was", "at 5,000 UMI the estimate was"),
     ("at 7,000 UMI it was", "at 7,000 UMI the corresponding value was"),
-    ("giving 0.075 expected positives", "giving 0.075 expected positive cells"),
+    ("giving 0.064 expected positives", "giving 0.064 expected positive cells"),
+    ("a 78-fold deficit", "a 78-fold shortfall"),
     ("smallest attainable exact permutation p value is",
      "minimum attainable exact permutation p value is"),
     ("requiring wet-lab validation",
@@ -44,6 +45,9 @@ PARAPHRASES = [
      "The rule is not used to support biological claims"),
     ("changed microglial counts by 92 cells",
      "changed microglial counts by 92 cells between runs"),
+    ("20 distinct gene sets for Myd88", "20 unique gene sets for Myd88"),
+    ("carried 1.25 times the UMI", "carried 1.25-fold the UMI"),
+    ("0.06 of depth-free", "0.06 among depth-free"),
 ]
 
 

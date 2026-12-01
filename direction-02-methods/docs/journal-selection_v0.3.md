@@ -113,3 +113,36 @@ BIB（7.3）作为冲刺选项：本稿证据级别是"3 个数据集的计算�
 本稿的证据形态（单作者、3 个公开数据集、无新软件、否证性方法学结论）与 **BMC Bioinformatics Research article** 的体裁要求最贴合，且该刊 2025 JIF 4.4 与 SCIE 收录已由官网字段确认。转投 Scientific Reports 需把摘要从 335 压到 200 词（差 135 词）；PLOS ONE 需压到 300 词（差 35 词）；BIB 属冲刺。
 
 **BMC 的摘要类硬指标（350 词 / 四段式 / 3–10 关键词）已全部满足**，由 `pipeline/07_format_check.py` 实测为 COMPLIANT。**数据可用性已不再是阻塞项**：仓库 `https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell` 公开，标签 `v0.2.0`，CI 校验通过，发布包内稿件与本地逐字节一致（详见 `number-audit_v0.2.md` §12）。剩余工作为 Declarations 拆分、缩写表、参考文献格式转换等排版改造。
+
+---
+
+## 8. v0.3 合规复核（2026-12-02，更正 §5 的两处判断）
+
+v0.3 按 BMC Bioinformatics 的 **Research article** 页逐条复核（`link.springer.com/journal/12859/submission-guidelines` 与 `.../research-article`，2026-12-02 访问），更正 §5 的两处：
+
+| # | §5 原判断 | v0.3 复核结论 | 处理 |
+|---|---|---|---|
+| 2 | "摘要须四段式 Background/Methods/Results/Conclusions，原本已满足" | **须含 Background / Results / Conclusions 三节**；Methods 非必需（允许但不要求）。此前的"四段式"是照 BMC 通用摘要政策推断，未经 Research article 页核实 | 摘要改为三段式，346 词，`07_format_check.py` 断言 3/3 |
+| 3 | "Declarations 须拆为 7 项" | 确认，且**不适用者也须保留子标题并写 Not applicable**；第 8 项 Authors' information 为可选 | 已拆 7 项 |
+
+**新增核实（此前未登记）**：
+
+- **体裁清单**：该刊只有 Research article / Database article / Software article / Review / Matters Arising / Comment。**不存在 "Methods Note" 或 "Methodology"**——v0.2 的体裁标签本身不合规，v0.3 已改为 Research article。
+- **文献格式**：Vancouver；**所有 URL 须编号入参考文献表并附访问日期**，不得只写在正文里。v0.3 的 4 条 GEO 条目已按此改写。
+- **缩略语**：列表为"可提供"（非强制），但**首次出现必须定义**。v0.3 两者都做了。
+- **编辑取向（对本稿有利，应写入 cover letter）**：官网明示 "As a BMC Series journal, BMC Bioinformatics does not make editorial decisions based on the perceived interest or potential impact of a study. Manuscripts are considered for publication if they are scientifically valid." 对一篇否证性方法学文章，这是选刊的决定性理由。
+- **体裁门槛**：Research article 须报告原创研究，或提出**新的实验/计算方法、检验或流程**。本稿提出的是"三诊断联合报告规则 + 已知真值下的操作特性"，落在"new computational methods, tests or procedures"一项，不依赖新软件。
+
+**v0.3 实测（`pipeline/07_format_check.py`）**
+
+| 项 | 实测 | 要求 | 判定 |
+|---|---|---|---|
+| 摘要词数 | 346 | ≤350 | 合规 |
+| 摘要结构 | Background / Results / Conclusions | 3/3 | 合规 |
+| 关键词 | 7 | 3–10 | 合规 |
+| Declarations | 7/7 子标题 | 7 | 合规 |
+| 文献 | 9 条 Vancouver，GEO 附访问日期 | Vancouver | 合规 |
+| 正文字数 | 5,267（含文献）；Methods 1,897 | 未见上限 | 未见冲突 |
+| 图/表 | 3 图 + 1 表 | 未见上限 | 未见冲突 |
+
+**仍未核实（不填数字）**：① Research article 是否有正文字数上限（页面未渲染出该栏）；② 中国作者适用的 APC 分层价格；③ 图件分辨率与栏宽的逐项要求（须在投稿系统内校验）。

@@ -1,0 +1,7 @@
+sample	group	n_microglia	n_positive	median_total_umi_positive	median_total_umi_negative	umi_ratio_pos_over_neg	median_pct_mt_positive	median_pct_mt_negative	median_core_transcripts_in_positive	frac_positives_with_exactly_4_core
+Air1	Air	243	1							
+Air2	Air	302	1							
+Air3	Air	213	0							
+Sevo1	Sevo	353	0							
+Sevo2	Sevo	284	0							
+Sevo3	Sevo	273	0							

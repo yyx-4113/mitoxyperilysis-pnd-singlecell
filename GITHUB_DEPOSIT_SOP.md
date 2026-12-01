@@ -133,3 +133,37 @@ git tag -a v0.2.1 -m "..." && git push origin main && git push origin v0.2.1
 
 1. 中国作者 APC 分层价、目标刊正文字数上限等未核实项见 `direction-02-methods/docs/journal-selection_v0.3.md` §6，**不要凭记忆填**。
 2. 若日后需要长期归档，可在接收后把 release 打包上传 Zenodo 取 DOI；当前 README 与 §5 均未声称有 Zenodo DOI。
+
+---
+
+## 12. v0.3.0 发布记录（2026-12-02）
+
+v0.2.0 的发布记录（§1–§11）作为历史保留，**不复用、不强推**。v0.3.0 是新标签，内容差异为 Round 3/4 评审后的实质性修订（见 `direction-02-methods/docs/peer-review-round3_v0.2.md`）。
+
+| 项 | 值 |
+|---|---|
+| 标签 | `v0.3.0` |
+| 稿件 | `direction-02-methods/docs/detection-rate-matched-null-sets_v0.3.md` |
+| 新增脚本 | `08_verify_independence_marginals.py`、`09_simulation_calibration.py`、`10_cell_level_audit.py` |
+| 新增产物 | `independence_marginal_audit.json`、`simulation_calibration.json`、`positive_cell_audit.json` |
+| 新增图 | `fig_detection-rate-matched-null-sets_calibration.{png,pdf}` |
+| 质量门 | 稿件 74/74（短语负向 74/74、数字负向 89/89）；图 52/52（变异 44/44）；端到端 6/6；假阳性探针 18/18；BMC COMPLIANT |
+
+**发版前必做**（顺序不可颠倒）：
+
+```bash
+cd "D:/2026.11/线粒体裂解死亡"
+python direction-02-methods/pipeline/01_build_manuscript.py
+python direction-02-methods/pipeline/02_gate_manuscript.py
+python direction-02-methods/pipeline/03_figures.py
+python direction-02-methods/pipeline/04_gate_figures.py
+python direction-02-methods/pipeline/05_negative_controls_e2e.py
+python direction-02-methods/pipeline/06_false_positive_probe.py
+python direction-02-methods/pipeline/07_format_check.py
+python tools/make_manifest.py
+git add -A && git commit -m "v0.3.0: exact-union expectation, synthetic calibration, cell-level audit"
+git tag -a v0.3.0 -m "Methods article v0.3.0: 74/74 gates; BMC-compliant Research article"
+git push origin main && git push origin v0.3.0
+```
+
+**注意**：`01_build_manuscript.py` 的 Declarations 里写死了 `release tag \`v0.3.0\``，`manuscript_checks.py` 的 `data-availability-tag` needle 也断言它。换标签必须同时改这两处，否则 gate 直接拦下——这是设计意图，不是缺陷。
