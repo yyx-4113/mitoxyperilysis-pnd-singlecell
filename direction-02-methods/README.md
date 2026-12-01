@@ -1,6 +1,6 @@
 # 方法学独立稿（direction-02）
 
-**状态：v0.2（经两轮多专家评审修订，全部 MAJOR 关闭，可送外审）+ 两张图，2026-12-01。目标期刊已锁定候选：主投 BMC Bioinformatics（Research article，2025 JIF 4.4，SCIE），备选 Scientific Reports，冲刺 Briefings in Bioinformatics；未投稿。** 见 `docs/journal-selection_v0.3.md`。v0.1 初稿与 `number-audit_v0.1.md` 保留作历史记录。评审记录见 `docs/peer-review-round1_v0.2.md`。
+**状态：v0.2（经两轮多专家评审修订，全部 MAJOR 关闭，可送外审）+ 两张图，2026-12-01。已存档：https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell 标签 `v0.2.0`（CI 通过，发布包内稿件与本地逐字节一致）。目标期刊已锁定候选：主投 BMC Bioinformatics（Research article，2025 JIF 4.4，SCIE），备选 Scientific Reports，冲刺 Briefings in Bioinformatics；未投稿。** 见 `docs/journal-selection_v0.3.md`。v0.1 初稿与 `number-audit_v0.1.md` 保留作历史记录。评审记录见 `docs/peer-review-round1_v0.2.md`。
 
 ## 为什么独立
 
@@ -67,5 +67,5 @@ python pipeline/07_format_check.py           # 分节词数 + 逐刊格式合规
 1. ~~目标期刊未定~~ 已锁定候选（BMC Bioinformatics 主投），指标均由官网核实，见 `docs/journal-selection_v0.3.md`；转投前仍须逐刊复核。
 2. 摘要中"95% quantile"与正文"95% quantile"口径一致（单点分位），若期刊要求可改为同时报 q05–q95 区间。
 3. GSE222430 的簇纯度中位 0.824 无独立产物字段，本稿未引用；若要写入需先补产物。
-4. **投稿前必须**：① 将仓库真实上线并核对 tag v0.2.0 与校验和（§5 已诚实标注为意向存档）——**唯一外部阻塞项**；② 按 BMC 要求重构 Declarations（7 个子标题）、补缩写表、参考文献转 Springer/Vancouver 风格；③ QQ 邮箱视期刊要求更换；④ 文件名前缀改 2–3 词（可选）。
+4. **投稿前必须**：① ~~将仓库真实上线并核对 tag v0.2.0 与校验和~~ **已完成 2026-12-01**：仓库公开、CI 通过、发布包含 `MANIFEST.sha256` 与 zip，包内稿件/图/清单与本地 SHA-256 逐一相符；② 按 BMC 要求重构 Declarations（7 个子标题）、补缩写表、参考文献转 Springer/Vancouver 风格；③ QQ 邮箱视期刊要求更换；④ 文件名前缀改 2–3 词（可选）。
 5. 摘要硬指标已达标并由脚本守住：335 词（≤350）、四段式 4/4、关键词 7 个（3–10）。改动稿件后必须重跑 `07_format_check.py`，不要靠肉眼核字数。

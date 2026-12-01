@@ -160,3 +160,33 @@ v0.2 最终门：稿件 40/40（短语负向 40/40 + 数字负向 55/55）、图
 **保留的产物派生数字（逐项核对仍在摘要内）**：`1.84%`/`2.94%`（from…to 结构完整）、`ratio 1.60`、`median ratio of 1.569`、`95% quantile 1.958`、`upper-tail probability 0.46`、`54th conventional percentile`、`200 draws`、`pool of 10,837 genes`、`0.97 (p=0.90)`、`median 0.0`/`upper-tail probability 1.0`、`0.075`、`18,473`、`66-fold`、`0.0092`、`371 nuclei`、`requiring wet-lab validation`。摘要内数字与 §3 结果节同源同值，未出现两处不一致。
 
 **顺带加固**：`06_false_positive_probe.py` 原先只统计总替换次数，若某条改写模式因措辞变动而失效，探针会静默降级却仍报 PASS。现改为逐模式命中校验，任一模式 0 命中即判失败（本次 14/14 全命中）。
+
+## 12. 存档与逐字节核验（2026-12-01）
+
+**仓库**：https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell（public，MIT，单作者）
+**标签**：`v0.2.0` ｜ **CI**：`.github/workflows/release.yml`，tag 推送触发，13 秒通过
+
+### 12.1 核验链（每一步都有命令与输出，不是口头声明）
+
+| 环节 | 命令 | 结果 |
+|---|---|---|
+| 远端标签 = 本地标签 | `git ls-remote --tags origin v0.2.0` vs `git rev-parse v0.2.0` | 同一 tag 对象 `fad86ec8…`，指向提交 `c039413` |
+| 清单自洽 | `python tools/make_manifest.py --check` | 228 文件 OK |
+| 索引对象 = 清单 | 逐文件 `git show :<path>` 哈希比对 | 0 处不符 |
+| CI 复现 | Actions `release` job | 通过；发布包 598,339 字节 |
+| 发布包 = 本地 | 下载 zip，比对 4 个关键文件 | 稿件 `ce8e894d…`、manifest JSON `babe018c…`、图 PNG `4a1e3607…`、`MANIFEST.sha256` 全部相符 |
+
+### 12.2 存档过程中发现并修复的两个真实缺陷
+
+存档不是打包上传，它把两个此前从未暴露的复现缺陷逼了出来：
+
+1. **`Path.write_text` 在 Windows 上把 `\n` 写成 `\r\n`。** 所有 Python 生成物（稿件、manifest JSON、图审计台账）在 Windows 与 Linux 上字节不同，清单永远无法同时匹配本机与 CI。修复：全部写入点显式 `newline="\n"`。这是"跨平台可复现"的必要条件，此前无人检查过。
+2. **matplotlib 默认把 `CreationDate` 写入 PDF。** 同一份数据连续导出两次，PDF 哈希不同，校验和形同虚设。修复：`savefig(..., metadata={"CreationDate": None, "ModDate": None})`。
+
+修复后连跑两次构建，稿件、两份 JSON、两张 PNG、两张 PDF 共 7 个产物 SHA-256 全部稳定。
+
+### 12.3 标签重切的记录（不隐瞒）
+
+`v0.2.0` 标签被重切两次，均在**发布包无人下载**（downloadCount = 0）时完成，原因分别是：首次提交漏了 CRLF 归一（156 文件哈希不符，CI 失败）；第二次是 PDF 时间戳导致图不可复现。旧提交 `d07b98d`、`b872b59` 仍留在历史中可追溯，最终标签指向 `c039413`。未对已发布且已被引用的标签做过任何强推。
+
+**结论**：§5 的数据可用性声明现在是真的——仓库公开、标签存在、清单经 CI 校验、发布包与本地逐字节一致。此前"意向存档"的临时措辞已删除。

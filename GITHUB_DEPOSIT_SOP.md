@@ -28,12 +28,35 @@ git config user.email "960856791@qq.com"
 
 ```bash
 cd <仓库根目录>                 # 本机为 D:/2026.11/线粒体裂解死亡
-python tools/make_manifest.py  # 生成 MANIFEST.sha256（224 文件 / 约 18.5 MB）
+python tools/make_manifest.py  # 生成 MANIFEST.sha256（228 文件 / 约 18.3 MB）
 git init -b main
 git add -A
 git status --short | head      # 确认没有 data/、没有 .workbuddy/、没有凭据文件
 git commit -m "v0.2.0: reproducible package for the detection-rate-matched null-set methods note"
 ```
+
+**提交前必须验证对象库字节 = 工作区字节**，否则 Windows 上的自动换行转换会让清单与克隆结果不符：
+
+```bash
+python - <<'PY'
+import hashlib, subprocess
+from pathlib import Path
+bad=[l.split('  ',1)[1] for l in Path('MANIFEST.sha256').read_text(encoding='utf-8').splitlines()
+     if l.strip() and hashlib.sha256(subprocess.run(['git','show',':'+l.split('  ',1)[1]],
+     capture_output=True).stdout).hexdigest()!=l.split('  ',1)[0]]
+print('mismatches:', len(bad), bad[:3])
+PY
+```
+
+## 2.1 两个字节级陷阱（2026-12-01 实际踩过）
+
+| 现象 | 根因 | 处理 |
+|---|---|---|
+| CI 报 156 个文件哈希不符，本机 `--check` 却通过 | `git add` 把 CRLF 规范成 LF 存库，清单按工作区 CRLF 计算 | `.gitattributes` 写 `* -text`；文本统一 LF；重建索引后逐文件比对 |
+| 每次重跑都有一批文件"变了" | Python `write_text` 在 Windows 上把 `\n` 翻成 `\r\n` | 所有写入显式 `newline="\n"` |
+| 图每次都变，但尺寸不变 | matplotlib 默认往 PDF 写 `CreationDate` | `savefig(..., metadata={"CreationDate": None, "ModDate": None})` |
+
+**判据**：连续跑两次构建，全部产物 SHA-256 必须相同；否则"校验和"只是装饰，不能证明任何事。
 
 ## 3. 打标签并推送
 
@@ -94,10 +117,16 @@ git tag -a v0.2.1 -m "..." && git push origin main && git push origin v0.2.1
 | 项 | 值 |
 |---|---|
 | 仓库 | `yyx-4113/mitoxyperilysis-pnd-singlecell`（public） |
-| 标签 | `v0.2.0` |
-| 入库文件数 | 224（18.5 MB，不含 `data/`） |
-| 校验和 | `MANIFEST.sha256`，由 `tools/make_manifest.py` 生成，`--check` 自检 OK |
-| CI | tag 触发：manifest 校验 → 重建稿件 → 稿件门 → 图门 → 格式检查 → 打包发布 |
+| 标签 | `v0.2.0`（tag 对象 `fad86ec8…` → 提交 `c039413`） |
+| 入库文件数 | 228（18.3 MB，不含 `data/`） |
+| 校验和 | `MANIFEST.sha256`，由 `tools/make_manifest.py` 生成，`--check` 自检 OK；索引对象逐文件比对 0 处不符 |
+| CI | tag 触发：manifest 校验 → 重建稿件 → 稿件门 43/43 → 图门 34/34 → 格式检查 → 打包发布，13 秒通过 |
+| 发布附件 | `mitoxyperilysis-pnd-singlecell-v0.2.0.zip`（598,339 B）+ `MANIFEST.sha256`（24,226 B） |
+| 端到端核验 | 下载 zip 后，稿件 `ce8e894d…`、manifest JSON `babe018c…`、图 PNG `4a1e3607…`、`MANIFEST.sha256` 与本地逐一相符 |
+
+**推送权限的现实约束**：`gh` 的 OAuth token 只有 `gist / read:org / repo` 三个 scope，缺少 `workflow`，因此推送含 `.github/workflows/` 的提交会被拒（"refusing to allow an OAuth App to create or update workflow"）。两条路：`gh auth refresh -s workflow`（需交互授权），或改用 SSH（本机 `~/.ssh/id_ed25519` 已注册，实测 `ssh -T git@github.com` 返回 `Hi yyx-4113!`）。本次用 SSH。
+
+**标签重切记录**：`v0.2.0` 重切两次，均在发布包 downloadCount = 0 时完成，原因见 §2.1 的两个字节级缺陷；旧提交 `d07b98d`、`b872b59` 保留在历史中。已发布且被引用的标签不得强推。
 
 ## 8. 遗留事项
 
