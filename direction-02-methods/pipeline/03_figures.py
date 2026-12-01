@@ -173,8 +173,11 @@ ax.text(0.5, 0.032,
         ha="center", fontsize=7.6, color=GREY)
 
 for ext in ("png", "pdf"):
+    # PDF embeds a CreationDate by default, which makes every rebuild differ
+    # byte-for-byte and would break MANIFEST.sha256. Pin it to nothing.
     fig.savefig(FIG / f"fig_detection-rate-matched-null-sets_flow.{ext}",
-                bbox_inches="tight", facecolor="white")
+                bbox_inches="tight", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 
 # ---------------- Figure 2: null distributions --------------------------
@@ -219,7 +222,8 @@ for a in axes:
 fig.tight_layout(pad=0.8)
 for ext in ("png", "pdf"):
     fig.savefig(FIG / f"fig_detection-rate-matched-null-sets_null.{ext}",
-                bbox_inches="tight", facecolor="white")
+                bbox_inches="tight", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 
 AUDIT = ROOT / "results" / "methods_figure_audit.json"
