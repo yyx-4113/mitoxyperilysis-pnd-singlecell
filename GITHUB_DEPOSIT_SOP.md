@@ -55,6 +55,7 @@ PY
 | CI 报 156 个文件哈希不符，本机 `--check` 却通过 | `git add` 把 CRLF 规范成 LF 存库，清单按工作区 CRLF 计算 | `.gitattributes` 写 `* -text`；文本统一 LF；重建索引后逐文件比对 |
 | 每次重跑都有一批文件"变了" | Python `write_text` 在 Windows 上把 `\n` 翻成 `\r\n` | 所有写入显式 `newline="\n"` |
 | 图每次都变，但尺寸不变 | matplotlib 默认往 PDF 写 `CreationDate` | `savefig(..., metadata={"CreationDate": None, "ModDate": None})` |
+| 只改了几行文档，`git diff` 却显示整文件重写 | Windows 编辑器/工具保存时写 CRLF | 提交前统一归一，再 `make_manifest` |
 
 **判据**：连续跑两次构建，全部产物 SHA-256 必须相同；否则"校验和"只是装饰，不能证明任何事。
 
