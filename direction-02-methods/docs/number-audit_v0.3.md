@@ -172,3 +172,24 @@
 1. `pipeline/16_gse267933_sensitivity.py` 的 docstring 仍写 "2,535/2,529/2,882 vs 2,375/2,165/2,428"，产物实为 2,533/2,533/2,897 vs 2,375/2,183/2,430。docstring 不参与任何计算，稿件未引用该组数字；不改以免触碰已归档的上游脚本。
 2. GSE279516 无确定性重跑产物；稿件已如实声明。
 3. 仿真为自设生成模型，绝对比值不可与真实数据直接比较；已在 §2.9 与 §4.4 限定。
+
+---
+
+## 7. v0.4 语言修订的数值零变更核验（2026-12-03）
+
+v0.4 只改表达（详见 `docs/language-revision_v0.4.md`），不改任何数量。核验方式不是"目视对比"，而是让门在**未修改任何期望值**的前提下重跑：
+
+| 校验 | 结果 | 含义 |
+|---|---|---|
+| `02_gate_manuscript.py` | 74/74 | 77 条 needle 的出现次数、89 个数字 token 的出现次数全部与 v0.3 期望一致 |
+| 短语负向 | 74/74 | 逐条篡改仍被拒 |
+| 数字负向 | 89/89 | 逐 token 篡改仍被拒 |
+| `06_false_positive_probe.py` | 18/18 命中 | 合法改写仍被放行，改错数字仍被拒 |
+| `07_format_check.py` | BMC COMPLIANT | 摘要 347/350、三段 3/3、关键词 7 |
+
+**唯一同步修改的两处 needle**（属"措辞搬动"而非"数值改动"）：
+
+1. `no-biological-claim`：`We do not use …` → `I do not use …`（人称统一）；
+2. `ci-only-count`：`the interval-only category covered …` → `interval-only category covered …`（该句已独立成句，首字母大写，去掉句首冠词以保持 needle 与正文同步）。
+
+**判断依据**：若某处改动真的动了数字，`02` 会以 `expected N occurrences, found M` 报出具体 token；本次未出现任何此类报错，因此可判定"数值未变"不是自我声明，而是被独立校验过的结论。

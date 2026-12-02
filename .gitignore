@@ -15,3 +15,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *.swp
+
+# Derived submission package (rebuild with pipeline/11_build_submission_package.py)
+direction-02-methods/submission/

@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.3.md"
+DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.4.md"
 
 # Verified 2026-12-01; see docs/journal-selection_v0.3.md for sourcing.
 PROFILES = {
@@ -175,7 +175,7 @@ def main() -> int:
             print("    -> must cut: " + "; ".join(f"{lbl} by {got - lim}" for lbl, got, lim in bad))
         for lbl, ok, val in failed_reqs:
             print(f"    -> must fix: {lbl} ({val})")
-    print("\nUnverified limits are left blank rather than guessed; see docs/journal-selection_v0.3.md §6.")
+    print("\nUnverified limits are left blank rather than guessed; see docs/journal-recommendation_v0.4.md.")
     return 0
 
 

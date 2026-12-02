@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.3.md"
+DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.4.md"
 AUDIT = ROOT / "results" / "methods_figure_audit.json"
 G2 = ROOT / "pipeline" / "02_gate_manuscript.py"
 G4 = ROOT / "pipeline" / "04_gate_figures.py"

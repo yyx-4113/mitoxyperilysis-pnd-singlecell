@@ -30,7 +30,7 @@ ROOT = DIR02.parent              # parent project root
 RES = ROOT / "results"           # parent-project artifacts
 METH_RES = DIR02 / "results"     # artifacts produced inside the methods package
 REF = ROOT / "docs" / "verified-references_v0.1.md"
-DOC = DIR02 / "docs" / "detection-rate-matched-null-sets_v0.3.md"
+DOC = DIR02 / "docs" / "detection-rate-matched-null-sets_v0.4.md"
 MANIFEST = METH_RES / "methods_manuscript_manifest.json"
 
 
@@ -135,7 +135,7 @@ def build_checks() -> list[tuple[str, str]]:
         # Data-availability statement must name a live repository, a tag and a
         # checksum file; "available on request" is not acceptable.
         ("data-availability-url", "github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"),
-        ("data-availability-tag", "release tag `v0.3.0`"),
+        ("data-availability-tag", "release tag `v0.4.0`"),
         ("data-availability-manifest", "MANIFEST.sha256"),
         # BMC-required declarations, each present as its own heading.
         ("decl-ethics", "### Ethics approval and consent to participate"),
@@ -207,9 +207,9 @@ def build_checks() -> list[tuple[str, str]]:
         ("determinism-rows", f"{det['rows_identical']}/{det['rows_total']} sample-by-cell-type counts"),
         ("determinism-gse222430", f"GSE222430 ({det2['rows_identical']}/{det2['rows_total']} counts)"),
         ("duplicate-jaccard", f"Jaccard = {jac:.3f} for every library pair"),
-        ("ci-only-count", f"the interval-only category covered {ci_only_txt}"),
+        ("ci-only-count", f"interval-only category covered {ci_only_txt}"),
         ("wetlab-caveat", "requiring wet-lab validation"),
-        ("no-biological-claim", "We do not use the rule to make a biological claim"),
+        ("no-biological-claim", "I do not use the rule to make a biological claim"),
         ("validation-path", "Validation path"),
         ("terminology", "mitoxyperiosis"),
         ("ref-method-permutation", "doi:10.1007/b138696"),

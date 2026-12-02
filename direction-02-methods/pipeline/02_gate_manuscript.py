@@ -30,7 +30,7 @@ def main() -> int:
     for doi in {d.rstrip(".,;:") for d in re.findall(r"doi:([^\s)]+)", text)}:
         if doi not in reftext:
             failures.append(f"FAIL unverified-doi: {doi} not in verified reference ledger")
-    if not (DOC.parent / "number-audit_v0.3.md").exists():
+    if not (DOC.parent / "number-audit_v0.4.md").exists():
         failures.append("FAIL missing-number-audit")
     if DOC.name.split("_")[0] != "detection-rate-matched-null-sets":
         failures.append("FAIL filename-title-prefix rule")

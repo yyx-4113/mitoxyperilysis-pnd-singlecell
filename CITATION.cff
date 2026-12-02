@@ -20,8 +20,8 @@ authors:
 repository-code: "https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"
 url: "https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"
 license: MIT
-version: 0.2.0
-date-released: "2026-12-01"
+version: 0.4.0
+date-released: "2026-12-03"
 keywords:
   - single-cell RNA sequencing
   - perioperative neurocognitive disorder

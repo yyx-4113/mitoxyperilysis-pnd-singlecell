@@ -41,7 +41,7 @@ PARAPHRASES = [
      "minimum attainable exact permutation p value is"),
     ("requiring wet-lab validation",
      "requiring experimental validation in wet-lab experiments"),
-    ("We do not use the rule to make a biological claim",
+    ("I do not use the rule to make a biological claim",
      "The rule is not used to support biological claims"),
     ("changed microglial counts by 92 cells",
      "changed microglial counts by 92 cells between runs"),

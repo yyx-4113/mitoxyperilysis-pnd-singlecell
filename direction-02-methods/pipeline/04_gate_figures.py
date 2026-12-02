@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT.parent / "results"
 AUDIT = ROOT / "results" / "methods_figure_audit.json"
-DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.3.md"
+DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.4.md"
 REF_MANIFEST = ROOT / "results" / "methods_manuscript_manifest.json"
 
 

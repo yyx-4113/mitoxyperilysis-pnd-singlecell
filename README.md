@@ -2,7 +2,7 @@
 
 Reproducibility package for a computational assessment of the **mitoxyperiosis** (mitochondria–plasma-membrane contact → local lipid peroxidation → membrane lysis) hypothesis in murine models of perioperative neurocognitive disorder (PND), and for a methods note on why multi-gene AND readouts in small single-cell cohorts can report effects that do not exist.
 
-**Status: v0.3.0 (2026-12-02).** Public re-analysis only. No new data were generated. No wet-lab experiment was performed. The Chinese working log is preserved verbatim in [`README.zh.md`](README.zh.md).
+**Status: v0.4.0 (2026-12-03).** Public re-analysis only. No new data were generated. No wet-lab experiment was performed. The Chinese working log is preserved verbatim in [`README.zh.md`](README.zh.md).
 
 ---
 
@@ -47,11 +47,12 @@ Every number in the manuscript is generated from artifacts already in `results/`
 
 ```bash
 cd direction-02-methods
-python pipeline/01_build_manuscript.py   # writes docs/detection-rate-matched-null-sets_v0.3.md
+python pipeline/01_build_manuscript.py   # writes docs/detection-rate-matched-null-sets_v0.4.md
 python pipeline/02_gate_manuscript.py    # 74/74 checks; 74/74 phrase + 89/89 digit negative controls
 python pipeline/03_figures.py            # Figure 1 (decision path), Figure 2 (nulls), Figure 3 (calibration)
 python pipeline/04_gate_figures.py       # 52/52 checks; 44/44 negative controls
 python pipeline/07_format_check.py       # per-journal word/format compliance
+python pipeline/11_build_submission_package.py  # submission/ : .docx + cover letter + figures + zip
 ```
 
 Two further scripts test the tests themselves:
@@ -106,7 +107,7 @@ Seeds are fixed per module: thinning, null sampling and bootstrap use 20261201�
 
 Source data: NCBI GEO accessions GSE235046, GSE279516, GSE267933, GSE289098, GSE222430, GSE339068, GSE215410, GSE60361. Raw matrices are not redistributed here; download links and per-file checksums are given in the stage documents.
 
-Derived artifacts, figures, manuscript source and audit ledgers are in this repository at tag `v0.3.0`; `MANIFEST.sha256` lists SHA-256 checksums for every tracked file and can be regenerated with:
+Derived artifacts, figures, manuscript source and audit ledgers are in this repository at tag `v0.4.0`; `MANIFEST.sha256` lists SHA-256 checksums for every tracked file and can be regenerated with:
 
 ```bash
 python tools/make_manifest.py
