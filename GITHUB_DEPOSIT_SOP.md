@@ -167,3 +167,35 @@ git push origin main && git push origin v0.3.0
 ```
 
 **注意**：`01_build_manuscript.py` 的 Declarations 里写死了 `release tag \`v0.3.0\``，`manuscript_checks.py` 的 `data-availability-tag` needle 也断言它。换标签必须同时改这两处，否则 gate 直接拦下——这是设计意图，不是缺陷。
+
+---
+
+## 13. v0.4.0 发布记录（2026-12-03）
+
+v0.4.0 是**语言修订版**：只改表达，不改任何数值。凭据不是声明，而是门在**未修改任何期望值**的情况下重跑通过（74/74、89/89）。
+
+| 项 | 值 |
+|---|---|
+| 标签 | `v0.4.0` → 提交 `f39be80` |
+| 稿件 | `direction-02-methods/docs/detection-rate-matched-null-sets_v0.4.md` |
+| 新增文档 | `language-revision_v0.4.md`、`journal-recommendation_v0.4.md`、`number-audit_v0.4.md` |
+| 新增脚本 | `pipeline/11_build_submission_package.py` |
+| 发布包 | `mitoxyperilysis-pnd-singlecell-v0.4.0.zip`（876 KB） |
+
+**本次踩到并修掉的一个坑**：`tools/make_manifest.py` 只认自己的 `SKIP_DIRS`，**不读 `.gitignore`**。`submission/` 被 git 忽略、却仍被哈希进 MANIFEST，于是干净的 checkout 上 10 个文件 MISSING，CI 直接红。修法是把 `submission` 加进 `SKIP_DIRS`（派生目录本就不该进清单），而不是让 workflow 放宽判断。
+
+**重切标签的记录**：首次 `v0.4.0` 指向 `ae7914b`（CI 失败、未生成任何 release 资产），确认 `gh release view v0.4.0` = "release not found" 后删除并重切到 `f39be80`。失败的那次 run 记录保留在 Actions 历史里，不删——它记录的是"当时确实红过"。
+
+**发版前必做**（顺序不可颠倒）：
+
+```bash
+cd "D:/2026.11/线粒体裂解死亡"
+python direction-02-methods/pipeline/01_build_manuscript.py
+python direction-02-methods/pipeline/02_gate_manuscript.py
+python direction-02-methods/pipeline/04_gate_figures.py
+python direction-02-methods/pipeline/05_negative_controls_e2e.py
+python direction-02-methods/pipeline/06_false_positive_probe.py
+python direction-02-methods/pipeline/07_format_check.py
+python direction-02-methods/pipeline/11_build_submission_package.py
+python tools/make_manifest.py --check     # 必须 OK 再提交
+```
