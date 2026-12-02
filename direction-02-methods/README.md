@@ -1,6 +1,6 @@
 # 方法学独立稿（direction-02）
 
-**状态：v0.3（经两轮、两组不同专家的评审与复核，全部 MAJOR 关闭，可提交）+ 三张图 + 一张表 + 仿真标定，2026-12-02。目标期刊：BMC Bioinformatics（Research article，2025 JIF 4.4，SCIE），未投稿。** 见 `docs/journal-selection_v0.3.md`（期刊指标与投稿入口实测）。历史版本：`v0.1`（初稿）、`v0.2`（Round 1/2 修订），分别保留 `number-audit_v0.1.md` / `_v0.2.md` 与 `peer-review-round1_v0.2.md`。
+**状态：v0.5（2026-12-03）—— 目标期刊改为 **PLOS ONE**（Research Article），已完成期刊口径改造、39/39 格式门、490 个数字 token 的 docx 校验与投稿包 `submission_plos/`，未投稿。** BMC 版 v0.4 保留为存档（`submission/`，74/74 门），两条链路各自可复现。文献表已修正为 8 条且全部被正文引用（v0.4 的 9 条中 8 条从未被引用，属实质缺陷）。 投递规格见 `docs/plos-one-submission-spec_v0.5.md`（实测入口、APC、体例对照、风险）；数值零变更核验见 `docs/number-audit_v0.5.md`。
 
 ## 为什么独立
 
@@ -61,6 +61,11 @@ v0.3 在此之上补了两件事：**三个诊断在已知真值下的操作特�
 | `pipeline/08_verify_independence_marginals.py` | **新**：从原始矩阵独立重算并集与 Σp，复现观测计数 | 完成 |
 | `pipeline/09_simulation_calibration.py` | **新**：合成数据四情景标定 | 完成 |
 | `pipeline/10_cell_level_audit.py` | **新**：阳性细胞的细胞级性质 | 完成 |
+| `pipeline/11_build_submission_package.py` | BMC 投稿包（docx 双倍行距+行号+页码、图件、清单、zip） | 完成（v0.4 存档） |
+| `pipeline/12_build_manuscript_plos.py` | **新**：v0.4→v0.5 的 PLOS 转换（摘要≤300 词、编号引用、图注随文、声明拆解） | 完成 |
+| `pipeline/14_gate_plos.py` | **新**：PLOS 门 39/39（格式 + 引用完整性 + 图注邻接 + 缩写定义） | 完成 |
+| `pipeline/15_crosscheck_v04_v05.py` | **新**：v0.4↔v0.5 正文数值逐 token 比对，两项非数据差异显式登记 | 完成 |
+| `pipeline/16_build_submission_package_plos.py` | **新**：PLOS 投稿包（TIFF 图件、cover letter、系统字段清单） | 完成 |
 
 ## 复现
 
@@ -72,6 +77,10 @@ python pipeline/04_gate_figures.py         # 图门 + 字段变异负向测试
 python pipeline/05_negative_controls_e2e.py
 python pipeline/06_false_positive_probe.py
 python pipeline/07_format_check.py
+python pipeline/12_build_manuscript_plos.py  # 生成 PLOS 版 v0.5
+python pipeline/14_gate_plos.py              # PLOS 门 39/39
+python pipeline/15_crosscheck_v04_v05.py     # 证明正文数值零变更
+python pipeline/16_build_submission_package_plos.py  # 生成 submission_plos/
 ```
 
 新增的三个产物脚本需读取父项目原始矩阵，故在项目根目录运行：

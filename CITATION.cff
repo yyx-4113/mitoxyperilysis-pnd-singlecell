@@ -4,7 +4,7 @@ type: software
 title: "mitoxyperilysis-pnd-singlecell: reproducible re-analysis of a mitoxyperilysis readout in murine perioperative neurocognitive disorder models"
 abstract: >-
   Computational re-analysis of public single-cell and single-nucleus datasets
-  testing whether a mitoxyperilysis (mitochondria-plasma-membrane lysis)
+  testing whether a mitoxyperiosis (mitochondria-plasma-membrane lysis)
   transcript readout is supported in murine models of perioperative
   neurocognitive disorder. Includes a methods note showing that multi-gene AND
   readouts in small cohorts can manufacture depth-driven group differences, and
@@ -20,7 +20,7 @@ authors:
 repository-code: "https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"
 url: "https://github.com/yyx-4113/mitoxyperilysis-pnd-singlecell"
 license: MIT
-version: 0.4.0
+version: 0.5.0
 date-released: "2026-12-03"
 keywords:
   - single-cell RNA sequencing

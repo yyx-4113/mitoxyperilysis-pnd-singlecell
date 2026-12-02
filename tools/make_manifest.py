@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "MANIFEST.sha256"
 
 SKIP_DIRS = {".git", "data", ".workbuddy", "__pycache__", ".ipynb_checkpoints",
-             ".pytest_cache", "submission"}   # submission/ is derived; see pipeline/11_*
+             ".pytest_cache", "submission", "submission_plos"}   # submission/ is derived; see pipeline/11_*
 SKIP_FILES = {"MANIFEST.sha256"}
 SKIP_SUFFIX = {".pyc", ".pyo", ".swp"}
 

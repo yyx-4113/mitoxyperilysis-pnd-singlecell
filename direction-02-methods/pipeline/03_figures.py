@@ -111,12 +111,12 @@ def add_box(ax, x, y, w, h, step, title, lines, edge, face):
     patch = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.008,rounding_size=0.012",
                            linewidth=1.4, edgecolor=edge, facecolor=face, zorder=2)
     ax.add_patch(patch)
-    ax.text(x + 0.018, y + h - 0.032, step, fontsize=9.5, color=edge,
+    ax.text(x + 0.018, y + h - 0.032, step, fontsize=8.2, color=edge,
             weight="bold", va="top", zorder=3)
-    ax.text(x + 0.018, y + h - 0.062, title, fontsize=11.5, color=INK,
+    ax.text(x + 0.018, y + h - 0.062, title, fontsize=9.2, color=INK,
             weight="bold", va="top", zorder=3)
     for i, line in enumerate(lines):
-        ax.text(x + 0.018, y + h - 0.100 - i * 0.030, line, fontsize=8.8,
+        ax.text(x + 0.018, y + h - 0.100 - i * 0.030, line, fontsize=8.0,
                 color="#333333", va="top", zorder=3)
     return patch
 
@@ -128,15 +128,15 @@ def arrow(ax, start, end, color=GREY):
 
 
 # ---------------- Figure 1: decision path -------------------------------
-fig = plt.figure(figsize=(11.2, 6.4), facecolor="white")
+fig = plt.figure(figsize=(7.5, 4.3), facecolor="white")
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, 1)
 ax.set_ylim(0, 1)
 ax.axis("off")
 ax.text(0.5, 0.965, "A four-arm co-occurrence rule: three diagnostics before a claim",
-        ha="center", va="top", fontsize=15, weight="bold", color=INK)
+        ha="center", va="top", fontsize=11.5, weight="bold", color=INK)
 ax.text(0.5, 0.925, "Public single-cell / single-nucleus data, inference at the library level",
-        ha="center", va="top", fontsize=9.5, color=GREY)
+        ha="center", va="top", fontsize=8.5, color=GREY)
 
 add_box(ax, 0.035, 0.615, 0.43, 0.255, "STEP 1  OBSERVE",
         "Four-arm AND rule in microglia",
@@ -175,24 +175,24 @@ patch = FancyBboxPatch((0.035, 0.075), 0.93, 0.155,
 ax.add_patch(patch)
 ax.text(0.055, 0.205, "VERDICT", fontsize=10, weight="bold", color=RED, va="top", zorder=3)
 ax.text(0.055, 0.172,
-        "A multi-gene AND rule is not a pathway readout unless depth matching, a "
-        "detectability-matched null\nand an expected-count diagnostic agree. "
-        "Transcript conjunctions do not demonstrate protein-level activity: wet-lab validation is required.",
-        fontsize=9.3, color=INK, va="top", zorder=3)
+        "A multi-gene AND rule is not a pathway readout unless depth matching, a detectability-matched\n"
+        "null and an expected-count diagnostic agree. Transcript conjunctions do not demonstrate\n"
+        "protein-level activity: wet-lab validation is required.",
+        fontsize=8.4, color=INK, va="top", zorder=3)
 ax.text(0.5, 0.032,
         "All values are computational re-analyses of public data; uncertainty = interval estimates, exact permutation p floor, null quantiles.",
-        ha="center", fontsize=7.6, color=GREY)
+        ha="center", fontsize=8.0, color=GREY)
 
 for ext in ("png", "pdf"):
     # PDF embeds a CreationDate by default, which makes every rebuild differ
     # byte-for-byte and would break MANIFEST.sha256. Pin it to nothing.
     fig.savefig(FIG / f"fig_detection-rate-matched-null-sets_flow.{ext}",
-                bbox_inches="tight", facecolor="white",
+                bbox_inches="tight", pad_inches=0, facecolor="white",
                 metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 
 # ---------------- Figure 2: null distributions --------------------------
-fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 2.95))
 
 ax = axes[0]
 ax.hist(nul6, bins=24, color="#B9C6DA", edgecolor="white", lw=0.5)
@@ -205,9 +205,9 @@ ax.axvline(1.0, color="#BBBBBB", lw=0.8, ls=":")
 ax.set_xlabel("four-arm ratio, surgery / control", fontsize=8.5)
 ax.set_ylabel("null draws", fontsize=8.5)
 ax.set_title(f"A  GSE267933: {len(nul6)} detectability-matched draws\n"
-             f"observed {obs6:.2f}: P(null>=obs)={n6['percentile_of_observed']:.2f} \u2192 no panel specificity",
+             f"observed {obs6:.2f}: P(null>=obs)={n6['percentile_of_observed']:.2f} \u2192 no specificity",
              fontsize=9, loc="left", color=INK)
-ax.legend(fontsize=7.2, frameon=False, loc="upper right")
+ax.legend(fontsize=8.0, frameon=False, loc="upper right")
 
 ax = axes[1]
 ax.hist(nul2, bins=np.linspace(-0.05, max(2.8, float(np.max(nul2)) * 1.05), 26),
@@ -217,23 +217,23 @@ ax.axvline(n2["observed_ratio"], color=RED, lw=2.0,
 ax.set_xlabel("four-arm ratio, sevoflurane / air", fontsize=8.5)
 ax.set_ylabel("defined null draws", fontsize=8.5)
 ax.set_title(f"B  GSE222430: degenerate null\n"
-             f"{n2_nan}/{len(nul2_raw)} draws undefined, {n2_zero} are zero; "
-             f"P(null>=obs)={n2['percentile_of_observed']:.1f} is trivial",
+             f"{n2_nan}/{len(nul2_raw)} undefined, {n2_zero} zero; "
+             f"P={n2['percentile_of_observed']:.1f} is trivial",
              fontsize=9, loc="left", color=INK)
 ax.text(0.98, 0.62,
         f"expected positives = {exp2u:.3f} / library\n"
         f"need {need2u:,.0f} microglia "
         f"({fold2u:.0f}\u00d7 short)",
-        transform=ax.transAxes, ha="right", va="top", fontsize=7.8, color="#333333",
+        transform=ax.transAxes, ha="right", va="top", fontsize=8.0, color="#333333",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#DDDDDD"))
-ax.legend(fontsize=7.2, frameon=False, loc="upper left")
+ax.legend(fontsize=8.0, frameon=False, loc="upper left")
 
 for a in axes:
-    a.tick_params(labelsize=7.5, length=2.5)
+    a.tick_params(labelsize=8.0, length=2.5)
 fig.tight_layout(pad=0.8)
 for ext in ("png", "pdf"):
     fig.savefig(FIG / f"fig_detection-rate-matched-null-sets_null.{ext}",
-                bbox_inches="tight", facecolor="white",
+                bbox_inches="tight", pad_inches=0, facecolor="white",
                 metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 
@@ -256,7 +256,7 @@ def wilson(k, n, z=1.96):
     return max(0.0, ctr - half), min(1.0, ctr + half)
 
 
-fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.2))
+fig, axes = plt.subplots(1, 2, figsize=(7.45, 3.25))
 
 ax = axes[0]
 y = np.arange(len(order))[::-1]
@@ -270,16 +270,16 @@ for i, k in enumerate(order):
             fontsize=8.5, color=cols[i], weight="bold")
 ax.axvline(0.05, color=RED, lw=1.2, ls="--")
 ax.set_ylim(-0.85, len(order) - 0.45)
-ax.text(0.058, -0.72, "nominal 5%", color=RED, fontsize=7.6, va="bottom")
+ax.text(0.058, -0.72, "nominal 5%", color=RED, fontsize=8.0, va="bottom")
 ax.set_yticks(y)
 ax.set_yticklabels(labels, fontsize=8.3)
 ax.set_xlim(0, 1.12)
-ax.set_xlabel("fraction of synthetic datasets called panel-specific (upper-tail \u2264 0.05)",
+ax.set_xlabel("fraction called panel-specific (upper-tail \u2264 0.05)",
               fontsize=8.2)
 ax.set_title(f"A  Calibration and power of the matched null\n"
              f"{n_rep} synthetic datasets per ground truth",
              fontsize=9, loc="left", color=INK)
-ax.tick_params(labelsize=7.5, length=2.5)
+ax.tick_params(labelsize=8.0, length=2.5)
 
 ax = axes[1]
 for i, k in enumerate(order):
@@ -287,24 +287,30 @@ for i, k in enumerate(order):
     r1 = rows[k]["median_ratio_thinned"]
     ax.plot([0, 1], [r0, r1], "-o", ms=6.5, lw=1.8, color=cols[i],
             label=labels[i], zorder=3)
-    ax.annotate(f"{r0:.2f}", (0, r0), textcoords="offset points", xytext=(-8, 0),
-                ha="right", va="center", fontsize=8, color=cols[i])
-    ax.annotate(f"{r1:.2f}", (1, r1), textcoords="offset points", xytext=(8, 0),
-                ha="left", va="center", fontsize=8, color=cols[i])
+    # A0 and A both end near 1.00, so their end labels are nudged apart
+    dy = {0: 7, 1: -9}.get(i, 0)
+    # A0 starts at x=0, so its label goes above the point; the rest go to the left
+    ldx, ldy, lha = (8, 9, "left") if i == 0 else (-10, 0, "right")
+    ax.annotate(f"{labels[i].split()[0]}  {r0:.2f}", (0, r0), textcoords="offset points",
+                xytext=(ldx, ldy), ha=lha, va="center", fontsize=8, color=cols[i])
+    if i >= 2:  # A0 and A both end at ~1.00 and are labelled together
+        ax.annotate(f"{labels[i].split()[0]}  {r1:.2f}", (1, r1), textcoords="offset points",
+                    xytext=(8, dy), ha="left", va="center", fontsize=8, color=cols[i])
+ax.annotate("A0 / A  1.00", (1, 1.0), textcoords="offset points",
+            xytext=(8, 5), ha="left", va="center", fontsize=8, color=INK)
 ax.axhline(1.0, color="#BBBBBB", lw=0.9, ls=":")
 ax.set_xticks([0, 1])
-ax.set_xticklabels(["before thinning", "after thinning to a common depth"], fontsize=8.3)
-ax.set_xlim(-0.45, 1.55)
-ax.set_ylabel("median four-arm ratio, treated / control", fontsize=8.3)
-ax.set_title("B  Thinning removes the artefact, not the real effect",
+ax.set_xticklabels(["before thinning", "after thinning"], fontsize=8.3)
+ax.set_xlim(-0.68, 1.62)
+ax.set_ylabel("median ratio, treated / control", fontsize=8.3, labelpad=3)
+ax.set_title("B  Thinning removes the artefact",
              fontsize=9, loc="left", color=INK)
-ax.legend(fontsize=7.4, frameon=False, loc="upper left")
-ax.tick_params(labelsize=7.5, length=2.5)
+ax.tick_params(labelsize=8.0, length=2.5)
 
-fig.tight_layout(pad=0.8)
+fig.tight_layout(pad=1.0, w_pad=1.8)
 for ext in ("png", "pdf"):
     fig.savefig(FIG / f"fig_detection-rate-matched-null-sets_calibration.{ext}",
-                bbox_inches="tight", facecolor="white",
+                bbox_inches="tight", pad_inches=0, facecolor="white",
                 metadata={"CreationDate": None, "ModDate": None})
 plt.close(fig)
 

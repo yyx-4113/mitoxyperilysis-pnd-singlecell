@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "docs" / "detection-rate-matched-null-sets_v0.4.md"
+DOC = (Path(sys.argv[1]).resolve() if len(sys.argv) > 1
+       else ROOT / "docs" / "detection-rate-matched-null-sets_v0.4.md")
 
 # Verified 2026-12-01; see docs/journal-selection_v0.3.md for sourcing.
 PROFILES = {
